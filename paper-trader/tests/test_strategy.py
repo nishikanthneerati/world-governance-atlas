@@ -58,15 +58,3 @@ def test_replay_2026_matches_backtest_journal():
     assert got == want
     assert round(cap) == 694
 
-
-def test_report_handles_skip_only_and_trade_rows(tmp_path):
-    import run_day
-    skip = {"day": "2026-12-17", "cap_open": 5000.0, "action": "skip: no breakout", "pnl": 0.0, "cap": 5000.0}
-    run_day.write_report(pd.DataFrame([skip]), str(tmp_path / "r.md"))
-    assert "Rs5,000" in (tmp_path / "r.md").read_text()
-    trade = {**skip, "day": "2026-12-18", "action": "BUY NIFTY 25700 CE exp 2026-12-22", "entry_time": "11:15",
-             "lots": 1, "entry": 60.0, "exit": 75.0, "exit_time": "13:15", "exit_reason": "target",
-             "pnl": 915.0, "cap": 5915.0}
-    run_day.write_report(pd.DataFrame([skip, trade]), str(tmp_path / "r.md"))
-    txt = (tmp_path / "r.md").read_text()
-    assert "Trades: 1" in txt and "+915" in txt

@@ -64,16 +64,17 @@ def lot_size(exp):
 
 
 class Calendar:
-    def __init__(self, trading_days):
+    def __init__(self, trading_days, holidays=frozenset()):
         self.td = set(trading_days)
         self.last = max(trading_days)
+        self.hol = set(holidays)
 
     def expiry_after(self, day):
         d = day + pd.Timedelta(days=1)
         while True:
             if d.weekday() == expiry_weekday(d):
                 e = d
-                while e not in self.td and e > day and e <= self.last:
+                while e > day and (e in self.hol or e.weekday() >= 5 or (e <= self.last and e not in self.td)):
                     e -= pd.Timedelta(days=1)
                 if e > day:
                     return e + pd.Timedelta(hours=15, minutes=30)
@@ -107,9 +108,9 @@ class Cfg:
     one_lot: bool = False         # research mode: always 1 lot, ignore capital
 
 
-def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label=""):
+def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label="", holidays=frozenset()):
     days = sorted(intraday.date.unique())
-    cal = Calendar(days)
+    cal = Calendar(days, holidays)
     dclose = daily.Close
     cap = cfg.capital
     trades = []
@@ -172,13 +173,15 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
                         ex = (sell(bs(b.Close, K, T_years(t_close, exp), vol, cp)), "signal", b.Close)
                 if ex is not None:
                     xp, why, Sx = ex
+                    ex = (xp, why, Sx)
                     if Sx is None:  # approximate underlying exit level from the option level
                         Sx = b.Low if (why == "stop") == (cp == "C") else b.High
                     ch = charges(pos["entry"], xp, pos["qty"])
                     pnl = (xp - pos["entry"]) * pos["qty"] - ch
                     pts = (Sx - pos["S"]) * (1 if cp == "C" else -1)
                     cap += pnl; dpnl += pnl
-                    trades.append(dict(day=day.date(), t_in=pos["t"], t_out=str(t_close.time())[:5], cp=cp, K=K,
+                    t_out = t0 if ex[2] is not None and why != "signal" else t_close
+                    trades.append(dict(day=day.date(), t_in=pos["t"], t_out=str(t_out.time())[:5], cp=cp, K=K,
                                        S=round(pos["S"], 1), lots=pos["lots"], entry=round(pos["entry"], 2),
                                        exit=round(xp, 2), why=why, pts=round(pts, 1), charges=round(ch, 1),
                                        pnl=round(pnl, 1), cap=round(cap, 1)))

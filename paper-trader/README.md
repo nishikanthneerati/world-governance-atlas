@@ -1,6 +1,8 @@
 # Nifty options paper trader (free, Yahoo data)
 
-Paper-trades Nifty weekly options with ₹5,000, one trading day at a time. No broker, no real money.
+**Current rules: v2 (`live.py`), with ₹50,000 of paper capital.** The ₹50,000 backtest for 2026 is in `BACKTEST_50K.md` and the research is in `reports/`. The v1 rules below are kept for reference: `strategy.py` and `BACKTEST.md`.
+
+Paper-trades Nifty weekly options one trading day at a time. No broker, no real money.
 
 **Data:** Nifty 50 hourly bars and India VIX daily closes from Yahoo Finance.
 **Option prices are modelled:** each option is priced with the Black-Scholes formula, using the previous day's VIX as its volatility. Fills are 0.5% + ₹0.25 worse than the model, and full Zerodha charges apply.
