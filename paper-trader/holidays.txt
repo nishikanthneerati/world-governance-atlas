@@ -1,0 +1,3 @@
+# NSE trading holidays that fall on weekdays (YYYY-MM-DD), one per line.
+# Used only to move a Tuesday weekly expiry to the previous trading day.
+# Add the 2027 list from NSE's official holiday circular when it is published.
