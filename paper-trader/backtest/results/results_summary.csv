@@ -1,0 +1,13 @@
+strategy,scenario,start,end,return_pct,days_in_test,days_traded,trades,skipped_no_size,win_rate,avg_win,avg_loss,profit_factor,total_charges,days_hit_5pct,max_drawdown_pct,halted_on
+orb,"A: Rs5,000, daily loss stop 5% (Rs250)",5000,5000.0,0.0,234,0,0,45,0.0,0.0,0.0,inf,0.0,0,0.0,-
+orb,"B: Rs5,000, daily loss stop 15%",5000,5000.0,0.0,234,0,0,45,0.0,0.0,0.0,inf,0.0,0,0.0,-
+orb,"C: Rs25,000, daily loss stop 5%",25000,20832.0,-16.7,234,4,4,41,0.0,0.0,-1042.0,0.0,211.0,0,-16.7,-
+orb,"D: raw edge, 1 lot every signal, no limits",10000000,10015325.0,0.2,234,45,45,0,42.2,3387.0,-1886.0,1.31,2941.0,0,-0.1,-
+pullback,"A: Rs5,000, daily loss stop 5% (Rs250)",5000,5000.0,0.0,234,0,0,31,0.0,0.0,0.0,inf,0.0,0,0.0,-
+pullback,"B: Rs5,000, daily loss stop 15%",5000,5000.0,0.0,234,0,0,31,0.0,0.0,0.0,inf,0.0,0,0.0,-
+pullback,"C: Rs25,000, daily loss stop 5%",25000,24396.0,-2.4,234,3,3,28,33.3,1821.0,-1212.0,0.75,165.0,1,-9.0,-
+pullback,"D: raw edge, 1 lot every signal, no limits",10000000,9979671.0,-0.2,234,31,32,0,28.1,2267.0,-1771.0,0.5,2021.0,0,-0.2,-
+baseline,"A: Rs5,000, daily loss stop 5% (Rs250)",5000,5000.0,0.0,234,0,0,120,0.0,0.0,0.0,inf,0.0,0,0.0,-
+baseline,"B: Rs5,000, daily loss stop 15%",5000,5000.0,0.0,234,0,0,120,0.0,0.0,0.0,inf,0.0,0,0.0,-
+baseline,"C: Rs25,000, daily loss stop 5%",25000,24189.0,-3.2,234,6,6,114,33.3,1633.0,-1019.0,0.8,323.0,2,-12.7,-
+baseline,"D: raw edge, 1 lot every signal, no limits",10000000,9973663.0,-0.3,234,120,120,0,37.5,3580.0,-2499.0,0.86,7864.0,0,-0.6,-
