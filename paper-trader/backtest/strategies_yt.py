@@ -5,7 +5,7 @@ assumes the opposite rules (below Supertrend, RSI<30, below S1, below lower band
 import numpy as np, pandas as pd
 
 
-def add_indicators(x, daily):
+def add_indicators(x, daily, st_len=10, st_mult=3.0):
     x = x.copy()
     h, l, c = x.High, x.Low, x.Close
     # RSI 14 (Wilder)
@@ -18,9 +18,9 @@ def add_indicators(x, daily):
     x["bbu"], x["bbl"] = m + 2 * sd, m - 2 * sd
     # Supertrend 10, 3
     tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
-    atr = tr.ewm(alpha=1 / 10, adjust=False).mean()
+    atr = tr.ewm(alpha=1 / st_len, adjust=False).mean()
     hl2 = (h + l) / 2
-    ub, lb = (hl2 + 3 * atr).values, (hl2 - 3 * atr).values
+    ub, lb = (hl2 + st_mult * atr).values, (hl2 - st_mult * atr).values
     cv = c.values
     fu, fl = ub.copy(), lb.copy()
     st = np.full(len(x), np.nan); dirn = np.zeros(len(x), int)
@@ -40,16 +40,27 @@ def add_indicators(x, daily):
     return x
 
 
-def make_yt(mirror=False):
+def make_yt(mirror=False, last_entry=None, daily_trend=False):
+    """last_entry: 'HH:MM' latest bar-close time for new entries (None = engine default).
+    daily_trend: calls only if daily close > EMA20 > EMA50 (puts mirror)."""
+    le = None if last_entry is None else tuple(map(int, last_entry.split(":")))
+
     def f(ctx, i):
         b = ctx["bars"].iloc[i]
         if np.isnan(b.rsi) or np.isnan(b.bbu) or np.isnan(b.R1):
             return None
-        if b.st_dir == 1 and b.rsi > 70 and b.Close > b.R1 and b.Close > b.bbu:
-            return "C"
-        if mirror and b.st_dir == -1 and b.rsi < 30 and b.Close < b.S1 and b.Close < b.bbl:
-            return "P"
         st = ctx["state"]
+        if daily_trend and "t" not in st:
+            c = ctx["daily"].Close
+            e20, e50 = c.ewm(span=20).mean().iloc[-1], c.ewm(span=50).mean().iloc[-1]
+            st["t"] = 1 if c.iloc[-1] > e20 > e50 else -1 if c.iloc[-1] < e20 < e50 else 0
+        tclose = ctx["bars"].index[i] + pd.Timedelta(minutes=5)
+        late = le is not None and (tclose.hour, tclose.minute) > le
+        if not late:
+            if b.st_dir == 1 and b.rsi > 70 and b.Close > b.R1 and b.Close > b.bbu and (not daily_trend or st["t"] == 1):
+                return "C"
+            if mirror and b.st_dir == -1 and b.rsi < 30 and b.Close < b.S1 and b.Close < b.bbl and (not daily_trend or st["t"] == -1):
+                return "P"
         # exit signal: supertrend flips against the open side (engine only uses EXIT when a position is open)
         return "EXIT_C" if b.st_dir == -1 else ("EXIT_P" if b.st_dir == 1 else None)
     return f
