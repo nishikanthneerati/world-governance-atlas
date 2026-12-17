@@ -53,5 +53,6 @@ Full tables: `backtest/results/yt_compare_1h.csv`, `backtest/results/yt_compare_
    out of sample. That window was a strong rally, so it flatters any buy-the-breakout system.
 2. On hourly bars the system lost badly from mid-2025. Skipping quiet days (VIX < 13) cut the damage
    the most: -6.8% instead of -58%. A 25% trailing stop also helped. But nothing turned it profitable.
-3. The tweak worth carrying into the 5-year test is "skip days with VIX < 13". It helped on both
-   timeframes and in both periods.
+3. The tweak worth carrying into the 5-year test is "skip days with VIX < 13". It never made things
+   worse in a way that mattered: hourly test -6.8% vs -58%; on 5-minute bars, train +35% vs +25%,
+   test unchanged. It is still based on few trades.
