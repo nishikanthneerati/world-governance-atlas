@@ -56,6 +56,8 @@ def expiry_weekday(day):
 
 
 def lot_size(exp):
+    if exp < pd.Timestamp("2021-07-30"):   # 75 until the July 2021 series
+        return 75
     if exp < pd.Timestamp("2024-04-26"):
         return 50
     if exp < pd.Timestamp("2024-11-20"):
