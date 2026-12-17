@@ -1,0 +1,13 @@
+version,fixes,train_trades,train_win,train_pf,train_ret,train_maxdd,train_end,test_trades,test_win,test_pf,test_ret,test_maxdd,test_end
+His rules (calls only),-,30,53.3,2.12,45.2,-17.3,72583,26,38.5,0.55,-58.1,-58.1,20965
+Hard stop -30% of premium,big losers held to the close,30,46.7,1.32,19.6,-28.3,59813,26,38.5,0.63,-41.9,-54.3,29033
+Hard stop -40% of premium,big losers held to the close,30,46.7,1.28,18.0,-27.7,59005,26,38.5,0.55,-57.8,-63.5,21120
+Trailing stop 25% from peak,winners giving back gains,30,50.0,2.26,46.1,-12.9,73063,26,38.5,0.71,-28.7,-46.1,35644
+No new entries after 14:00,late entries with little time left,24,50.0,2.23,41.0,-17.3,70513,26,38.5,0.55,-58.1,-58.1,20965
+Skip expiry day,expiry-day premium decay,19,52.6,1.76,20.0,-18.0,60023,22,36.4,0.56,-42.1,-48.6,28949
+Skip days with VIX < 13,quiet days where breakouts fade,21,47.6,2.94,44.7,-13.4,72368,10,50.0,0.87,-6.8,-24.0,46617
+Only with daily uptrend,trading against the bigger trend,18,38.9,1.5,16.9,-17.3,58466,14,35.7,0.33,-60.4,-60.6,19801
+Stop for the day after -2%,repeat losses on choppy days,30,53.3,2.12,45.2,-17.3,72583,26,38.5,0.55,-58.1,-58.1,20965
+"Faster Supertrend (10,2)",slow exit gives back too much,30,53.3,2.04,43.6,-18.9,71785,26,38.5,0.55,-58.0,-58.0,20996
+Add mirrored puts,missing down days entirely,54,59.3,1.33,42.8,-21.0,71402,24,41.7,0.46,-85.2,-87.2,7423
+COMBINED (picked on train): Trailing stop 25% from peak,-,30,50.0,2.26,46.1,-12.9,73063,26,38.5,0.71,-28.7,-46.1,35644

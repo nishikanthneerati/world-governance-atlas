@@ -40,8 +40,9 @@ def add_indicators(x, daily, st_len=10, st_mult=3.0):
     return x
 
 
-def make_yt(mirror=False, last_entry=None, daily_trend=False):
-    """last_entry: 'HH:MM' latest bar-close time for new entries (None = engine default).
+def make_yt(mirror=False, last_entry=None, daily_trend=False, bar_min=5, vix_max=None, vix_min=None):
+    """vix_max: skip new entries when the previous day's India VIX is above this.
+    last_entry: 'HH:MM' latest bar-close time for new entries (None = engine default).
     daily_trend: calls only if daily close > EMA20 > EMA50 (puts mirror)."""
     le = None if last_entry is None else tuple(map(int, last_entry.split(":")))
 
@@ -54,8 +55,12 @@ def make_yt(mirror=False, last_entry=None, daily_trend=False):
             c = ctx["daily"].Close
             e20, e50 = c.ewm(span=20).mean().iloc[-1], c.ewm(span=50).mean().iloc[-1]
             st["t"] = 1 if c.iloc[-1] > e20 > e50 else -1 if c.iloc[-1] < e20 < e50 else 0
-        tclose = ctx["bars"].index[i] + pd.Timedelta(minutes=5)
+        tclose = ctx["bars"].index[i] + pd.Timedelta(minutes=bar_min)
         late = le is not None and (tclose.hour, tclose.minute) > le
+        if vix_max is not None and ctx["vol"] * 100 > vix_max:
+            late = True
+        if vix_min is not None and ctx["vol"] * 100 < vix_min:
+            late = True
         if not late:
             if b.st_dir == 1 and b.rsi > 70 and b.Close > b.R1 and b.Close > b.bbu and (not daily_trend or st["t"] == 1):
                 return "C"
