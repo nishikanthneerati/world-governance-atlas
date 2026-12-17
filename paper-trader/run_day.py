@@ -11,10 +11,18 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 
 import data
-from live import trade_day
+import live
+import live_yt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEDGER, TRADES, REPORT = (os.path.join(HERE, f) for f in ("ledger.csv", "trades.csv", "REPORT.md"))
+ACCOUNTS = {
+    "noise": dict(files=("ledger.csv", "trades.csv", "REPORT.md"), mod=live, interval="1h",
+                  title="Paper trader v2 — Nifty weekly options, trend-filtered noise-band breakout"),
+    "yt": dict(files=("yt_ledger.csv", "yt_trades.csv", "REPORT_YT.md"), mod=live_yt, interval="5m",
+               title="Paper account 2 — 'Simple Trade' podcast system (5-min Supertrend + RSI>70 + R1 + Bollinger), calls only"),
+}
+LEDGER, TRADES, REPORT = (os.path.join(HERE, f) for f in ACCOUNTS["noise"]["files"])
+TITLE = ACCOUNTS["noise"]["title"]
 HOLIDAYS = os.path.join(HERE, "holidays.txt")
 START_CAPITAL = 50000.0
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -31,13 +39,16 @@ def load_holidays():
 
 
 def read(path):
-    return pd.read_csv(path) if os.path.exists(path) and os.path.getsize(path) > 0 else pd.DataFrame()
+    try:
+        return pd.read_csv(path) if os.path.exists(path) else pd.DataFrame()
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
 
 
 def write_report(ledger, trades, path=None):
     cap = float(ledger.cap.iloc[-1]) if len(ledger) else START_CAPITAL
     wins = int((trades.pnl > 0).sum()) if len(trades) else 0
-    L = ["# Paper trader v2 — Nifty weekly options, trend-filtered noise-band breakout",
+    L = ["# " + TITLE,
          "", "Yahoo data, modelled option prices. No real money.", "",
          f"Start: Rs{START_CAPITAL:,.0f}  |  Now: **Rs{cap:,.0f}** ({(cap / START_CAPITAL - 1) * 100:+.1f}%)  |  "
          f"Days: {len(ledger)}  |  Trades: {len(trades)}  |  Wins: {wins}", "",
@@ -55,11 +66,17 @@ def write_report(ledger, trades, path=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=datetime.now(IST).strftime("%Y-%m-%d"))
-    day = pd.Timestamp(ap.parse_args().date).normalize()
+    ap.add_argument("--account", choices=list(ACCOUNTS), default="noise")
+    a = ap.parse_args()
+    day = pd.Timestamp(a.date).normalize()
+    global LEDGER, TRADES, REPORT, TITLE
+    acc = ACCOUNTS[a.account]
+    LEDGER, TRADES, REPORT = (os.path.join(HERE, f) for f in acc["files"])
+    TITLE = acc["title"]
     ledger, trades = read(LEDGER), read(TRADES)
     if len(ledger) and str(day.date()) in set(ledger.day.astype(str)):
         print(f"{day.date()}: already recorded — nothing to do."); return 0
-    h = data.hourly()
+    h = data.intraday(acc["interval"])
     h = h[["Open", "High", "Low", "Close"]].copy(); h["date"] = h.index.normalize()
     bars = h[h.date == day]
     if bars.empty:
@@ -68,7 +85,7 @@ def main():
         print(f"{day.date()}: day not complete (last bar {bars.index.max().time()}). Run after 15:30 IST."); return 2
     dly, vix = data.daily("^NSEI"), data.daily("^INDIAVIX").Close
     cap0 = float(ledger.cap.iloc[-1]) if len(ledger) else START_CAPITAL
-    tr, cap, expiry = trade_day(day, h, dly, vix, cap0, load_holidays())
+    tr, cap, expiry = acc["mod"].trade_day(day, h, dly, vix, cap0, load_holidays())
     note = "expiry day — no trades" if expiry else ("" if len(tr) else "no signal")
     ledger = pd.concat([ledger, pd.DataFrame([dict(day=str(day.date()), cap_open=round(cap0, 2), trades=len(tr),
                                                    pnl=round(cap - cap0, 2), cap=round(cap, 2), note=note)])], ignore_index=True)
@@ -76,7 +93,7 @@ def main():
         trades = pd.concat([trades, tr], ignore_index=True)
     write_report(ledger, trades)
     ledger.to_csv(LEDGER, index=False); trades.to_csv(TRADES, index=False)
-    lines = [f"{day.date()}: {len(tr)} trade(s), day P&L Rs{cap - cap0:+,.0f}, capital Rs{cap:,.0f} "
+    lines = [f"[{a.account}] {day.date()}: {len(tr)} trade(s), day P&L Rs{cap - cap0:+,.0f}, capital Rs{cap:,.0f} "
              f"({(cap / START_CAPITAL - 1) * 100:+.1f}% since start). {note}".strip()]
     for t in tr.itertuples():
         lines.append(f"  NIFTY {t.K} {'CE' if t.cp == 'C' else 'PE'} x{t.lots} lot: in {t.t_in} @ {t.entry}, "

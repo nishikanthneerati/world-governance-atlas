@@ -1,0 +1,13 @@
+data,side,expiry_day,trades,per_day,win,pf,avg_pnl,net_1lot,charges,acct50k_end,acct50k_ret,acct50k_dd
+5-min (18 Sep-16 Dec 2026),calls only (as shown),True,21,0.35,47.6,2.52,1886,39610,1857,89610,79.2,-13.1
+5-min (18 Sep-16 Dec 2026),calls only (as shown),False,17,0.28,41.2,2.12,1624,27605,1495,77605,55.2,-13.1
+5-min (18 Sep-16 Dec 2026),calls + mirrored puts,True,40,0.67,55.0,2.76,2011,80445,3535,142832,185.7,-21.0
+5-min (18 Sep-16 Dec 2026),calls + mirrored puts,False,32,0.53,53.1,2.59,1941,62114,2828,123846,147.7,-13.1
+15-min (18 Sep-16 Dec 2026),calls only (as shown),True,18,0.3,66.7,2.71,1813,32638,1576,82638,65.3,-10.8
+15-min (18 Sep-16 Dec 2026),calls only (as shown),False,13,0.22,61.5,2.2,1526,19843,1134,69843,39.7,-12.7
+15-min (18 Sep-16 Dec 2026),calls + mirrored puts,True,26,0.43,69.2,3.16,2132,55432,2288,98438,96.9,-13.1
+15-min (18 Sep-16 Dec 2026),calls + mirrored puts,False,20,0.33,70.0,3.91,2446,48920,1778,98920,97.8,-9.5
+1-hour (Mar 2024-Dec 2026),calls only (as shown),True,57,0.08,45.6,0.93,-104,-5953,4298,44046,-11.9,-40.9
+1-hour (Mar 2024-Dec 2026),calls only (as shown),False,41,0.06,43.9,0.86,-195,-7977,3139,42023,-16.0,-38.5
+1-hour (Mar 2024-Dec 2026),calls + mirrored puts,True,115,0.17,51.3,0.84,-317,-36433,8694,13161,-73.7,-83.2
+1-hour (Mar 2024-Dec 2026),calls + mirrored puts,False,86,0.13,51.2,0.73,-515,-44296,6551,10052,-79.9,-84.0

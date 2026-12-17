@@ -106,6 +106,8 @@ class Cfg:
     flat_time: str = "15:15"
     trade_expiry_day: bool = False
     one_lot: bool = False         # research mode: always 1 lot, ignore capital
+    prem_pct: float = None        # if set: pick the strike whose premium is closest to prem_pct * Nifty
+    lot_capital: float = None     # with prem_pct: lots = capital // lot_capital (e.g. 1 lot per Rs50,000)
 
 
 def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label="", holidays=frozenset()):
@@ -169,7 +171,7 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
                             pos["stop"] = max(pos["stop"], pos["peak"] * (1 - cfg.trail))
                 if ex is None:
                     sig = strategy(ctx, i)
-                    if sig == "EXIT" or (sig in ("C", "P") and sig != cp):
+                    if sig == "EXIT" or sig == "EXIT_" + cp or (sig in ("C", "P") and sig != cp):
                         ex = (sell(bs(b.Close, K, T_years(t_close, exp), vol, cp)), "signal", b.Close)
                 if ex is not None:
                     xp, why, Sx = ex
@@ -199,7 +201,19 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
             S = float(b.Close)
             atm = round(S / 50) * 50
             chosen = None
-            for k in range(cfg.max_otm + 1):
+            if cfg.prem_pct:
+                tgt = cfg.prem_pct * S
+                best = None
+                for k in range(-30, 31):
+                    K = atm + 50 * k
+                    e = buy(bs(S, K, T_years(t_close, exp), vol, sig))
+                    if best is None or abs(e - tgt) < abs(best[1] - tgt):
+                        best = (K, e)
+                K, e = best
+                lots = 1 if cfg.one_lot else min(max(1, int(cap // cfg.lot_capital)), int(cap // (e * ls)))
+                if lots >= 1:
+                    chosen = (K, e, lots)
+            for k in ([] if cfg.prem_pct else range(cfg.max_otm + 1)):
                 K = atm + 50 * k if sig == "C" else atm - 50 * k
                 e = buy(bs(S, K, T_years(t_close, exp), vol, sig))
                 if e < 1:

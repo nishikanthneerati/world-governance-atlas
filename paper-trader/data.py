@@ -10,7 +10,11 @@ def _clean(d):
 
 
 def hourly(period="60d"):
-    d = _clean(yf.download("^NSEI", period=period, interval="1h", progress=False, auto_adjust=False))
+    return intraday("1h", period)
+
+
+def intraday(interval="1h", period="60d"):
+    d = _clean(yf.download("^NSEI", period=period, interval=interval, progress=False, auto_adjust=False))
     idx = pd.to_datetime(d.index)
     idx = idx.tz_convert("Asia/Kolkata") if idx.tz is not None else idx.tz_localize("Asia/Kolkata")
     d.index = idx.tz_localize(None)
