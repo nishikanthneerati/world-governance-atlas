@@ -1,0 +1,9 @@
+version,one_lot_per,end,ret,cagr,maxdd,max_lots
+His rules (calls only),25000,10753,-78.5,-23.6,-94.5,7
+His rules (calls only),50000,142073,184.1,20.1,-62.4,4
+His rules (calls only),100000,156620,213.2,22.1,-47.0,1
+His rules (calls only),200000,156620,213.2,22.1,-47.0,1
+Calls + mirrored puts,25000,4848908,9597.8,122.8,-95.0,218
+Calls + mirrored puts,50000,8049835,15999.7,143.5,-72.4,170
+Calls + mirrored puts,100000,1043623,1987.2,70.3,-72.4,10
+Calls + mirrored puts,200000,480769,861.5,48.6,-72.4,2
