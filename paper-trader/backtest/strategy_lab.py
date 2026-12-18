@@ -52,6 +52,7 @@ def prepare(intra, daily):
 
 TRADING = [True]   # variance clock (below) vs plain calendar seconds
 DAY_SHARE = 0.7    # share of a day's variance that happens during the session
+MIN_BARS = 40      # a day needs this many 5-min bars to be traded (live mode lowers it for the day in progress)
 
 
 class Day:
@@ -389,7 +390,7 @@ def run_all(start, end, intra_over=None, holidays=frozenset(), only=None, chains
         for day in days:
             if day < T(start) or day > T(end): continue
             bars = groups[day]
-            if len(bars) < 40 or bars.R1.isna().iat[0]: continue
+            if len(bars) < MIN_BARS or bars.R1.isna().iat[0]: continue
             pv = vix[vix.index < day]
             if not len(pv): continue
             vixv = float(pv.iloc[-1])

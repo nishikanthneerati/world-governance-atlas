@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trading desk</title>
+<meta name="claude:search" content="One trading desk for Nifty options: only the strategies that made money on five years of real option prices, each with Rs1 lakh, traded on paper every day on live market data. Live positions, backtest equity curves, research findings with sources, and a graveyard of strategies that failed, kept as lessons.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#686868,#9c9c9c);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--up:light-dark(#0a7a3d,#3ccf7d);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 12px;font-weight:800;font-stretch:112%}
+h3{font-size:19px;margin:0 0 6px;font-stretch:112%}
+.sub{color:var(--mut);margin:8px 0 0;max-width:75ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px;margin-top:24px;border-top:2px solid var(--ink)}
+.fig{padding:12px 0 0}
+.fig b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{color:var(--mut);font-size:14px}
+.neg{color:var(--red)}.pos{color:var(--up)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,select:focus-visible,.lb button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.lb{border-top:2px solid var(--ink)}
+.lb button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:10px;align-items:center;width:100%;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-variant-numeric:tabular-nums}
+.lb button:hover,.lb button[aria-current=true]{background:var(--soft)}
+.lb .hd{cursor:default;font-size:13px;color:var(--mut);padding:8px 0}
+.lb .hd:hover{background:none}
+.rk{font-weight:800;font-stretch:112%;color:var(--mut)}
+.nm b{display:block;font-size:16px;line-height:1.25}
+.nm small{color:var(--mut);font-size:13px}
+.r{text-align:right}
+.big{font-weight:800;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;background:var(--red);color:#fff;margin-left:4px;vertical-align:1px}
+.tag.ok{background:var(--up)}
+svg{display:block;width:100%}
+@media(max-width:760px){.lb button{grid-template-columns:2em minmax(0,1fr) minmax(0,auto)}.lb .c3,.lb .c4,.lb .c5,.lb .c6{display:none}.lb .hd .c3,.lb .hd .c4,.lb .hd .c5,.lb .hd .c6{display:none}}
+.detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:8px}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-top:2px solid var(--ink)}
+.kv div{padding:10px 0;border-bottom:1px solid var(--line)}
+.kv span{display:block;color:var(--mut);font-size:13px}
+.kv b{font-size:20px;font-variant-numeric:tabular-nums}
+.yrs div{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) 4.5em;align-items:center;gap:0;padding:4px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.yrs .l{display:flex;justify-content:flex-end}.yrs .l s,.yrs .rr s{display:block;height:16px;text-decoration:none}
+.yrs .l s{background:var(--red)}.yrs .rr s{background:var(--ink)}
+.yrs em{font-style:normal;text-align:right}
+.heat{display:grid;grid-template-columns:3em repeat(12,minmax(0,1fr));gap:2px;font-size:12px;margin-top:14px}
+.heat i{font-style:normal;aspect-ratio:1.4;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.heat .h{color:var(--mut);aspect-ratio:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bars s{display:block;height:18px;background:var(--ink);text-decoration:none}
+.bars s.r{background:var(--red)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lessons{counter-reset:l;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.lessons div{padding:14px 0;border-bottom:1px solid var(--line)}
+.lessons b{display:block;font-size:18px;font-stretch:112%;line-height:1.2;margin-bottom:4px}
+.lessons p{margin:0;color:var(--mut)}
+.dark{background:#111;color:#f2f2f2}
+.dark .sub,.dark p,.dark td{color:#c4c4c4}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:6px 8px 6px 0}
+.dark th{border-color:#f2f2f2;color:#9c9c9c}
+td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0}
+.dark td{border-color:#2c2c2c}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+ul.n{padding-left:18px;margin:0}ul.n li{margin:6px 0;max-width:75ch}
+.empty{color:var(--mut);padding:18px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px;border-top:2px solid var(--ink)}
+.card{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.card .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.card b.n{font-size:16px;line-height:1.25}
+.card .eqv{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .meta{color:var(--mut);font-size:13px;margin-top:2px}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;margin-right:6px;border:1.5px solid var(--ink)}
+.st.on{background:var(--red);border-color:var(--red);color:#fff}.st.done{background:var(--ink);color:var(--bg)}
+.legs{font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.legs div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5em 5em;gap:6px;padding:2px 0;border-top:1px dotted var(--line)}
+.rule{margin:10px 0 0;padding:10px 12px;background:var(--soft);max-width:75ch}
+.grade{display:inline-block;width:1.6em;text-align:center;font-weight:800;border:1.5px solid currentColor;margin-right:8px}
+.res{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.res .ok{color:var(--up);font-weight:700}.res .no{color:var(--red);font-weight:700}
+.dark .res{color:#c4c4c4}
+.why{font-size:12px;font-weight:700;padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);display:inline-block}.dot.on{background:var(--up)}
+a{color:inherit}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="headline">Loading the desk…</h1>
+  <p class="sub" id="lede"></p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Live paper desk</h2>
+  <p class="sub" style="margin:-4px 0 12px"><span class="pill"><span class="dot" id="ldot"></span><span id="lupd">Waiting for live data…</span></span></p>
+  <p class="sub" id="lsub" style="margin:0 0 12px"></p>
+  <div class="live" id="live"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Winners on five years of real prices</h2>
+  <p class="sub" id="wsub" style="margin:-4px 0 12px"></p>
+  <div class="bar"><label for="sort" class="sub" style="margin:0;align-self:center">Sort by</label>
+    <select id="sort"><option value="test">2024–26 (years no tweak saw)</option><option value="per_year">Return per year</option><option value="maxdd">Smallest drawdown</option><option value="end">Rs1 lakh became</option></select></div>
+  <div class="lb" id="lb"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="det"><div class="wrap">
+  <h2 id="dname">Strategy</h2>
+  <p class="sub" id="dsub" style="margin:-4px 0 0"></p>
+  <p class="rule" id="drule"></p>
+  <div class="detail" style="margin-top:18px">
+    <div><svg id="eq" height="260" role="img" aria-label="Equity curve of Rs1 lakh"></svg>
+      <div class="heat" id="heat"></div></div>
+    <div><div class="kv" id="kv"></div><h3 style="margin-top:18px">Year by year</h3><div class="yrs" id="yrs"></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Stock options and index signals right now</h2>
+  <p class="sub" style="margin:-4px 0 12px" id="ssub">The Simple Trade scanner on Nifty, Bank Nifty and ten large stocks: how many of the four entry conditions each one meets this bar.</p>
+  <div class="scroll"><table class="stack" id="scan"><thead><tr><th>Instrument</th><th class="n">Price</th><th class="n">Call conditions</th><th class="n">Put conditions</th><th>Trade today</th></tr></thead><tbody><tr><td colspan="5" class="empty">Waiting for live data…</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the research says, and what our data said back</h2>
+  <p class="sub" style="margin:-4px 0 12px">Evidence grade: A peer-reviewed, B study with data, C practitioner or anecdotal. Each idea was turned into exact rules and run on the same real prices.</p>
+  <div class="lessons" id="research" style="border-top:2px solid var(--ink)"></div>
+  <ul class="n" id="nf" style="margin-top:16px;color:var(--mut)"></ul>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>The graveyard: what didn't work</h2>
+  <p class="sub" id="gsub" style="margin:-4px 0 14px"></p>
+  <div class="bar" id="gchips" role="group" aria-label="Filter the graveyard"></div>
+  <div class="scroll"><table class="stack" id="grave"><thead><tr><th>Strategy</th><th>Why it's here</th><th class="n">Rs1 lakh became</th><th class="n">Per year</th><th class="n">2021–23</th><th class="n">2024–26</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:36px">Lessons</h2>
+  <div class="lessons" id="lessons" style="border-color:#f2f2f2"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>The marketplace, surveyed</h2>
+    <p class="sub" id="mkt" style="margin:-4px 0 12px"></p>
+    <h3>Live deployments by strategy type</h3>
+    <div class="bars" id="arch"></div>
+  </div>
+  <div>
+    <h2>How this works</h2>
+    <ul class="n">
+      <li><b>Winner rule.</b> Never wiped out, made money over Jun 2021–Jul 2026, made money on 2021–23, and made at least 5% a year on 2024–26. The last test uses years that no tweak was fitted to.</li>
+      <li><b>Backtest prices are real.</b> 1-minute traded Nifty option prices (free public dataset, thetrademarkk, CC BY-NC), nearest weekly expiry, resampled to 5 minutes. 0.5% plus Rs0.25 slippage a side and full Zerodha charges.</li>
+      <li><b>Rs1 lakh each, no compounding.</b> Capital per lot: Rs50,000 for buying, about 12% of contract value for naked selling, the wing width for hedged trades. "Needs more" means one lot needs more than Rs1 lakh of margin; the returns are scaled to Rs1 lakh.</li>
+      <li><b>Paper trades are model-priced.</b> There is no free live option chain, so live trades are priced with Black-Scholes on India VIX. In the backtest that model misjudged selling strategies in both directions. Read the live desk as "did the rule fire, and roughly how did it go", and the backtest as the evidence.</li>
+      <li><b>Every trading day</b> the desk runs each winner on live 5-minute data, enters and exits by its rules, and books closed trades to a permanent ledger.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>(v<0?'−':'')+'Rs'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const sinr=v=>(v>0?'+':v<0?'−':'')+'Rs'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const lakh=v=>v>=1e7?'Rs'+(v/1e7).toFixed(2)+' cr':'Rs'+(v/1e5).toFixed(2)+' L';
+const pct=(v,d=1)=>v==null?'–':(v>0?'+':'')+Number(v).toFixed(d)+'%';
+const hm=t=>t==null?'':String(t).padStart(4,'0').replace(/(\d\d)(\d\d)/,'$1:$2');
+let D,cur,LIVE=null,SCAN=null,gfil='All';
+function bars(el,rows,fmt){const m=Math.max(1,...rows.map(r=>Math.abs(r[1])));el.innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><s class="${r[1]<0?'r':''}" style="width:${Math.max(1,Math.abs(r[1])/m*100)}%"></s><em>${esc(fmt(r[1]))}</em></div>`).join('')}
+function spark(c){const v=c.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,...v);const pts=v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(30-(y-mn)/(mx-mn)*28).toFixed(1)}`).join(' ');const by=(30-(100000-mn)/(mx-mn)*28).toFixed(1);return `<svg viewBox="0 0 100 31" preserveAspectRatio="none" style="height:30px"><line x1="0" x2="100" y1="${by}" y2="${by}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--up)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+function list(){
+  const k=$('sort').value;
+  const r=[...D.winners].sort((a,b)=>k==='maxdd'?b.maxdd-a.maxdd:b[k]-a[k]);
+  $('lb').innerHTML=`<button class="hd" tabindex="-1" aria-hidden="true"><span>#</span><span>Strategy</span><span class="r">Rs1 lakh became</span><span class="r c3">Per year</span><span class="r c4">Max DD</span><span class="r c5">2024–26</span><span class="c6">Equity</span></button>`+r.map((x,i)=>`<button data-n="${esc(x.name)}" aria-current="${cur&&cur.name===x.name}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(x.name)}${x.fits?'':'<span class="tag">needs more</span>'}</b><small>${esc(x.grp)} · ${x.trades} trades</small></span><span class="r big pos">${esc(lakh(x.end))}</span><span class="r c3">${esc(pct(x.per_year))}</span><span class="r c4">${esc(x.maxdd)}%</span><span class="r c5">${esc(pct(x.test))}</span><span class="c6">${spark(x.curve)}</span></button>`).join('');
+}
+function draw(){
+  const x=cur,svg=$('eq'),W=svg.clientWidth||600,H=260,pl=58,pb=24,pt=10;
+  const v=x.curve.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,...v)*1.05;
+  const X=i=>pl+i/(v.length-1)*(W-pl-8),Y=y=>pt+(1-(y-mn)/(mx-mn))*(H-pt-pb);
+  const ticks=[mn,100000,(mx/1.05)].filter((t,i,a)=>a.indexOf(t)===i);
+  const yrs=[];x.curve.forEach((p,i)=>{const y=p[0].slice(0,4);if(!yrs.find(q=>q[0]===y))yrs.push([y,i])});
+  const tr=x.curve.findIndex(p=>p[0]>'2023-12-31');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=(tr>0?`<rect x="${X(tr)}" y="${pt}" width="${W-8-X(tr)}" height="${H-pt-pb}" fill="var(--soft)"/><text x="${X(tr)+6}" y="${pt+14}" font-size="12" fill="var(--mut)">2024–26: unseen years</text>`:'')+
+   ticks.map(t=>`<line x1="${pl}" x2="${W-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===100000?'var(--ink)':'var(--line)'}" stroke-dasharray="${t===100000?'4 3':''}"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${esc(lakh(t))}</text>`).join('')+
+   yrs.map(([y,i])=>`<text x="${X(i)}" y="${H-6}" font-size="12" fill="var(--mut)">${y}</text>`).join('')+
+   `<polyline points="${v.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="var(--up)" stroke-width="2.2"/>`;
+}
+function show(n){
+  cur=D.winners.find(r=>r.name===n)||D.winners[0];
+  $('dname').textContent=cur.name;
+  $('dsub').textContent=`${cur.grp} · Rs1 lakh became ${lakh(cur.end)} · ${cur.trades} trades · ${cur.src==='positional'?'held overnight or for days':'in and out the same day'}`;
+  $('drule').textContent='Rules: '+cur.rule;
+  const kv=[['Return per year',pct(cur.per_year)],['Max drawdown',cur.maxdd+'%'],['2021–23',pct(cur.train)],['2024–26 (unseen)',pct(cur.test)],['Winning trades',cur.win+'%'],['Profit factor',cur.pf??'–'],['Worst trade on Rs1 lakh',inr(cur.worst)],['Best trade on Rs1 lakh',inr(cur.best)],['Capital for one lot',inr(cur.cap_lot)],['Fits in Rs1 lakh',cur.fits?'Yes':'No, scaled']];
+  $('kv').innerHTML=kv.map(k=>`<div><span>${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join('');
+  const ys=Object.entries(cur.by_year),m=Math.max(1,...ys.map(y=>Math.abs(y[1])));
+  $('yrs').innerHTML=ys.map(([y,v])=>`<div><span>${esc(y)}</span><span class="l">${v<0?`<s style="width:${Math.abs(v)/m*100}%"></s>`:''}</span><span class="rr">${v>0?`<s style="width:${v/m*100}%"></s>`:''}</span><em class="${v<0?'neg':''}">${esc(pct(v))}</em></div>`).join('');
+  const bm=cur.by_month,Y=[...new Set(Object.keys(bm).map(k=>k.slice(0,4)))];
+  const mm=Math.max(1,...Object.values(bm).map(Math.abs));
+  $('heat').innerHTML='<i class="h"></i>'+['J','F','M','A','M','J','J','A','S','O','N','D'].map(c=>`<i class="h">${c}</i>`).join('')+Y.map(y=>`<i class="h">${y}</i>`+Array.from({length:12},(_,i)=>{const v=bm[`${y}-${String(i+1).padStart(2,'0')}`];if(v==null)return '<i></i>';const a=Math.min(1,Math.abs(v)/mm)*.85+.1;return `<i title="${y}-${i+1}: ${esc(pct(v))}" style="background:color-mix(in srgb,${v<0?'var(--red)':'var(--up)'} ${Math.round(a*100)}%,transparent);color:${a>.5?'#fff':'var(--ink)'}">${Math.round(v)}</i>`}).join('')).join('');
+  draw();list();
+}
+function figs(){
+  if(!D)return;const T=D.totals;
+  const f=[[`${T.winners} of ${T.tested}`,'strategies pass the winner rule',1],[lakh(T.port_end),`Backtest: Rs${T.port_start/1e5} lakh, Rs1 lakh in each winner`,1]];
+  if(LIVE){const tot=LIVE.strategies.reduce((a,s)=>a+s.equity-LIVE.capital,0),td=LIVE.strategies.reduce((a,s)=>a+s.today,0);
+    f.push([sinr(td),'Paper P&L today, all winners',td],[sinr(tot),'Paper P&L since '+LIVE.start,tot],[LIVE.spot.toLocaleString('en-IN'),'Nifty · VIX '+LIVE.vix,0]);}
+  $('figs').innerHTML=f.map(x=>`<div class="fig"><b class="${x[2]<0?'neg':x[2]>0?'pos':''}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+}
+function legRow(l){return `<div><span>${l.side<0?'Sold':'Bought'}</span><span>${esc(l.K)} ${l.cp==='C'?'CE':'PE'}</span><span class="r">${esc(l.entry)}</span><span class="r">${esc(l.now)}</span></div>`}
+function renderLive(){
+  if(!LIVE||!D)return;const s=LIVE;
+  $('ldot').className='dot'+(s.market_open?' on':'');
+  $('lupd').textContent=(s.market_open?'Market open · ':'Market closed · ')+'updated '+s.updated+' IST';
+  const open=s.strategies.reduce((a,x)=>a+x.open.length,0);
+  $('lsub').textContent=`Each winner has Rs1 lakh of paper money from ${s.start}. ${open?open+' position'+(open>1?'s':'')+' open right now.':'No positions open right now.'} Positional strategies enter at the start of each weekly cycle or at 15:15, so some days nothing fires.`;
+  const order=[...s.strategies].sort((a,b)=>(b.open.length-a.open.length)||(Math.abs(b.today)-Math.abs(a.today)));
+  $('live').innerHTML=order.map(x=>{const st=x.open.length?'<span class="st on">In position</span>':x.today?'<span class="st done">Closed today</span>':'<span class="st">Waiting</span>';
+    const pos=x.open.map(o=>`<div class="legs"><div style="color:var(--mut);border:0"><span>Entered</span><span>${esc(o.entry_day)} ${esc(hm(o.entry_t))}</span><span class="r">Entry</span><span class="r">Now</span></div>${(o.legs||[]).map(legRow).join('')}<div style="border:0"><span></span><span>Open P&amp;L</span><span></span><span class="r ${o.pnl<0?'neg':'pos'}">${esc(sinr(o.pnl))}</span></div></div>`).join('');
+    const last=x.recent.length?`Last: ${x.recent[x.recent.length-1].exit_day} ${sinr(x.recent[x.recent.length-1].pnl)}`:'No closed trades yet';
+    return `<div class="card"><div class="top"><b class="n">${esc(x.name)}</b><span class="eqv ${x.equity<1e5?'neg':x.equity>1e5?'pos':''}">${esc(inr(x.equity))}</span></div>
+      <div class="meta">${st}Today ${esc(sinr(x.today))} · ${x.trades} trades, ${x.wins} won · ${esc(last)}</div>${pos}</div>`}).join('');
+  figs();
+}
+function renderScan(){
+  if(!SCAN)return;const s=SCAN,tb=$('scan').tBodies[0];
+  const tr=s.today||[];
+  $('ssub').textContent=`The Simple Trade scanner, updated ${s.updated||''} IST: how many of the four entry conditions each instrument meets on the latest 5-minute bar. Four of four fires a paper trade.`;
+  tb.innerHTML=(s.instruments||[]).map(i=>{const c=i;const nc=(c.call||[]).filter(Boolean).length,np=(c.put||[]).filter(Boolean).length;const t=tr.filter(x=>x.name===i.name).map(x=>`${x.K} ${x.cp==='C'?'CE':'PE'} ${x.t_in}${x.t_out?'–'+x.t_out:''} ${sinr(x.pnl)}`).join('; ');
+    return `<tr><td>${esc(i.name)}</td><td class="n">${esc(c.close??i.price??'')}</td><td class="n ${nc===4?'pos':''}">${nc}/4</td><td class="n ${np===4?'neg':''}">${np}/4</td><td>${esc(t)}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No scanner data yet.</td></tr>';
+}
+function grave(){
+  const rows=D.graveyard.filter(r=>gfil==='All'||r.why===gfil);
+  $('grave').tBodies[0].innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:#9c9c9c">${esc(r.grp)} · ${r.trades} trades</small></td><td><span class="why">${esc(r.why)}</span></td><td class="n">${r.blown?'Wiped out '+esc(r.blown):esc(lakh(r.end))}</td><td class="n">${r.blown?'–':esc(pct(r.per_year))}</td><td class="n">${esc(pct(Math.max(r.train,-100)))}</td><td class="n">${esc(pct(Math.max(r.test,-100)))}</td></tr>`).join('');
+}
+function boot(d){
+  D=d;const T=d.totals;
+  $('headline').textContent=`${T.winners} strategies made money on five years of real Nifty option prices. They are the only ones on the desk.`;
+  $('lede').textContent=`${T.tested} strategies tested, from Indian algo marketplaces, YouTube staples, academic papers and our own tweaks, each with Rs1 lakh from ${d.start} to ${d.end}. ${T.wiped} were wiped out and ${T.losers} lost money; they are kept below as lessons. The winners are paper-traded every day on live data.`;
+  $('wsub').textContent=`Each started with Rs1 lakh. Ranked by 2024–26 by default, the years no rule or tweak was fitted to. Pick one to see its rules and equity curve.`;
+  const ws=['All',...new Set(d.graveyard.map(r=>r.why))];
+  $('gchips').innerHTML=ws.map(g=>`<button class="chip" style="border-color:#f2f2f2;${g===gfil?'background:#f2f2f2;color:#111':'background:#111;color:#f2f2f2'}" aria-pressed="${g===gfil}" data-g="${esc(g)}">${esc(g)} (${g==='All'?d.graveyard.length:d.graveyard.filter(r=>r.why===g).length})</button>`).join('');
+  $('gsub').textContent=`${d.graveyard.length} strategies that failed the winner rule. Nothing here is traded; it stays so we remember why.`;
+  grave();
+  $('research').innerHTML=d.research.map(r=>`<div><b><span class="grade">${esc(r.g)}</span>${esc(r.t)}</b><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.src)}</a></p>${r.results.map(x=>`<span class="res"><span class="${x.winner?'ok':'no'}">${x.winner?'Works':'Failed'}</span> ${esc(x.name)}: ${esc(pct(x.per_year))} a year, ${esc(pct(Math.max(x.test,-100)))} on 2024–26</span>`).join('')}</div>`).join('');
+  $('nf').innerHTML=d.not_found.map(t=>`<li>${esc(t)}</li>`).join('');
+  $('lessons').innerHTML=d.lessons.map(l=>`<div><b>${esc(l[0])}</b><p>${esc(l[1])}</p></div>`).join('');
+  const L=d.landscape;
+  $('mkt').textContent=`${L.total} public Tradetron listings. ${L.zero} of them (${Math.round(L.zero/L.total*100)}%) have no live deployment at all. Their logic and returns are not public, so the common types were rebuilt and tested here instead.`;
+  bars($('arch'),L.arch.filter(a=>a.deploys>0).slice(0,10).map(a=>[a.arch,a.deploys]),v=>String(v));
+  figs();show(D.winners[0].name);renderLive();
+}
+$('sort').addEventListener('change',list);
+$('gchips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gfil=b.dataset.g;boot(D)});
+$('lb').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;show(b.dataset.n);$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+new ResizeObserver(()=>cur&&draw()).observe($('eq'));
+addEventListener('claude:export',e=>D&&e.detail.setRows('#lb',D.winners.map(r=>({Strategy:r.name,Family:r.grp,'Rs1 lakh became':r.end,'Per year %':r.per_year,'Max DD %':r.maxdd,'2021-23 %':r.train,'2024-26 %':r.test,'Win %':r.win,Trades:r.trades,Rules:r.rule}))));
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(boot).catch(e=>{$('headline').textContent='Could not load the results file ('+e.message+').'});
+(async()=>{
+  const timer=setTimeout(()=>{$('lupd').textContent='Live data has not arrived yet.'},8000);
+  let db;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(!db){clearTimeout(timer);$('lupd').textContent='Live data is not available in this view.';return}
+  db.doc('live/desk').onSnapshot(s=>{clearTimeout(timer);if(!s.exists)return;LIVE=s.data();try{renderLive()}catch(e){$('lupd').textContent='Display error: '+e.message}},e=>{$('lupd').textContent='Data error: '+e.message});
+  db.doc('live/now').onSnapshot(s=>{if(!s.exists)return;SCAN=s.data();try{renderScan()}catch(e){}},()=>{});
+})();
+}
+</script>
+</body>
+</html>

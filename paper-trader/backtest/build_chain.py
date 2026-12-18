@@ -7,6 +7,7 @@ import glob, os, sys
 import pandas as pd
 
 src, sym, out = sys.argv[1], sys.argv[2], sys.argv[3]
+BAND = float(sys.argv[4]) if len(sys.argv) > 4 else 0.03   # strikes kept: within BAND of the day open
 spot = pd.read_parquet(os.path.join(src, "index", f"{sym}.parquet"))
 spot["ts"] = pd.to_datetime(spot.timestamp).dt.tz_convert("Asia/Kolkata").dt.tz_localize(None)
 day_open = spot.groupby(spot.ts.dt.normalize()).open.first()
@@ -25,7 +26,7 @@ for f in files:
     if x.empty:
         continue
     o = x.day.map(day_open)
-    x = x[(x.strike - o).abs() <= 0.03 * o]
+    x = x[(x.strike - o).abs() <= BAND * o]
     x = x.set_index("ts")
     g = x.groupby(["day", "strike", "option_type"])
     bars = g.resample("5min").agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}).dropna(subset=["close"])

@@ -1,0 +1,158 @@
+[
+ {
+  "name": "BTST: buy ATM in direction of a strong close",
+  "src": "positional",
+  "grp": "Overnight buying",
+  "kind": "long",
+  "bt": {
+   "per_year": 66.7,
+   "test": 88.9,
+   "maxdd": -27.0,
+   "win": 45.3,
+   "end": 444327
+  }
+ },
+ {
+  "name": "Simple Trade c+p, 30% SL",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "long",
+  "bt": {
+   "per_year": 36.4,
+   "test": 40.9,
+   "maxdd": -39.2,
+   "win": 35.2,
+   "end": 287816
+  }
+ },
+ {
+  "name": "Simple Trade c+p, max 3 trades/day",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "long",
+  "bt": {
+   "per_year": 37.1,
+   "test": 38.8,
+   "maxdd": -35.0,
+   "win": 38.3,
+   "end": 291345
+  }
+ },
+ {
+  "name": "Simple Trade c+p, skip expiry day",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "long",
+  "bt": {
+   "per_year": 21.0,
+   "test": 32.0,
+   "maxdd": -54.9,
+   "win": 39.5,
+   "end": 208189
+  }
+ },
+ {
+  "name": "Weekly short strangle 2%, hold to expiry, no SL",
+  "src": "positional",
+  "grp": "Positional / overnight selling",
+  "kind": "naked",
+  "bt": {
+   "per_year": 34.1,
+   "test": 30.2,
+   "maxdd": -15.8,
+   "win": 83.7,
+   "end": 276179
+  }
+ },
+ {
+  "name": "Weekly short strangle 1%, hold to expiry, 50% SL/leg",
+  "src": "positional",
+  "grp": "Positional / overnight selling",
+  "kind": "naked",
+  "bt": {
+   "per_year": 19.9,
+   "test": 17.2,
+   "maxdd": -16.9,
+   "win": 73.9,
+   "end": 202918
+  }
+ },
+ {
+  "name": "Expiry straddle, 40% SL",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 14.9,
+   "test": 13.9,
+   "maxdd": -8.6,
+   "win": 64.7,
+   "end": 176841
+  }
+ },
+ {
+  "name": "Strangle 1% from 1 day before expiry, 50% SL/leg",
+  "src": "positional",
+  "grp": "Positional / overnight selling",
+  "kind": "naked",
+  "bt": {
+   "per_year": 9.8,
+   "test": 13.3,
+   "maxdd": -13.7,
+   "win": 69.8,
+   "end": 150413
+  }
+ },
+ {
+  "name": "9:20 straddle, expiry day only",
+  "src": "intraday",
+  "grp": "Short straddle",
+  "kind": "naked",
+  "bt": {
+   "per_year": 16.0,
+   "test": 13.0,
+   "maxdd": -10.2,
+   "win": 51.6,
+   "end": 182417
+  }
+ },
+ {
+  "name": "Expiry straddle, VIX > 13 only",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 14.9,
+   "test": 11.0,
+   "maxdd": -10.2,
+   "win": 53.6,
+   "end": 176797
+  }
+ },
+ {
+  "name": "Expiry straddle + 3% wings (fits Rs1L)",
+  "src": "intraday",
+  "grp": "Tweaks (lessons applied)",
+  "kind": "hedged",
+  "bt": {
+   "per_year": 19.4,
+   "test": 8.6,
+   "maxdd": -49.0,
+   "win": 50.8,
+   "end": 200225
+  }
+ },
+ {
+  "name": "Weekly iron condor 1.5% / 3%, 50% combined SL",
+  "src": "positional",
+  "grp": "Positional / overnight selling",
+  "kind": "hedged",
+  "bt": {
+   "per_year": 28.0,
+   "test": 7.5,
+   "maxdd": -61.3,
+   "win": 48.2,
+   "end": 244597
+  }
+ }
+]
