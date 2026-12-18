@@ -67,6 +67,25 @@ def lot_size(exp):
     return 65
 
 
+# ---- instrument hooks (defaults = Nifty); set_instrument() swaps them for other underlyings ----
+STRIKE_STEP = [50]
+VOL_MULT = [1.0]          # option IV = previous-day India VIX x VOL_MULT
+def expiry_candidate(d):
+    return d.weekday() == expiry_weekday(d)
+
+
+def last_weekday_of_month(d, wd):
+    return d.weekday() == wd and (d + pd.Timedelta(days=7)).month != d.month
+
+
+def set_instrument(strike_step=50, vol_mult=1.0, lot_fn=None, expiry_fn=None):
+    """Swap the Nifty defaults for another underlying (BankNifty, a stock...). lot_fn(exp)->units, expiry_fn(day)->bool."""
+    global lot_size, expiry_candidate
+    STRIKE_STEP[0], VOL_MULT[0] = strike_step, vol_mult
+    lot_size = lot_fn or _NIFTY_LOT
+    expiry_candidate = expiry_fn or _NIFTY_EXP
+
+
 class Calendar:
     def __init__(self, trading_days, holidays=frozenset()):
         self.td = set(trading_days)
@@ -76,7 +95,7 @@ class Calendar:
     def expiry_after(self, day):
         d = day + pd.Timedelta(days=1)
         while True:
-            if d.weekday() == expiry_weekday(d):
+            if expiry_candidate(d):
                 e = d
                 while e > day and (e in self.hol or e.weekday() >= 5 or (e <= self.last and e not in self.td)):
                     e -= pd.Timedelta(days=1)
@@ -86,6 +105,9 @@ class Calendar:
 
     def is_expiry(self, day):
         return self.expiry_after(day - pd.Timedelta(days=1)).normalize() == day
+
+
+_NIFTY_LOT, _NIFTY_EXP = lot_size, expiry_candidate
 
 
 def T_years(ts, exp):
@@ -138,7 +160,7 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
         prevd = daily[daily.index < day]
         if len(prevd) < 60:
             continue
-        vol = float(vix[vix.index < day].iloc[-1]) / 100
+        vol = float(vix[vix.index < day].iloc[-1]) / 100 * VOL_MULT[0]
         exp = cal.expiry_after(day) if not (cal.is_expiry(day) and cfg.trade_expiry_day) else day + pd.Timedelta(hours=15, minutes=30)
         ls = lot_size(exp)
         ctx = dict(day=day, bars=bars, daily=prevd, vix=vix[vix.index < day], vol=vol, state={})
@@ -203,13 +225,14 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
             if sig not in ("C", "P"):
                 continue
             S = float(b.Close)
-            atm = round(S / 50) * 50
+            stp = STRIKE_STEP[0]
+            atm = round(S / stp) * stp
             chosen = None
             if cfg.prem_pct:
                 tgt = cfg.prem_pct * S
                 best = None
                 for k in range(-30, 31):
-                    K = atm + 50 * k
+                    K = atm + stp * k
                     e = buy(bs(S, K, T_years(t_close, exp), vol, sig))
                     if best is None or abs(e - tgt) < abs(best[1] - tgt):
                         best = (K, e)
@@ -218,7 +241,7 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
                 if lots >= 1:
                     chosen = (K, e, lots)
             for k in ([] if cfg.prem_pct else range(cfg.max_otm + 1)):
-                K = atm + 50 * k if sig == "C" else atm - 50 * k
+                K = atm + stp * k if sig == "C" else atm - stp * k
                 e = buy(bs(S, K, T_years(t_close, exp), vol, sig))
                 if e < 1:
                     break

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal desk</title>
+<meta name="claude:search" content="A live paper-trading signal desk for Indian index and stock options. It shows, for Nifty, Bank Nifty and ten F&amp;O stocks, which of four entry conditions are met on the latest 5-minute bar, the paper trades taken and closed, and running profit and loss. Styled like a Swiss railway timetable: white, black and signal red.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--up:light-dark(#0a7a3d,#3ccf7d);--pip:light-dark(#ececec,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 14px;font-weight:800;font-stretch:112%}
+.sub{color:var(--mut);margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px;margin-top:24px;border-top:2px solid var(--ink)}
+.fig{padding:12px 14px 0 0}
+.fig b{display:block;font-size:clamp(26px,3.2vw,38px);white-space:nowrap;font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.fig span{color:var(--mut);font-size:14px}
+.neg{color:var(--red)}.pos{color:var(--up)}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+@media (prefers-reduced-motion:no-preference){.live.on{animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.25}}}
+.grid{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.6fr) minmax(0,1.5fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row.hd{font-size:13px;color:var(--mut);padding:8px 0}
+.nm{font-weight:800;font-stretch:112%;font-size:18px}
+.nm small{display:block;font-weight:400;font-stretch:100%;color:var(--mut);font-size:13px}
+.px{font-variant-numeric:tabular-nums}
+.px b{display:block;font-size:17px}
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{flex:1;height:26px;background:var(--pip);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:var(--mut)}
+.pips i.c{background:var(--up);color:#fff}.pips i.p{background:var(--red);color:#fff}
+.pips em{font-style:normal;font-size:13px;width:34px;color:var(--mut)}
+.st{font-size:14px}
+.st b{display:block}
+.tag{display:inline-block;background:var(--red);color:#fff;padding:2px 8px;font-weight:700;font-size:13px}
+.tag.c{background:var(--up)}
+svg.sp{width:100%;height:32px;display:block}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row.hd{display:none}.row>.cl,.row>.pl{grid-column:span 1}.row>.st{grid-column:1/-1}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:6px 6px 6px 0}
+td{border-bottom:1px solid var(--line);padding:8px 6px 8px 0}
+td.n,th.n{text-align:right}
+.empty{color:var(--mut);padding:18px 0;border-bottom:1px solid var(--line)}
+.bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bars s{display:block;height:18px;background:var(--ink);text-decoration:none}
+.bars s.r{background:var(--red)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--ink)}
+.steps div{padding:14px 16px 14px 0}
+.steps b{font-size:18px;font-stretch:112%;display:block;margin-bottom:4px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.dark{background:#111;color:#f2f2f2}
+.dark .sub,.dark p{color:#b5b5b5}
+ul.n{padding-left:18px;margin:0}ul.n li{margin:6px 0;max-width:70ch}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="headline">Signal desk</h1>
+  <p class="sub"><span class="live" id="dot"></span><span id="upd">Waiting for the first scan from the paper-trading engine.</span></p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What the system is watching</h2>
+  <p class="sub" style="margin:-6px 0 14px">Each square is one entry condition on the last completed 5-minute bar. All four green buys a call; all four red buys a put. Exit is automatic: Supertrend flips, or 15:15.</p>
+  <div class="grid" id="grid"><div class="empty">No scan yet. The desk fills in after the first 5-minute bar (09:20 IST).</div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Trades today</h2>
+    <div class="scroll"><table class="stack" id="today"><thead><tr><th>Instrument</th><th>Option</th><th>In</th><th>Out</th><th class="n">Entry</th><th class="n">Exit</th><th class="n">P&amp;L</th></tr></thead><tbody></tbody></table></div>
+    <div class="empty" id="today0">No trade yet today. Nothing fires until all four conditions line up.</div>
+  </div>
+  <div>
+    <h2>Scanner book, all days</h2>
+    <p class="sub" style="margin:-6px 0 10px">One lot per signal, no compounding, closed trades only. P&amp;L by instrument since the book started.</p>
+    <div class="bars" id="book"></div>
+    <div class="empty" id="book0">The book starts filling at today's close.</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Paper accounts</h2>
+    <p class="sub" style="margin:-6px 0 10px">Three Nifty accounts, Rs50,000 each at the start, compounding. Account 3 is the system on this page.</p>
+    <div class="bars" id="accts"></div>
+  </div>
+  <div>
+    <h2>Five-year test: Nifty beat Bank Nifty</h2>
+    <p class="sub" style="margin:-6px 0 10px">Same rules, Nov 2021 to Dec 2026, Rs50,000 start, 1 lot per Rs1 lakh. Compound annual growth.</p>
+    <div class="bars" id="bt"></div>
+    <p class="sub" style="font-size:14px">Worst drawdowns: Nifty with puts −27%, Bank Nifty with puts −43%. Option prices are modelled, not real fills.</p>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>How a trade fires</h2>
+  <div class="steps">
+    <div><b>Trend</b><p>Close above Supertrend (10, 3) for a call, below it for a put.</p></div>
+    <div><b>Momentum</b><p>RSI (14) above 70 for a call, below 30 for a put.</p></div>
+    <div><b>Breakout</b><p>Close above yesterday's pivot R1 for a call, below S1 for a put.</p></div>
+    <div><b>Stretch</b><p>Close outside the Bollinger band (20, 2), upper for a call, lower for a put.</p></div>
+    <div><b>Exit</b><p>Supertrend flips against the trade, or 15:15. No discretion, no averaging.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Stock options are traded differently</h2>
+    <ul class="n">
+      <li>Monthly expiry only (last Tuesday). More time value, slower decay, so the same move pays less per rupee than a weekly Nifty option.</li>
+      <li>Wide spreads away from the money. The desk buys the at-the-money strike for stocks and charges 1% slippage a side, double the index setting.</li>
+      <li>Each stock has its own volatility. Premiums use the stock's 20-day realised volatility, not India VIX.</li>
+      <li>Big lots: SEBI's minimum contract is about Rs15 lakh of stock, so one at-the-money lot costs Rs13,000 to Rs40,000.</li>
+      <li>Results days, block deals and ban periods move single stocks in ways an index never does. Skip a stock on its results day.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What this desk is and is not</h2>
+    <ul class="n">
+      <li>Paper only. Nothing is sent to a broker.</li>
+      <li>Prices: Yahoo 5-minute bars, which can lag a few minutes. Option prices are a Black-Scholes model with charges and slippage.</li>
+      <li>Updates every 5 minutes while the market is open and the trading session is running.</li>
+      <li>Stock lot sizes are approximate (Rs15 lakh of stock), not the official NSE list.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=v=>(v<0?'−':'+')+'Rs'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const num=(v,d=2)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const BT=[['Nifty, calls + puts',80.9],['Bank Nifty, calls + puts',58.0],['Bank Nifty, calls',28.4],['Nifty, calls',25.4],['Nifty buy and hold',10]];
+function bars(el,rows,fmt){const m=Math.max(1,...rows.map(r=>Math.abs(r[1])));el.innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><s class="${r[1]<0?'r':''}" style="width:${Math.max(1,Math.abs(r[1])/m*100)}%"></s><em class="${r[1]<0?'neg':''}">${esc(fmt(r[1]))}</em></div>`).join('')}
+bars($('bt'),BT,v=>v.toFixed(1)+'%');
+function spark(a,up){if(!a||a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),w=100,h=30;const p=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h+1).toFixed(1)}`).join(' ');return `<svg class="sp" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${up?'var(--up)':'var(--red)'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+const L=['ST','RSI','Pvt','BB'];
+function pips(arr,k){return `<div class="pips"><em>${k==='c'?'Call':'Put'}</em>${(arr||[]).map((v,i)=>`<i class="${v?k:''}">${L[i]}</i>`).join('')}</div>`}
+function render(s){
+  const today=s.today||[],ins=s.instruments||[];
+  const open=today.filter(t=>t.t_out==='close'),closed=today.filter(t=>t.t_out!=='close');
+  const dpnl=today.reduce((a,t)=>a+(+t.pnl||0),0);
+  const armed=ins.filter(r=>r.call&&(r.call.filter(Boolean).length>=3||r.put.filter(Boolean).length>=3)).length;
+  $('headline').textContent=open.length?`${open.length} position${open.length>1?'s':''} open, ${closed.length} closed today`:(today.length?`${closed.length} trade${closed.length>1?'s':''} closed today, flat now`:`${ins.length} instruments watched, no trade yet`);
+  $('upd').textContent=`Last scan ${s.updated} IST · India VIX ${num(s.vix)} · next scan about 5 minutes after the last`;
+  const age=(Date.now()-new Date(String(s.updated).replace(' ','T')+':00+05:30'))/60000;
+  $('dot').classList.toggle('on',age<12);
+  const a3=(s.accounts?.yt_mirror||[]).slice(-1)[0];
+  const book=(s.book||[]).reduce((a,t)=>a+(+t.pnl||0),0);
+  $('figs').innerHTML=[[rs(dpnl),'P&L today, 1 lot each',dpnl],[String(open.length),'Open positions'],[String(armed),'Instruments 3 of 4 conditions'],[rs(book),'Scanner book, closed',book],[a3?'Rs'+Math.round(a3.cap).toLocaleString('en-IN'):'Rs50,000','Account 3 capital']].map(f=>`<div class="fig"><b class="${f[2]<0?'neg':f[2]>0?'pos':''}">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  $('grid').innerHTML=`<div class="row hd"><span>Instrument</span><span>Last</span><span>Call conditions</span><span>Put conditions</span><span>Status</span></div>`+ins.map(r=>{
+    if(r.status)return `<div class="row"><div class="nm">${esc(r.name)}</div><div class="st" style="grid-column:2/-1">${esc(r.status)}</div></div>`;
+    const pos=open.find(t=>t.name===r.name),done=closed.filter(t=>t.name===r.name);
+    const nc=r.call.filter(Boolean).length,np=r.put.filter(Boolean).length;
+    let st=pos?`<span class="tag ${pos.cp==='C'?'c':''}">${pos.cp==='C'?'CALL':'PUT'} ${esc(pos.K)} open</span><b class="${pos.pnl<0?'neg':'pos'}">${esc(rs(pos.pnl))} now</b>Exit if close ${pos.cp==='C'?'below':'above'} ${num(r.st_line)}`
+      :nc===4||np===4?`<b>Signal on this bar</b>`:nc>=3?`<b>Call: 1 condition away</b>`:np>=3?`<b>Put: 1 condition away</b>`:`<b>Waiting</b>`;
+    if(!pos)st+=`R1 ${num(r.R1)} · S1 ${num(r.S1)} · RSI ${num(r.rsi,1)}`;
+    if(done.length)st+=`<br>${done.length} closed: ${esc(rs(done.reduce((a,t)=>a+t.pnl,0)))}`;
+    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.kind==='index'?'Index':'Stock'} · lot ${esc(r.lot)}</small></div><div class="px"><b>${num(r.close)}</b><span class="${r.chg<0?'neg':'pos'}">${r.chg>0?'+':''}${num(r.chg)}%</span>${spark(r.spark,r.chg>=0)}</div><div class="cl">${pips(r.call,'c')}</div><div class="pl">${pips(r.put,'p')}</div><div class="st">${st}</div></div>`}).join('');
+  $('today').tBodies[0].innerHTML=today.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.K)} ${t.cp==='C'?'CE':'PE'}</td><td>${esc(t.t_in)}</td><td>${t.t_out==='close'?'<b>open</b>':esc(t.t_out)+' '+esc(t.why==='signal'?'flip':t.why)}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.exit)}</td><td class="n ${t.pnl<0?'neg':'pos'}">${esc(rs(t.pnl))}</td></tr>`).join('');
+  $('today0').hidden=today.length>0;$('today').hidden=!today.length;
+  const by={};for(const t of s.book||[])by[t.name]=(by[t.name]||0)+(+t.pnl||0);
+  const br=Object.entries(by).sort((a,b)=>b[1]-a[1]);bars($('book'),br,rs);$('book0').hidden=br.length>0;
+  const nm={noise:'1 · Noise band',yt:'2 · Calls only',yt_mirror:'3 · Calls + puts'};
+  bars($('accts'),Object.entries(s.accounts||{}).map(([k,v])=>[nm[k]||k,((v.slice(-1)[0]?.cap||50000)/50000-1)*100]),v=>(v>0?'+':'')+v.toFixed(1)+'%');
+}
+let rows=[];
+addEventListener('claude:export',e=>e.detail.setRows('#today',rows));
+(async()=>{
+  const timer=setTimeout(()=>{$('upd').textContent='Could not reach the data store yet. It retries on its own.'},10000);
+  const db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(timer);$('upd').textContent='Live data is not available in this view. Sign in to see the desk.';return}
+  db.doc('live/now').onSnapshot(snap=>{clearTimeout(timer);if(!snap.exists)return;const s=snap.data();rows=(s.today||[]).map(t=>({Instrument:t.name,Option:t.K+' '+(t.cp==='C'?'CE':'PE'),In:t.t_in,Out:t.t_out,Entry:t.entry,Exit:t.exit,'P&L':t.pnl}));try{render(s)}catch(e){$('upd').textContent='Display error: '+e.message}},err=>{clearTimeout(timer);$('upd').textContent='Data error: '+err.message});
+})();
+}
+</script>
+</body>
+</html>
