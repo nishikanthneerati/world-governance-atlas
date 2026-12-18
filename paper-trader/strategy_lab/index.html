@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strategy lab</title>
+<meta name="claude:search" content="A leaderboard of about sixty intraday Nifty option strategies, the kinds sold on Indian algo-trading marketplaces, each backtested over five years on real traded option prices with Rs1 lakh. Pick a strategy to see its equity curve, yearly results and out-of-sample test; read the lessons and a survey of the marketplace. Styled like a Swiss railway timetable in white, black and signal red.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#686868,#9c9c9c);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--up:light-dark(#0a7a3d,#3ccf7d);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 12px;font-weight:800;font-stretch:112%}
+h3{font-size:19px;margin:0 0 6px;font-stretch:112%}
+.sub{color:var(--mut);margin:8px 0 0;max-width:75ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px;margin-top:24px;border-top:2px solid var(--ink)}
+.fig{padding:12px 0 0}
+.fig b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{color:var(--mut);font-size:14px}
+.neg{color:var(--red)}.pos{color:var(--up)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,select:focus-visible,.lb button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.lb{border-top:2px solid var(--ink)}
+.lb button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:10px;align-items:center;width:100%;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-variant-numeric:tabular-nums}
+.lb button:hover,.lb button[aria-current=true]{background:var(--soft)}
+.lb .hd{cursor:default;font-size:13px;color:var(--mut);padding:8px 0}
+.lb .hd:hover{background:none}
+.rk{font-weight:800;font-stretch:112%;color:var(--mut)}
+.nm b{display:block;font-size:16px;line-height:1.25}
+.nm small{color:var(--mut);font-size:13px}
+.r{text-align:right}
+.big{font-weight:800;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;background:var(--red);color:#fff;margin-left:4px;vertical-align:1px}
+.tag.ok{background:var(--up)}
+svg{display:block;width:100%}
+@media(max-width:760px){.lb button{grid-template-columns:2em minmax(0,1fr) minmax(0,auto)}.lb .c3,.lb .c4,.lb .c5,.lb .c6{display:none}.lb .hd .c3,.lb .hd .c4,.lb .hd .c5,.lb .hd .c6{display:none}}
+.detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:8px}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-top:2px solid var(--ink)}
+.kv div{padding:10px 0;border-bottom:1px solid var(--line)}
+.kv span{display:block;color:var(--mut);font-size:13px}
+.kv b{font-size:20px;font-variant-numeric:tabular-nums}
+.yrs div{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) 4.5em;align-items:center;gap:0;padding:4px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.yrs .l{display:flex;justify-content:flex-end}.yrs .l s,.yrs .rr s{display:block;height:16px;text-decoration:none}
+.yrs .l s{background:var(--red)}.yrs .rr s{background:var(--ink)}
+.yrs em{font-style:normal;text-align:right}
+.heat{display:grid;grid-template-columns:3em repeat(12,minmax(0,1fr));gap:2px;font-size:12px;margin-top:14px}
+.heat i{font-style:normal;aspect-ratio:1.4;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.heat .h{color:var(--mut);aspect-ratio:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bars s{display:block;height:18px;background:var(--ink);text-decoration:none}
+.bars s.r{background:var(--red)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lessons{counter-reset:l;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.lessons div{padding:14px 0;border-bottom:1px solid var(--line)}
+.lessons b{display:block;font-size:18px;font-stretch:112%;line-height:1.2;margin-bottom:4px}
+.lessons p{margin:0;color:var(--mut)}
+.dark{background:#111;color:#f2f2f2}
+.dark .sub,.dark p,.dark td{color:#c4c4c4}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:6px 8px 6px 0}
+.dark th{border-color:#f2f2f2;color:#9c9c9c}
+td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0}
+.dark td{border-color:#2c2c2c}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+ul.n{padding-left:18px;margin:0}ul.n li{margin:6px 0;max-width:75ch}
+.empty{color:var(--mut);padding:18px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="headline">Loading five years of real option prices…</h1>
+  <p class="sub" id="lede">Each strategy starts with Rs1 lakh. Same data, same costs, same rules for all of them.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <div class="bar" id="chips" role="group" aria-label="Filter by family"></div>
+  <div class="bar"><label for="sort" class="sub" style="margin:0;align-self:center">Sort by</label>
+    <select id="sort"><option value="per_year">Return per year</option><option value="test">Out-of-sample (2024–26)</option><option value="maxdd">Smallest drawdown</option><option value="sharpe">Sharpe</option><option value="win">Win rate</option></select></div>
+  <div class="lb" id="lb"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="det"><div class="wrap">
+  <h2 id="dname">Strategy</h2>
+  <p class="sub" id="dsub" style="margin:-4px 0 14px"></p>
+  <div class="detail">
+    <div><svg id="eq" height="260" role="img" aria-label="Equity curve"></svg>
+      <div class="heat" id="heat"></div></div>
+    <div><div class="kv" id="kv"></div><h3 style="margin-top:18px">Year by year</h3><div class="yrs" id="yrs"></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Forward test: paper trading on live data</h2>
+  <p class="sub" id="fsub" style="margin:-4px 0 12px"></p>
+  <div class="scroll"><table class="stack" id="fw"><thead><tr><th>Strategy</th><th class="n">Days</th><th class="n">Trades</th><th class="n">Rs1 lakh now</th><th class="n">Last day</th><th class="n">Backtest per year</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>What five years of failures teach</h2>
+  <div class="lessons" id="lessons"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>The marketplace, surveyed</h2>
+    <p class="sub" id="mkt" style="margin:-4px 0 12px"></p>
+    <h3>Live deployments by strategy type</h3>
+    <div class="bars" id="arch"></div>
+  </div>
+  <div>
+    <h2>Most deployed listings</h2>
+    <p class="sub" style="margin:-4px 0 12px">Public listing data: capital, fee and live deployments. Their logic and returns are not public, so they are not in the leaderboard.</p>
+    <div class="scroll"><table class="stack" id="top"><thead><tr><th>Strategy</th><th>Type</th><th class="n">Capital</th><th class="n">Live</th><th>Fee</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Pick on the past, test on the future</h2>
+    <p class="sub" style="margin:-4px 0 12px">For each family, the variant that did best on Jun 2021–Dec 2023, and what it then did on 2024–Jul 2026, which it never saw.</p>
+    <div class="scroll"><table class="stack" id="picks"><thead><tr><th>Family</th><th>Pick (best on 2021–23)</th><th class="n">2021–23</th><th class="n">2024–26</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+    <h2>How this was tested</h2>
+    <ul class="n">
+      <li>Real traded prices: 1-minute Nifty option bars, nearest weekly expiry, from a free public dataset (thetrademarkk, CC BY-NC), resampled to 5 minutes.</li>
+      <li>Fills at the 5-minute bar close plus 0.5% and Rs0.25 slippage a side, and full Zerodha charges. Stops trigger on the bar's high or low.</li>
+      <li>Rs1 lakh per strategy, no compounding. Capital per lot: Rs50,000 for option buying, about 12% of contract value for naked selling, wing width for hedged spreads. A strategy whose one lot needs more than Rs1 lakh is marked "needs more".</li>
+      <li>Bank Nifty strategies were run only on modelled prices, so they are left out here.</li>
+      <li>Not modelled: missed fills, freak ticks, broker outages, and rules changes. Real results are usually worse than a backtest.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>'Rs'+Math.round(v).toLocaleString('en-IN');
+const lakh=v=>v>=1e7?'Rs'+(v/1e7).toFixed(2)+' cr':'Rs'+(v/1e5).toFixed(2)+' L';
+const pct=(v,d=1)=>v==null?'–':(v>0?'+':'')+Number(v).toFixed(d)+'%';
+let D,cur,fam='All';
+function bars(el,rows,fmt){const m=Math.max(1,...rows.map(r=>Math.abs(r[1])));el.innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><s class="${r[1]<0?'r':''}" style="width:${Math.max(1,Math.abs(r[1])/m*100)}%"></s><em>${esc(fmt(r[1]))}</em></div>`).join('')}
+function spark(c){const v=c.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,...v);const pts=v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(30-(y-mn)/(mx-mn)*28).toFixed(1)}`).join(' ');const by=(30-(100000-mn)/(mx-mn)*28).toFixed(1);return `<svg viewBox="0 0 100 31" preserveAspectRatio="none" style="height:30px"><line x1="0" x2="100" y1="${by}" y2="${by}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="${v[v.length-1]>=100000?'var(--up)':'var(--red)'}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+function list(){
+  const k=$('sort').value;
+  let r=D.rows.filter(x=>fam==='All'||x.grp===fam);
+  r=[...r].sort((a,b)=>k==='maxdd'?b.maxdd-a.maxdd:(b[k]??-1e9)-(a[k]??-1e9));
+  $('lb').innerHTML=`<button class="hd" tabindex="-1" aria-hidden="true"><span>#</span><span>Strategy</span><span class="r">Rs1 lakh became</span><span class="r c3">Per year</span><span class="r c4">Max DD</span><span class="r c5">2024–26 test</span><span class="c6">Equity</span></button>`+r.map((x,i)=>`<button data-n="${esc(x.name)}" aria-current="${cur&&cur.name===x.name}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(x.name)}${x.fits?'':'<span class="tag">needs more</span>'}</b><small>${esc(x.grp)} · ${x.trades} trades</small></span><span class="r big ${x.end>=1e5?'pos':'neg'}">${x.blown?'Wiped out':esc(lakh(x.end))}</span><span class="r c3 ${x.per_year<0?'neg':''}">${x.blown?'all lost':esc(pct(x.per_year))}</span><span class="r c4">${esc(x.maxdd)}%</span><span class="r c5 ${x.test<0?'neg':''}">${x.test!=null&&x.test<-100?'all lost':esc(pct(x.test))}</span><span class="c6">${spark(x.curve)}</span></button>`).join('');
+}
+function draw(){
+  const x=cur,svg=$('eq'),W=svg.clientWidth||600,H=260,pl=58,pb=24,pt=10;
+  const v=x.curve.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,...v)*1.05;
+  const X=i=>pl+i/(v.length-1)*(W-pl-8),Y=y=>pt+(1-(y-mn)/(mx-mn))*(H-pt-pb);
+  const ticks=[mn,100000,(mx/1.05)].filter((t,i,a)=>a.indexOf(t)===i);
+  const yrs=[];x.curve.forEach((p,i)=>{const y=p[0].slice(0,4);if(!yrs.find(q=>q[0]===y))yrs.push([y,i])});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=ticks.map(t=>`<line x1="${pl}" x2="${W-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===100000?'var(--ink)':'var(--line)'}" stroke-dasharray="${t===100000?'4 3':''}"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${esc(lakh(t))}</text>`).join('')+
+   yrs.map(([y,i])=>`<text x="${X(i)}" y="${H-6}" font-size="12" fill="var(--mut)">${y}</text>`).join('')+
+   `<polyline points="${v.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="${v[v.length-1]>=1e5?'var(--up)':'var(--red)'}" stroke-width="2.2"/>`;
+}
+function show(n){
+  cur=D.rows.find(r=>r.name===n)||D.rows[0];
+  $('dname').textContent=cur.name;
+  $('dsub').textContent=`${cur.grp} · ${cur.blown?'Rs1 lakh wiped out on '+cur.blown:'Rs1 lakh became '+lakh(cur.end)} · ${cur.trades} trades over ${cur.days} days`;
+  const kv=[['Return per year',cur.blown?'Lost everything':pct(cur.per_year)],['Max drawdown',cur.maxdd+'%'],['Win rate (days)',cur.win+'%'],['Profit factor',cur.pf??'–'],['2021–23 (pick period)',pct(cur.train)],['2024–26 (unseen)',pct(cur.test)],['Worst day',pct(cur.worst_day)],['Capital per lot',inr(cur.cap_lot)],['Same rules, modelled prices',pct(cur.model_per_year)],['Sharpe',cur.sharpe??'–']];
+  $('kv').innerHTML=kv.map(k=>`<div><span>${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join('');
+  const ys=Object.entries(cur.by_year),m=Math.max(1,...ys.map(y=>Math.abs(y[1])));
+  $('yrs').innerHTML=ys.map(([y,v])=>`<div><span>${esc(y)}</span><span class="l">${v<0?`<s style="width:${Math.abs(v)/m*100}%"></s>`:''}</span><span class="rr">${v>0?`<s style="width:${v/m*100}%"></s>`:''}</span><em class="${v<0?'neg':''}">${esc(pct(v))}</em></div>`).join('');
+  const bm=cur.by_month,Y=[...new Set(Object.keys(bm).map(k=>k.slice(0,4)))];
+  const mm=Math.max(1,...Object.values(bm).map(Math.abs));
+  $('heat').innerHTML='<i class="h"></i>'+['J','F','M','A','M','J','J','A','S','O','N','D'].map(c=>`<i class="h">${c}</i>`).join('')+Y.map(y=>`<i class="h">${y}</i>`+Array.from({length:12},(_,i)=>{const v=bm[`${y}-${String(i+1).padStart(2,'0')}`];if(v==null)return '<i></i>';const a=Math.min(1,Math.abs(v)/mm)*.85+.1;return `<i title="${y}-${i+1}: ${esc(pct(v))}" style="background:color-mix(in srgb,${v<0?'var(--red)':'var(--up)'} ${Math.round(a*100)}%,transparent);color:${a>.5?'#fff':'var(--ink)'}">${Math.round(v)}</i>`}).join('')).join('');
+  draw();list();
+}
+function boot(d){
+  D=d;const P=d.portfolio,good=d.rows.filter(r=>r.end>1e5),best=d.rows[0];
+  $('headline').textContent=`${good.length} of ${d.rows.length} strategies turned Rs1 lakh into more on real Nifty option prices`;
+  $('lede').textContent=`Backtest ${d.start} to ${d.end}, every strategy starting with Rs1 lakh. The strategies are the types most sold on Indian algo marketplaces, plus tweaks built from where they failed.`;
+  const f=[[lakh(P.end),`Rs${(P.start/1e5).toFixed(0)} lakh spread over all ${P.n}`,P.end-P.start],[String(P.blown),'Accounts wiped out',-1],[pct(best.per_year),'Best per year: '+best.name,1],[String(d.landscape.total),'Marketplace listings surveyed']];
+  $('figs').innerHTML=f.map(x=>`<div class="fig"><b class="${x[2]<0?'neg':x[2]>0?'pos':''}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  const fams=['All',...new Set(d.rows.map(r=>r.grp))];
+  $('chips').innerHTML=fams.map(g=>`<button class="chip" aria-pressed="${g===fam}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  const L=d.landscape;
+  $('mkt').textContent=`${L.total} public listings. ${L.zero} of them (${Math.round(L.zero/L.total*100)}%) have no live deployment at all. ${L.free} are "free", which usually means no monthly fee but 5–20% of your profit.`;
+  bars($('arch'),L.arch.filter(a=>a.deploys>0).slice(0,10).map(a=>[a.arch,a.deploys]),v=>String(v));
+  $('top').tBodies[0].innerHTML=L.top.slice(0,12).map(t=>`<tr><td>${esc(t.name)}<br><small style="color:var(--mut)">${esc(t.by)}</small></td><td>${esc(t.arch)}</td><td class="n">${esc(lakh(t.cap))}</td><td class="n">${esc(t.deploys)}</td><td>${esc(t.fee||'Paid')}</td></tr>`).join('');
+  $('picks').tBodies[0].innerHTML=d.picks.map(p=>`<tr><td>${esc(p.grp)}</td><td>${esc(p.pick)}</td><td class="n ${p.train<0?'neg':''}">${esc(pct(p.train))}</td><td class="n ${p.test<0?'neg':''}">${esc(pct(p.test))}</td></tr>`).join('');
+  const F=d.forward||[];
+  $('fsub').textContent=F.length?`Every Nifty strategy paper-traded on live 5-minute data after each close, ${F.map(f=>f.first).sort()[0]} to ${F.map(f=>f.to).sort().pop()}. Option prices here are modelled (no free live option prices), which the backtest showed misjudges selling strategies, so weigh buying results more.`:'Starts after the first close.';
+  $('fw').tBodies[0].innerHTML=F.map(f=>`<tr><td>${esc(f.name)}</td><td class="n">${f.days}</td><td class="n">${f.trades}</td><td class="n ${f.ret<0?'neg':'pos'}">${esc(inr(100000+f.rs))}</td><td class="n ${f.last<0?'neg':''}">${esc(pct(f.last,2))}</td><td class="n">${esc(pct(f.back))}</td></tr>`).join('');
+  $("lessons").innerHTML=(d.lessons||[]).map(l=>`<div><b>${esc(l[0])}</b><p>${esc(l[1])}</p></div>`).join('');
+  show(location.hash?decodeURIComponent(location.hash.slice(1)).replace(/-/g,' '):best.name);
+}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;fam=b.dataset.g;for(const c of $('chips').children)c.setAttribute('aria-pressed',c.dataset.g===fam);list()});
+$('sort').addEventListener('change',list);
+$('lb').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;show(b.dataset.n);$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+const ro=new ResizeObserver(()=>cur&&draw());ro.observe($('eq'));
+addEventListener('claude:export',e=>D&&e.detail.setRows('#lb',D.rows.map(r=>({Strategy:r.name,Family:r.grp,'Rs1 lakh became':r.blown?'Wiped out '+r.blown:r.end,'Per year %':r.per_year,'Max DD %':r.maxdd,'2021-23 %':r.train,'2024-26 %':r.test,'Win %':r.win,Trades:r.trades}))));
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(boot).catch(e=>{$('headline').textContent='Could not load the results file ('+e.message+').'});
+}
+</script>
+</body>
+</html>
