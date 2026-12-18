@@ -24,4 +24,4 @@ def intraday(interval="1h", period="60d"):
 def daily(ticker="^NSEI", period="2y"):
     d = _clean(yf.download(ticker, period=period, interval="1d", progress=False, auto_adjust=False))
     d.index = pd.to_datetime(d.index).tz_localize(None).normalize()
-    return d
+    return d.dropna(subset=["Close"])   # Yahoo sometimes publishes a blank row (seen for India VIX, 17 Dec 2026)
