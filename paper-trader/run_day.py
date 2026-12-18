@@ -13,6 +13,7 @@ import pandas as pd
 import data
 import live
 import live_yt
+import live_yt_mirror
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ACCOUNTS = {
@@ -20,6 +21,8 @@ ACCOUNTS = {
                   title="Paper trader v2 — Nifty weekly options, trend-filtered noise-band breakout"),
     "yt": dict(files=("yt_ledger.csv", "yt_trades.csv", "REPORT_YT.md"), mod=live_yt, interval="5m",
                title="Paper account 2 — 'Simple Trade' podcast system (5-min Supertrend + RSI>70 + R1 + Bollinger), calls only"),
+    "yt_mirror": dict(files=("ytm_ledger.csv", "ytm_trades.csv", "REPORT_YT_MIRROR.md"), mod=live_yt_mirror, interval="5m",
+                      title="Paper account 3 — 'Simple Trade' 5-min system, calls + mirrored puts, 1 lot per Rs1 lakh"),
 }
 LEDGER, TRADES, REPORT = (os.path.join(HERE, f) for f in ACCOUNTS["noise"]["files"])
 TITLE = ACCOUNTS["noise"]["title"]
