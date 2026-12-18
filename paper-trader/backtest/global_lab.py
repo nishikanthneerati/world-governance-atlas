@@ -209,6 +209,52 @@ def catalogue():
     return C
 
 
+def catalogue2():
+    """Second batch: variants that probe what made the first batch's winners work (strike, timing, skew, regime, stops)."""
+    C = []
+
+    def add(name, grp, src, legs, entry, exit, kind, wing=None, **kw):
+        C.append(dict(name=name, grp=grp, src=src, legs=legs, entry=entry, exit=exit, kind=kind, wing=wing, **kw))
+    CY, HOLD = ("cycle", 920), ("expiry", 1515)
+    strangle = lambda d: [("C", d, -1), ("P", d, -1)]
+    TT, AC, SN = "tastylive research", "Academic papers", "Sinclair / Natenberg volatility trading"
+    G2 = "Short strangle variants"
+    add("Short strangle 5-delta, hold to expiry", G2, TT, strangle("d5"), CY, HOLD, "naked")
+    add("Short strangle 16-delta, 100% stop per leg", G2, TT, strangle("d16"), CY, HOLD, "naked", sl_leg=100)
+    add("Short strangle 16-delta, 200% stop per leg", G2, TT, strangle("d16"), CY, HOLD, "naked", sl_leg=200)
+    add("Short strangle 16-delta from 15:15 the day before expiry", G2, TT, strangle("d16"), ("dte", 1, 1515), HOLD, "naked")
+    add("Short strangle 10-delta from 15:15 the day before expiry", G2, TT, strangle("d10"), ("dte", 1, 1515), HOLD, "naked")
+    add("Short strangle 16-delta entered 3 days before expiry", G2, TT, strangle("d16"), ("dte", 3, 920), HOLD, "naked")
+    add("Skewed strangle: 16-delta put, 10-delta call", G2, SN, [("C", "d10", -1), ("P", "d16", -1)], CY, HOLD, "naked")
+    add("Skewed strangle: 10-delta put, 16-delta call", G2, SN, [("C", "d16", -1), ("P", "d10", -1)], CY, HOLD, "naked")
+    add("Short strangle 16-delta, VIX above 18 only", G2, TT, strangle("d16"), CY, HOLD, "naked", filt=dict(vix_min=18))
+    add("Short strangle 16-delta, VIX 12 to 18 only", G2, TT, strangle("d16"), CY, HOLD, "naked", filt=dict(vix_min=12, vix_max=18))
+    add("Short strangle 16-delta, uptrend only", G2, AC, strangle("d16"), CY, HOLD, "naked", filt=dict(trend="up"))
+    add("Short strangle 16-delta, downtrend only", G2, AC, strangle("d16"), CY, HOLD, "naked", filt=dict(trend="down"))
+    add("Short strangle 16-delta, exit the morning of expiry (9:30)", G2, TT, strangle("d16"), CY, ("expiry", 930), "naked")
+    add("Short strangle 16-delta, exit at 12:00 on expiry day", G2, TT, strangle("d16"), CY, ("expiry", 1200), "naked")
+    G3 = "Short straddle / put variants"
+    add("Short straddle, 50% stop per leg, hold to expiry", G3, TT, strangle(0), CY, HOLD, "naked", sl_leg=50)
+    add("Short straddle, 100% stop per leg, hold to expiry", G3, TT, strangle(0), CY, HOLD, "naked", sl_leg=100)
+    add("Short straddle entered 2 days before expiry", G3, TT, strangle(0), ("dte", 2, 920), HOLD, "naked")
+    add("Weekly put-write 10-delta, hold to expiry", G3, "CBOE benchmark indices", [("P", "d10", -1)], CY, HOLD, "naked")
+    add("Weekly put-write 16-delta, VIX above 15 only", G3, "CBOE benchmark indices", [("P", "d16", -1)], CY, HOLD, "naked", filt=dict(vix_min=15))
+    add("Put-write 16-delta entered 2 days before expiry", G3, "CBOE benchmark indices", [("P", "d16", -1)], ("dte", 2, 920), HOLD, "naked")
+    add("Weekly call-write 10-delta, hold to expiry", G3, "CBOE benchmark indices", [("C", "d10", -1)], CY, HOLD, "naked")
+    G4 = "Ratio spreads"
+    add("Put ratio spread 1x2 (buy 30d, sell 2x 16d)", G4, TT, [("P", "d30", 1), ("P", "d16", -2)], CY, HOLD, "naked")
+    add("Put ratio spread 1x2 (buy 40d, sell 2x 20d), uptrend only", G4, TT, [("P", "d40", 1), ("P", "d20", -2)], CY, HOLD, "naked", filt=dict(trend="up"))
+    add("Put ratio spread 1x2 (buy 40d, sell 2x 20d), 2 days before expiry", G4, TT, [("P", "d40", 1), ("P", "d20", -2)], ("dte", 2, 920), HOLD, "naked")
+    add("Call ratio spread 1x2 (buy 30d, sell 2x 16d)", G4, TT, [("C", "d30", 1), ("C", "d16", -2)], CY, HOLD, "naked")
+    G5 = "Expiry-day selling, delta strikes"
+    E0 = lambda h: ("dte", 0, h)
+    add("Expiry-day short strangle 30-delta at 9:20, 50% leg stop", G5, TT, strangle("d30"), E0(920), ("same", 1515), "naked", sl_leg=50)
+    add("Expiry-day short strangle 20-delta at 9:20, 50% leg stop", G5, TT, strangle("d20"), E0(920), ("same", 1515), "naked", sl_leg=50)
+    add("Expiry-day short straddle 9:20, 30% combined stop", G5, TT, strangle(0), E0(920), ("same", 1515), "naked", sl=30)
+    add("Overnight short strangle 10-delta, night before expiry only", G5, AC, strangle("d10"), ("dte", 1, 1515), ("next", 920), "naked")
+    return C
+
+
 def expand(C):
     """A spec with 'alt' trades its main legs when its filter holds and the alternative legs when the alt filter holds."""
     return C
@@ -238,7 +284,8 @@ if __name__ == "__main__":
     chain_fn = sys.argv[1]
     nw = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     start, end = "2021-06-01", "2026-07-31"
-    C = catalogue()
+    batch = sys.argv[3] if len(sys.argv) > 3 else "1"
+    C = catalogue() if batch == "1" else catalogue2()
     names = [c["name"] for c in C]
     assert len(names) == len(set(names)), "duplicate names"
     print(len(C), "strategies", flush=True)
@@ -247,11 +294,12 @@ if __name__ == "__main__":
         parts = pool.map(run_one, [(chain_fn, ch, start, end) for ch in chunks])
     res = {k: v for p in parts for k, v in p.items()}
     days = pd.concat([pd.DataFrame(v, columns=["day", "pnl_lot", "cap_lot", "ret", "n"]).assign(name=k) for k, v in res.items()])
-    days.to_csv("results/lab_days_global.csv", index=False)
+    tag = "global" if batch == "1" else "global" + batch
+    days.to_csv(f"results/lab_days_{tag}.csv", index=False)
     rows = []
     for s in C:
         v = pd.DataFrame(res[s["name"]], columns=["day", "pnl_lot", "cap_lot", "ret", "n"])
         v["day"] = pd.to_datetime(v.day); v = v.sort_values("day")
         rows.append(L.summarize(s["name"], v, dict(grp=s["grp"], und="NIFTY", kind=s["kind"]), start, end) | dict(src=s["src"]))
-    json.dump(dict(start=start, end=end, rows=rows), open("results/lab_global.json", "w"), separators=(",", ":"), default=str)
+    json.dump(dict(start=start, end=end, rows=rows), open(f"results/lab_{tag}.json", "w"), separators=(",", ":"), default=str)
     print(pd.DataFrame([{k: r.get(k) for k in ("name", "per_year", "maxdd", "win", "trades")} for r in rows]).sort_values("per_year", ascending=False).to_string())

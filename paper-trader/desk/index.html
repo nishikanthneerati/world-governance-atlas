@@ -119,6 +119,7 @@ a{color:inherit}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Winners on five years of real prices</h2>
   <p class="sub" id="wsub" style="margin:-4px 0 12px"></p>
+  <div class="bar" id="wchips" role="group" aria-label="Filter winners by family"></div>
   <div class="bar"><label for="sort" class="sub" style="margin:0;align-self:center">Sort by</label>
     <select id="sort"><option value="test">2024–26 (years no tweak saw)</option><option value="per_year">Return per year</option><option value="maxdd">Smallest drawdown</option><option value="end">Rs1 lakh became</option></select></div>
   <div class="lb" id="lb"></div>
@@ -185,12 +186,12 @@ const sinr=v=>(v>0?'+':v<0?'−':'')+'Rs'+Math.abs(Math.round(v)).toLocaleString
 const lakh=v=>v>=1e7?'Rs'+(v/1e7).toFixed(2)+' cr':'Rs'+(v/1e5).toFixed(2)+' L';
 const pct=(v,d=1)=>v==null?'–':(v>0?'+':'')+Number(v).toFixed(d)+'%';
 const hm=t=>t==null?'':String(t).padStart(4,'0').replace(/(\d\d)(\d\d)/,'$1:$2');
-let D,cur,LIVE=null,SCAN=null,gfil='All';
+let D,cur,LIVE=null,SCAN=null,gfil='All',wfam='All';
 function bars(el,rows,fmt){const m=Math.max(1,...rows.map(r=>Math.abs(r[1])));el.innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><s class="${r[1]<0?'r':''}" style="width:${Math.max(1,Math.abs(r[1])/m*100)}%"></s><em>${esc(fmt(r[1]))}</em></div>`).join('')}
 function spark(c){const v=c.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,...v);const pts=v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(30-(y-mn)/(mx-mn)*28).toFixed(1)}`).join(' ');const by=(30-(100000-mn)/(mx-mn)*28).toFixed(1);return `<svg viewBox="0 0 100 31" preserveAspectRatio="none" style="height:30px"><line x1="0" x2="100" y1="${by}" y2="${by}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--up)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
 function list(){
   const k=$('sort').value;
-  const r=[...D.winners].sort((a,b)=>k==='maxdd'?b.maxdd-a.maxdd:b[k]-a[k]);
+  const r=[...D.winners].filter(x=>wfam==='All'||x.grp===wfam).sort((a,b)=>k==='maxdd'?b.maxdd-a.maxdd:b[k]-a[k]);
   $('lb').innerHTML=`<button class="hd" tabindex="-1" aria-hidden="true"><span>#</span><span>Strategy</span><span class="r">Rs1 lakh became</span><span class="r c3">Per year</span><span class="r c4">Max DD</span><span class="r c5">2024–26</span><span class="c6">Equity</span></button>`+r.map((x,i)=>`<button data-n="${esc(x.name)}" aria-current="${cur&&cur.name===x.name}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(x.name)}${x.fits?'':'<span class="tag">needs more</span>'}</b><small>${esc(x.grp)} · ${esc(x.source||"")} · ${x.trades} trades</small></span><span class="r big pos">${esc(lakh(x.end))}</span><span class="r c3">${esc(pct(x.per_year))}</span><span class="r c4">${esc(x.maxdd)}%</span><span class="r c5">${esc(pct(x.test))}</span><span class="c6">${spark(x.curve)}</span></button>`).join('');
 }
 function draw(){
@@ -268,9 +269,12 @@ function boot(d){
   const L=d.landscape;
   $('mkt').textContent=`${L.total} public Tradetron listings. ${L.zero} of them (${Math.round(L.zero/L.total*100)}%) have no live deployment at all. Their logic and returns are not public, so the common types were rebuilt and tested here instead.`;
   bars($('arch'),L.arch.filter(a=>a.deploys>0).slice(0,10).map(a=>[a.arch,a.deploys]),v=>String(v));
-  figs();show(D.winners[0].name);renderLive();
+  const wf=['All',...new Set(d.winners.map(r=>r.grp))];
+  $('wchips').innerHTML=wf.map(g=>`<button class="chip" aria-pressed="${g===wfam}" data-g="${esc(g)}">${esc(g)} (${g==='All'?d.winners.length:d.winners.filter(r=>r.grp===g).length})</button>`).join('');
+  figs();show(cur?cur.name:D.winners[0].name);renderLive();
 }
 $('sort').addEventListener('change',list);
+$('wchips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;wfam=b.dataset.g;for(const c of $('wchips').children)c.setAttribute('aria-pressed',c.dataset.g===wfam);list()});
 $('gchips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gfil=b.dataset.g;boot(D)});
 $('lb').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;show(b.dataset.n);$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 new ResizeObserver(()=>cur&&draw()).observe($('eq'));

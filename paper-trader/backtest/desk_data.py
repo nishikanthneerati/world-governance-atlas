@@ -108,7 +108,7 @@ def describe(spec):
 
 try:
     import global_lab as G
-    for sp_ in G.catalogue():
+    for sp_ in G.catalogue() + G.catalogue2():
         RULES.setdefault(sp_["name"], describe(sp_))
 except Exception as ex:
     print("no global rules:", ex)
@@ -181,6 +181,11 @@ if GL:
         ("Buying volatility bleeds, every way we tried",
          f"Long straddle held to expiry {g('Long straddle, cycle start to expiry'):+.0f}% a year, long strangle {g('Long strangle 25-delta, cycle start to expiry'):+.0f}%, "
          f"0DTE gamma straddle {g('0DTE long straddle at 13:30 (gamma bet)'):+.0f}%. The premium sellers collect is what buyers pay."),
+        ("Get out before expiry-day afternoon",
+         f"The same 16-delta weekly strangle made {g('Short strangle 16-delta, hold to expiry'):+.0f}% a year held to 15:15 on expiry day, "
+         f"{g('Short strangle 16-delta, exit at 12:00 on expiry day'):+.0f}% closed at 12:00 and {g('Short strangle 16-delta, exit the morning of expiry (9:30)'):+.0f}% closed at 9:30, "
+         f"with a smaller drawdown ({g('Short strangle 16-delta, exit the morning of expiry (9:30)','maxdd'):.0f}% against {g('Short strangle 16-delta, hold to expiry','maxdd'):.0f}%). "
+         "The last hours of an expiry pay little decay for a lot of gamma risk."),
         ("Sell further out for a steadier ride",
          f"Weekly put-write: 50-delta {g('Weekly put-write 50-delta, hold to expiry'):+.0f}% a year ({g('Weekly put-write 50-delta, hold to expiry','maxdd'):.0f}% drawdown), "
          f"30-delta {g('Weekly put-write 30-delta, hold to expiry'):+.0f}% ({g('Weekly put-write 30-delta, hold to expiry','maxdd'):.0f}%), "
@@ -222,6 +227,35 @@ research = [
          src="SEBI study, Sept 2024 (and July 2025: 91% in FY25)",
          url="https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html",
          tested=[]),
+]
+research += [
+    dict(t="Weekly put-writing (Cboe WPUT) earned 0.71% a week with a smaller drawdown than the index", g="B",
+         src="Bondarenko 2016/2019 for Cboe (Cboe-sponsored)", url="https://www.cboe.com/insights/posts/white-paper-shows-volatility-risk-premium-facilitated-higher-risk-adjusted",
+         tested=["Weekly put-write 50-delta, hold to expiry", "Weekly put-write 30-delta, hold to expiry", "Weekly put-write 16-delta, hold to expiry", "Weekly put-write 10-delta, hold to expiry"]),
+    dict(t="Iron condors and iron flies (Cboe CNDR, BFLY) had the lowest volatility of the selling indices", g="B",
+         src="Cboe benchmark indices", url="https://cboe.com/us/indices/benchmark_indices/",
+         tested=["Iron condor 16/5-delta, hold to expiry", "Iron condor 20/10-delta, hold to expiry", "Iron fly, 2% wings, hold to expiry", "Iron fly, 3% wings, hold to expiry"]),
+    dict(t="Manage winners at 50%: higher win rate for short strangles", g="B",
+         src="tastylive Market Measures (45-day options)", url="https://tastylive.com/shows/market-measures/episodes/managing-winners-exiting-based-on-duration-01-26-2016",
+         tested=["Short strangle 16-delta, hold to expiry", "Short strangle 16-delta, take 50% profit", "Short strangle 10-delta, take 50% profit"]),
+    dict(t="Tight stops hurt short premium; wide or no stops did better", g="B",
+         src="tastylive straddle study; Option Alpha 15-delta test", url="https://optionalpha.com/blog/spy-put-credit-spread-backtest",
+         tested=["Short strangle 16-delta, stop at 2x credit", "Short strangle 16-delta, 100% stop per leg", "Short straddle, 50% stop per leg, hold to expiry"]),
+    dict(t="Protective puts lose: buying insurance costs more than it saves", g="A",
+         src="Israelov, 'Pathetic Protection' (AQR / J. Alternative Investments)", url="https://www.aqr.com/insights/research/white-papers/pathetic-protection-the-elusive-benefits-of-protective-puts",
+         tested=["Put credit spread 30/16-delta, hold", "Long straddle, cycle start to expiry", "Long strangle 25-delta, cycle start to expiry"]),
+    dict(t="Unconditional 0DTE selling held to expiry has almost no edge", g="B",
+         src="Vilkov, '0DTE Trading Rules' (SPX 2016-23); CXO Advisory", url="https://www.cxoadvisory.com/equity-options/0dte-strategy-outcomes",
+         tested=["0DTE put credit spread 10/5-delta at 10:00, hold", "0DTE iron condor 10/5-delta at 10:00, hold", "0DTE short strangle 10-delta at 13:00, 100% leg stop"]),
+    dict(t="Sell only when options look overpriced: better Sharpe, smaller drawdown", g="B",
+         src="spintwig 7-DTE strangle with 'overpriced' signal; Yang 2024", url="https://spintwig.com/short-spx-put-45-dte-s1-signal-options-backtest",
+         tested=["Short strangle 16-delta, VIX above realised vol + 2", "Short strangle 16-delta, VIX above 15 only", "Put-write 30-delta, only when VIX above realised vol"]),
+    dict(t="Covered calls earn through the short-volatility leg (Sharpe near 1)", g="A",
+         src="Israelov & Nielsen, 'Covered Calls Uncovered', FAJ 2015", url="https://www.aqr.com/insights/research/journal-article/covered-calls-uncovered",
+         tested=["Weekly call-write 30-delta, hold to expiry (BXMD idea)", "Weekly call-write 16-delta, hold to expiry (BXMD idea)", "Weekly call-write 10-delta, hold to expiry"]),
+    dict(t="Time-series momentum: follow the trend", g="A",
+         src="Moskowitz, Ooi & Pedersen, JFE 2012", url="https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250",
+         tested=["Trend debit spread: calls up / puts down", "Short strangle 16-delta, uptrend only", "Put ratio spread 1x2 (buy 40d, sell 2x 20d), uptrend only"]),
 ]
 for r in research:
     r["results"] = [dict(name=n, per_year=g(n), test=g(n, "test"), winner=R[n]["winner"]) for n in r["tested"] if n in R]

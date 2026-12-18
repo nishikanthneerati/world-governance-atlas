@@ -145,7 +145,7 @@ def run_positional(names, bk):
     out = []
     specs = [dict(name=s["name"], fn=s["fn"], cap=lambda r, s=s: P.cap_lot(s["kind"], r["S0"], r["lot"], s["wing"]))
              for s in P.strategies()]
-    for g in G.catalogue():   # global strategies: a spec run by global_lab (with its alternative legs, if any)
+    for g in G.catalogue() + G.catalogue2():   # global strategies: a spec run by global_lab (with its alternative legs, if any)
         def fn(bk, d, g=g):
             r = G.run_spec(bk, g, d)
             return G.run_spec(bk, dict(g, **g["alt"]), d) if r is None and g.get("alt") else r
@@ -207,10 +207,9 @@ def main():
         td = [r for r in rows if r["name"] == w["name"] and r["exit_day"] == today and not r["open"]]
         booked = float(lg.ret.sum()) * CAPITAL if len(lg) else 0.0
         mtm = sum(r["ret"] for r in op) * CAPITAL
-        st["strategies"].append(dict(
-            name=w["name"], src=w["src"], grp=w.get("grp"), kind=w.get("kind"), bt=w.get("bt"),
-            trades=int(len(lg)), wins=int((lg.pnl_lot > 0).sum()) if len(lg) else 0,
-            booked=round(booked), open_mtm=round(mtm), equity=round(CAPITAL + booked + mtm),
+        st["strategies"].append(dict(   # kept small: this document is pushed to the dashboard's database as is
+            name=w["name"], trades=int(len(lg)), wins=int((lg.pnl_lot > 0).sum()) if len(lg) else 0,
+            equity=round(CAPITAL + booked + mtm),
             today=round(sum(r["ret"] for r in td) * CAPITAL + mtm),
             open=[dict(entry_day=str(r["entry_day"].date()), entry_t=r["entry_t"], legs=r["legs"],
                        pnl=round(r["ret"] * CAPITAL)) for r in op],

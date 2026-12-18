@@ -14,6 +14,20 @@
   }
  },
  {
+  "name": "Short strangle 16-delta, exit at 12:00 on expiry day",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 39.8,
+   "test": 45.3,
+   "maxdd": -14.4,
+   "win": 80.5,
+   "end": 305266
+  }
+ },
+ {
   "name": "Simple Trade c+p, 30% SL",
   "src": "intraday",
   "source": "India marketplace / YouTube / own tweaks",
@@ -42,6 +56,34 @@
   }
  },
  {
+  "name": "Skewed strangle: 10-delta put, 16-delta call",
+  "src": "global",
+  "source": "Sinclair / Natenberg volatility trading",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 27.6,
+   "test": 37.4,
+   "maxdd": -20.1,
+   "win": 82.5,
+   "end": 242480
+  }
+ },
+ {
+  "name": "Short straddle entered 2 days before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 21.3,
+   "test": 34.9,
+   "maxdd": -58.0,
+   "win": 57.4,
+   "end": 210226
+  }
+ },
+ {
   "name": "Simple Trade c+p, skip expiry day",
   "src": "intraday",
   "source": "India marketplace / YouTube / own tweaks",
@@ -53,6 +95,20 @@
    "maxdd": -54.9,
    "win": 39.5,
    "end": 208189
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, exit the morning of expiry (9:30)",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 36.6,
+   "test": 32.0,
+   "maxdd": -10.5,
+   "win": 77.0,
+   "end": 288852
   }
  },
  {
@@ -126,6 +182,20 @@
   }
  },
  {
+  "name": "Short strangle 5-delta, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 23.7,
+   "test": 28.0,
+   "maxdd": -9.9,
+   "win": 94.2,
+   "end": 222152
+  }
+ },
+ {
   "name": "Put ratio spread 1x2 (buy 40d, sell 2x 20d)",
   "src": "global",
   "source": "tastylive research",
@@ -154,6 +224,20 @@
   }
  },
  {
+  "name": "Short strangle 16-delta from 15:15 the day before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 16.6,
+   "test": 24.4,
+   "maxdd": -27.3,
+   "win": 78.7,
+   "end": 185728
+  }
+ },
+ {
   "name": "Short strangle 16-delta, VIX above 15 only",
   "src": "global",
   "source": "tastylive research",
@@ -165,6 +249,48 @@
    "maxdd": -14.6,
    "win": 84.8,
    "end": 241795
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, VIX 12 to 18 only",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 23.1,
+   "test": 22.5,
+   "maxdd": -20.1,
+   "win": 82.4,
+   "end": 219086
+  }
+ },
+ {
+  "name": "Skewed strangle: 16-delta put, 10-delta call",
+  "src": "global",
+  "source": "Sinclair / Natenberg volatility trading",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 25.9,
+   "test": 22.5,
+   "maxdd": -17.5,
+   "win": 83.3,
+   "end": 233952
+  }
+ },
+ {
+  "name": "Short straddle, 50% stop per leg, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 22.6,
+   "test": 21.8,
+   "maxdd": -19.9,
+   "win": 71.6,
+   "end": 216559
   }
  },
  {
@@ -182,6 +308,34 @@
   }
  },
  {
+  "name": "Expiry-day short straddle 9:20, 30% combined stop",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Expiry-day selling, delta strikes",
+  "kind": "naked",
+  "bt": {
+   "per_year": 13.1,
+   "test": 20.8,
+   "maxdd": -25.1,
+   "win": 46.0,
+   "end": 167838
+  }
+ },
+ {
+  "name": "Weekly put-write 10-delta, hold to expiry",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 18.9,
+   "test": 20.7,
+   "maxdd": -14.5,
+   "win": 92.6,
+   "end": 197522
+  }
+ },
+ {
   "name": "Short strangle 16-delta, stop at 2x credit",
   "src": "global",
   "source": "tastylive research",
@@ -193,6 +347,62 @@
    "maxdd": -34.1,
    "win": 71.2,
    "end": 189377
+  }
+ },
+ {
+  "name": "Short strangle 16-delta entered 3 days before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 22.2,
+   "test": 20.2,
+   "maxdd": -30.0,
+   "win": 75.5,
+   "end": 214619
+  }
+ },
+ {
+  "name": "Short strangle 10-delta from 15:15 the day before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 15.5,
+   "test": 19.9,
+   "maxdd": -20.3,
+   "win": 87.2,
+   "end": 179926
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, downtrend only",
+  "src": "global",
+  "source": "Academic papers",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 17.8,
+   "test": 19.5,
+   "maxdd": -15.4,
+   "win": 79.2,
+   "end": 191744
+  }
+ },
+ {
+  "name": "Weekly put-write 16-delta, VIX above 15 only",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 16.4,
+   "test": 18.8,
+   "maxdd": -22.3,
+   "win": 89.5,
+   "end": 184753
   }
  },
  {
@@ -210,6 +420,20 @@
   }
  },
  {
+  "name": "Put ratio spread 1x2 (buy 30d, sell 2x 16d)",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Ratio spreads",
+  "kind": "naked",
+  "bt": {
+   "per_year": 13.2,
+   "test": 16.9,
+   "maxdd": -22.4,
+   "win": 46.3,
+   "end": 168372
+  }
+ },
+ {
   "name": "Weekly call-write 16-delta, hold to expiry (BXMD idea)",
   "src": "global",
   "source": "CBOE benchmark indices",
@@ -224,6 +448,34 @@
   }
  },
  {
+  "name": "Put ratio spread 1x2 (buy 40d, sell 2x 20d), 2 days before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Ratio spreads",
+  "kind": "naked",
+  "bt": {
+   "per_year": 13.9,
+   "test": 15.3,
+   "maxdd": -31.1,
+   "win": 48.4,
+   "end": 171734
+  }
+ },
+ {
+  "name": "Expiry-day short strangle 30-delta at 9:20, 50% leg stop",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Expiry-day selling, delta strikes",
+  "kind": "naked",
+  "bt": {
+   "per_year": 13.4,
+   "test": 15.2,
+   "maxdd": -7.8,
+   "win": 69.7,
+   "end": 169022
+  }
+ },
+ {
   "name": "Short straddle, hold to expiry",
   "src": "global",
   "source": "tastylive research",
@@ -235,6 +487,20 @@
    "maxdd": -57.6,
    "win": 58.4,
    "end": 192183
+  }
+ },
+ {
+  "name": "Expiry-day short strangle 20-delta at 9:20, 50% leg stop",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Expiry-day selling, delta strikes",
+  "kind": "naked",
+  "bt": {
+   "per_year": 10.4,
+   "test": 14.0,
+   "maxdd": -9.2,
+   "win": 67.0,
+   "end": 153829
   }
  },
  {
@@ -308,6 +574,20 @@
   }
  },
  {
+  "name": "Put-write 16-delta entered 2 days before expiry",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 15.5,
+   "test": 11.5,
+   "maxdd": -26.6,
+   "win": 87.2,
+   "end": 179967
+  }
+ },
+ {
   "name": "Expiry straddle, VIX > 13 only",
   "src": "intraday",
   "source": "India marketplace / YouTube / own tweaks",
@@ -319,6 +599,48 @@
    "maxdd": -10.2,
    "win": 53.6,
    "end": 176797
+  }
+ },
+ {
+  "name": "Weekly call-write 10-delta, hold to expiry",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Short straddle / put variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 7.5,
+   "test": 10.0,
+   "maxdd": -17.8,
+   "win": 93.4,
+   "end": 138882
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, uptrend only",
+  "src": "global",
+  "source": "Academic papers",
+  "grp": "Short strangle variants",
+  "kind": "naked",
+  "bt": {
+   "per_year": 9.4,
+   "test": 9.7,
+   "maxdd": -25.7,
+   "win": 79.5,
+   "end": 148284
+  }
+ },
+ {
+  "name": "Put ratio spread 1x2 (buy 40d, sell 2x 20d), uptrend only",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Ratio spreads",
+  "kind": "naked",
+  "bt": {
+   "per_year": 12.2,
+   "test": 8.7,
+   "maxdd": -22.7,
+   "win": 37.7,
+   "end": 163095
   }
  },
  {
