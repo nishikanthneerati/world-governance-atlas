@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "backtest"))
 import engine2 as E  # noqa: E402
 import strategy_lab as L  # noqa: E402
 import positional_lab as P  # noqa: E402
+import global_lab as G  # noqa: E402
 import live_scan as S  # noqa: E402
 import data, run_day as R  # noqa: E402
 
@@ -142,13 +143,20 @@ def run_intraday(names, intra, daily, vix, hol, today, partial):
 
 def run_positional(names, bk):
     out = []
-    for s in P.strategies():
+    specs = [dict(name=s["name"], fn=s["fn"], cap=lambda r, s=s: P.cap_lot(s["kind"], r["S0"], r["lot"], s["wing"]))
+             for s in P.strategies()]
+    for g in G.catalogue():   # global strategies: a spec run by global_lab (with its alternative legs, if any)
+        def fn(bk, d, g=g):
+            r = G.run_spec(bk, g, d)
+            return G.run_spec(bk, dict(g, **g["alt"]), d) if r is None and g.get("alt") else r
+        specs.append(dict(name=g["name"], fn=fn, cap=lambda r, g=g: G.cap(g, r)))
+    for s in specs:
         if s["name"] not in names: continue
         for d in bk.days:
             if d < START: continue
             r = s["fn"](bk, d)
             if r is None: continue
-            cl = P.cap_lot(s["kind"], r["S0"], r["lot"], s["wing"])
+            cl = s["cap"](r)
             out.append(dict(name=s["name"], entry_day=d, exit_day=r["xd"], pnl_lot=r["pnl"], cap_lot=cl, ret=r["pnl"] / cl,
                             open=r["open"], legs=r["legs"], entry_t=r["entry_t"]))
     return out
@@ -170,7 +178,7 @@ def main():
     vix_today = float(vix.iloc[-1])
     vix = vix[vix.index < today]   # strategies use yesterday's VIX, as in the backtest
     wi = [w["name"] for w in W if w["src"] == "intraday"]
-    wp = [w["name"] for w in W if w["src"] == "positional"]
+    wp = [w["name"] for w in W if w["src"] in ("positional", "global")]
     rows = run_intraday(wi, intra, daily, vix, hol, today, partial) if wi else []
     bk = ModelBook(intra, daily, vix, hol)
     rows += run_positional(set(wp), bk) if wp else []

@@ -137,7 +137,7 @@ def simulate(bk, d0, i0, legs, exit_day, exit_hhmm, sl_leg=None, sl_comb=None, t
     for l in L_:
         pnl += l["side"] * (l["x"] - l["e"]) * lot
         b, s = (l["x"], l["e"]) if l["side"] < 0 else (l["e"], l["x"])
-        pnl -= E.charges(b, s, lot)
+        pnl -= E.charges(b, s, lot * abs(l["side"]))   # side may be +-2 for ratio legs
     legs_out = [dict(cp=l["cp"], K=int(l["K"]), side=l["side"], entry=round(float(l["e"]), 2), now=round(float(l["x"]), 2)) for l in L_]
     return dict(pnl=pnl, xd=xd, credit=credit * lot, S0=S0, lot=lot, open=still_open, legs=legs_out,
                 entry_day=d0, entry_t=int(bk.hm(d0)[i0]))

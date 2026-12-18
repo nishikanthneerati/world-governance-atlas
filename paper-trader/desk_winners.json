@@ -2,6 +2,7 @@
  {
   "name": "BTST: buy ATM in direction of a strong close",
   "src": "positional",
+  "source": "Research shortlist / own",
   "grp": "Overnight buying",
   "kind": "long",
   "bt": {
@@ -15,6 +16,7 @@
  {
   "name": "Simple Trade c+p, 30% SL",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "long",
   "bt": {
@@ -28,6 +30,7 @@
  {
   "name": "Simple Trade c+p, max 3 trades/day",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "long",
   "bt": {
@@ -41,6 +44,7 @@
  {
   "name": "Simple Trade c+p, skip expiry day",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "long",
   "bt": {
@@ -52,8 +56,37 @@
   }
  },
  {
+  "name": "Short strangle 10-delta, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 26.4,
+   "test": 30.7,
+   "maxdd": -15.5,
+   "win": 87.5,
+   "end": 236404
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, entered 2 days before expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 27.2,
+   "test": 30.4,
+   "maxdd": -21.8,
+   "win": 78.3,
+   "end": 240537
+  }
+ },
+ {
   "name": "Weekly short strangle 2%, hold to expiry, no SL",
   "src": "positional",
+  "source": "Research shortlist / own",
   "grp": "Positional / overnight selling",
   "kind": "naked",
   "bt": {
@@ -65,8 +98,107 @@
   }
  },
  {
+  "name": "2DTE short strangle 10-delta at 9:20, hold",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "1-2 DTE",
+  "kind": "naked",
+  "bt": {
+   "per_year": 24.9,
+   "test": 29.8,
+   "maxdd": -19.8,
+   "win": 82.9,
+   "end": 228711
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 27.1,
+   "test": 29.1,
+   "maxdd": -18.9,
+   "win": 79.4,
+   "end": 240028
+  }
+ },
+ {
+  "name": "Put ratio spread 1x2 (buy 40d, sell 2x 20d)",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Jade lizard / BWB / ratios",
+  "kind": "naked",
+  "bt": {
+   "per_year": 18.7,
+   "test": 26.0,
+   "maxdd": -25.1,
+   "win": 38.9,
+   "end": 196714
+  }
+ },
+ {
+  "name": "Short strangle 25-delta, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 28.2,
+   "test": 25.2,
+   "maxdd": -28.7,
+   "win": 71.6,
+   "end": 245549
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, VIX above 15 only",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 27.5,
+   "test": 24.3,
+   "maxdd": -14.6,
+   "win": 84.8,
+   "end": 241795
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, VIX above realised vol + 2",
+  "src": "global",
+  "source": "Academic papers",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 12.9,
+   "test": 21.7,
+   "maxdd": -42.1,
+   "win": 78.4,
+   "end": 166826
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, stop at 2x credit",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 17.3,
+   "test": 20.3,
+   "maxdd": -34.1,
+   "win": 71.2,
+   "end": 189377
+  }
+ },
+ {
   "name": "Weekly short strangle 1%, hold to expiry, 50% SL/leg",
   "src": "positional",
+  "source": "Research shortlist / own",
   "grp": "Positional / overnight selling",
   "kind": "naked",
   "bt": {
@@ -78,8 +210,37 @@
   }
  },
  {
+  "name": "Weekly call-write 16-delta, hold to expiry (BXMD idea)",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Call-write (CBOE BXM/BXMD)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 8.7,
+   "test": 16.7,
+   "maxdd": -26.6,
+   "win": 88.3,
+   "end": 144959
+  }
+ },
+ {
+  "name": "Short straddle, hold to expiry",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short straddle (weekly)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 17.9,
+   "test": 15.1,
+   "maxdd": -57.6,
+   "win": 58.4,
+   "end": 192183
+  }
+ },
+ {
   "name": "Expiry straddle, 40% SL",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "naked",
   "bt": {
@@ -91,8 +252,23 @@
   }
  },
  {
+  "name": "Short strangle 25-delta, stop at 2x credit",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 15.3,
+   "test": 13.4,
+   "maxdd": -44.5,
+   "win": 67.7,
+   "end": 179182
+  }
+ },
+ {
   "name": "Strangle 1% from 1 day before expiry, 50% SL/leg",
   "src": "positional",
+  "source": "Research shortlist / own",
   "grp": "Positional / overnight selling",
   "kind": "naked",
   "bt": {
@@ -106,6 +282,7 @@
  {
   "name": "9:20 straddle, expiry day only",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Short straddle",
   "kind": "naked",
   "bt": {
@@ -117,8 +294,23 @@
   }
  },
  {
+  "name": "Weekly put-write 16-delta, hold to expiry",
+  "src": "global",
+  "source": "CBOE benchmark indices",
+  "grp": "Put-write (CBOE PUT/WPUT)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 18.4,
+   "test": 12.4,
+   "maxdd": -19.9,
+   "win": 88.3,
+   "end": 195070
+  }
+ },
+ {
   "name": "Expiry straddle, VIX > 13 only",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "naked",
   "bt": {
@@ -132,6 +324,7 @@
  {
   "name": "Expiry straddle + 3% wings (fits Rs1L)",
   "src": "intraday",
+  "source": "India marketplace / YouTube / own tweaks",
   "grp": "Tweaks (lessons applied)",
   "kind": "hedged",
   "bt": {
@@ -145,6 +338,7 @@
  {
   "name": "Weekly iron condor 1.5% / 3%, 50% combined SL",
   "src": "positional",
+  "source": "Research shortlist / own",
   "grp": "Positional / overnight selling",
   "kind": "hedged",
   "bt": {
@@ -153,6 +347,34 @@
    "maxdd": -61.3,
    "win": 48.2,
    "end": 244597
+  }
+ },
+ {
+  "name": "Short strangle 10-delta, take 50% profit",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 9.7,
+   "test": 7.0,
+   "maxdd": -27.6,
+   "win": 93.4,
+   "end": 150314
+  }
+ },
+ {
+  "name": "Short strangle 16-delta, take 50% profit",
+  "src": "global",
+  "source": "tastylive research",
+  "grp": "Short strangle (tastylive)",
+  "kind": "naked",
+  "bt": {
+   "per_year": 10.9,
+   "test": 6.9,
+   "maxdd": -38.1,
+   "win": 90.3,
+   "end": 156210
   }
  }
 ]

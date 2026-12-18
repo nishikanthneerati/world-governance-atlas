@@ -191,7 +191,7 @@ function spark(c){const v=c.map(p=>p[1]),mn=Math.min(0,...v),mx=Math.max(100000,
 function list(){
   const k=$('sort').value;
   const r=[...D.winners].sort((a,b)=>k==='maxdd'?b.maxdd-a.maxdd:b[k]-a[k]);
-  $('lb').innerHTML=`<button class="hd" tabindex="-1" aria-hidden="true"><span>#</span><span>Strategy</span><span class="r">Rs1 lakh became</span><span class="r c3">Per year</span><span class="r c4">Max DD</span><span class="r c5">2024–26</span><span class="c6">Equity</span></button>`+r.map((x,i)=>`<button data-n="${esc(x.name)}" aria-current="${cur&&cur.name===x.name}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(x.name)}${x.fits?'':'<span class="tag">needs more</span>'}</b><small>${esc(x.grp)} · ${x.trades} trades</small></span><span class="r big pos">${esc(lakh(x.end))}</span><span class="r c3">${esc(pct(x.per_year))}</span><span class="r c4">${esc(x.maxdd)}%</span><span class="r c5">${esc(pct(x.test))}</span><span class="c6">${spark(x.curve)}</span></button>`).join('');
+  $('lb').innerHTML=`<button class="hd" tabindex="-1" aria-hidden="true"><span>#</span><span>Strategy</span><span class="r">Rs1 lakh became</span><span class="r c3">Per year</span><span class="r c4">Max DD</span><span class="r c5">2024–26</span><span class="c6">Equity</span></button>`+r.map((x,i)=>`<button data-n="${esc(x.name)}" aria-current="${cur&&cur.name===x.name}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(x.name)}${x.fits?'':'<span class="tag">needs more</span>'}</b><small>${esc(x.grp)} · ${esc(x.source||"")} · ${x.trades} trades</small></span><span class="r big pos">${esc(lakh(x.end))}</span><span class="r c3">${esc(pct(x.per_year))}</span><span class="r c4">${esc(x.maxdd)}%</span><span class="r c5">${esc(pct(x.test))}</span><span class="c6">${spark(x.curve)}</span></button>`).join('');
 }
 function draw(){
   const x=cur,svg=$('eq'),W=svg.clientWidth||600,H=260,pl=58,pb=24,pt=10;
@@ -209,7 +209,7 @@ function draw(){
 function show(n){
   cur=D.winners.find(r=>r.name===n)||D.winners[0];
   $('dname').textContent=cur.name;
-  $('dsub').textContent=`${cur.grp} · Rs1 lakh became ${lakh(cur.end)} · ${cur.trades} trades · ${cur.src==='positional'?'held overnight or for days':'in and out the same day'}`;
+  $('dsub').textContent=`${cur.grp} · from ${cur.source||'our tests'} · Rs1 lakh became ${lakh(cur.end)} · ${cur.trades} trades · ${cur.src==='intraday'?'in and out the same day':'can be held overnight or for days'}`;
   $('drule').textContent='Rules: '+cur.rule;
   const kv=[['Return per year',pct(cur.per_year)],['Max drawdown',cur.maxdd+'%'],['2021–23',pct(cur.train)],['2024–26 (unseen)',pct(cur.test)],['Winning trades',cur.win+'%'],['Profit factor',cur.pf??'–'],['Worst trade on Rs1 lakh',inr(cur.worst)],['Best trade on Rs1 lakh',inr(cur.best)],['Capital for one lot',inr(cur.cap_lot)],['Fits in Rs1 lakh',cur.fits?'Yes':'No, scaled']];
   $('kv').innerHTML=kv.map(k=>`<div><span>${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join('');
@@ -251,12 +251,12 @@ function renderScan(){
 }
 function grave(){
   const rows=D.graveyard.filter(r=>gfil==='All'||r.why===gfil);
-  $('grave').tBodies[0].innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:#9c9c9c">${esc(r.grp)} · ${r.trades} trades</small></td><td><span class="why">${esc(r.why)}</span></td><td class="n">${r.blown?'Wiped out '+esc(r.blown):esc(lakh(r.end))}</td><td class="n">${r.blown?'–':esc(pct(r.per_year))}</td><td class="n">${esc(pct(Math.max(r.train,-100)))}</td><td class="n">${esc(pct(Math.max(r.test,-100)))}</td></tr>`).join('');
+  $('grave').tBodies[0].innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:#9c9c9c">${esc(r.grp)} · ${esc(r.source||"")} · ${r.trades} trades</small></td><td><span class="why">${esc(r.why)}</span></td><td class="n">${r.blown?'Wiped out '+esc(r.blown):esc(lakh(r.end))}</td><td class="n">${r.blown?'–':esc(pct(r.per_year))}</td><td class="n">${esc(pct(Math.max(r.train,-100)))}</td><td class="n">${esc(pct(Math.max(r.test,-100)))}</td></tr>`).join('');
 }
 function boot(d){
   D=d;const T=d.totals;
   $('headline').textContent=`${T.winners} strategies made money on five years of real Nifty option prices. They are the only ones on the desk.`;
-  $('lede').textContent=`${T.tested} strategies tested, from Indian algo marketplaces, YouTube staples, academic papers and our own tweaks, each with Rs1 lakh from ${d.start} to ${d.end}. ${T.wiped} were wiped out and ${T.losers} lost money; they are kept below as lessons. The winners are paper-traded every day on live data.`;
+  $('lede').textContent=`${T.tested} strategies tested, from Indian algo marketplaces and YouTube, US option research (CBOE indices, tastylive, Option Alpha, SpintwigS 0DTE), academic papers and our own tweaks, each with Rs1 lakh from ${d.start} to ${d.end}. ${T.wiped} were wiped out and ${T.losers} lost money; they are kept below as lessons. The winners are paper-traded every day on live data.`;
   $('wsub').textContent=`Each started with Rs1 lakh. Ranked by 2024–26 by default, the years no rule or tweak was fitted to. Pick one to see its rules and equity curve.`;
   const ws=['All',...new Set(d.graveyard.map(r=>r.why))];
   $('gchips').innerHTML=ws.map(g=>`<button class="chip" style="border-color:#f2f2f2;${g===gfil?'background:#f2f2f2;color:#111':'background:#111;color:#f2f2f2'}" aria-pressed="${g===gfil}" data-g="${esc(g)}">${esc(g)} (${g==='All'?d.graveyard.length:d.graveyard.filter(r=>r.why===g).length})</button>`).join('');

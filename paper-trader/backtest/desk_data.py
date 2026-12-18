@@ -18,7 +18,8 @@ TEST_MIN = 5.0
 out_fn = sys.argv[1]
 
 src = []
-for tag, kind_src in (("real", "intraday"), ("positional", "positional")):
+for tag, kind_src in (("real", "intraday"), ("positional", "positional"), ("global", "global"), ("global2", "global")):
+    if not os.path.exists(f"{HERE}/results/lab_{tag}.json"): continue
     meta = {r["name"]: r for r in json.load(open(f"{HERE}/results/lab_{tag}.json"))["rows"]}
     st = json.load(open(f"{HERE}/results/lab_{tag}.json"))
     days = pd.read_csv(f"{HERE}/results/lab_days_{tag}.csv", parse_dates=["day"])
@@ -53,7 +54,7 @@ for kind_src, meta, days, start, end in src:
         if not win:
             why = ("Wiped out" if blown else "Lost money" if per_year <= 0 else
                    "Lost in 2021-23" if tr <= 0 else "Faded in 2024-26")
-        rows.append(dict(name=name, src=kind_src, grp=m["grp"], kind=m["kind"], trades=int(x.n.sum()),
+        rows.append(dict(name=name, src=kind_src, source=m.get("src", "India marketplace / YouTube / own tweaks" if kind_src == "intraday" else "Research shortlist / own"), grp=m["grp"], kind=m["kind"], trades=int(x.n.sum()),
                          per_year=round(per_year, 1), end=round(float(eq[-1])), blown=blown, maxdd=round(max(dd, -100), 1),
                          train=round(tr, 1), test=round(te, 1), win=round((x.pnl_lot > 0).mean() * 100, 1),
                          pf=round(gp / gl, 2) if gl else None, worst=round(x.ret.min() * CAP), best=round(x.ret.max() * CAP),
@@ -76,6 +77,41 @@ RULES = {
     "Expiry straddle + 3% wings (fits Rs1L)": "Expiry day, 9:20: sell the ATM call and put and buy a call and a put 3% away as insurance. 25% stop on each sold leg; exit 15:15. One lot fits in Rs1 lakh.",
     "Weekly iron condor 1.5% / 3%, 50% combined SL": "First session of each weekly cycle, 9:20: sell a call and a put 1.5% out of the money and buy wings 3% out. Close everything if the loss reaches 50% of the credit; otherwise hold to expiry.",
 }
+def describe(spec):
+    """Plain-English rules for a global_lab spec."""
+    def strike(cp, st):
+        if isinstance(st, str): return f"{st[1:]}-delta {'call' if cp == 'C' else 'put'}"
+        if st == 0: return f"ATM {'call' if cp == 'C' else 'put'}"
+        return f"{'call' if cp == 'C' else 'put'} {st:g}% out of the money"
+    legs = "; ".join(f"{'sell' if q < 0 else 'buy'}{' ' + str(abs(q)) + 'x' if abs(q) > 1 else ''} the {strike(cp, st)}" for cp, st, q in spec["legs"])
+    hm = lambda h: f"{h // 100}:{h % 100:02d}"
+    e = spec["entry"]
+    when = {"cycle": f"First session of each weekly cycle at {hm(e[-1])}", "daily": f"Every non-expiry day at {hm(e[-1])}"}.get(e[0]) or \
+        (f"Expiry day at {hm(e[2])}" if e[1] == 0 else f"{e[1]} session{'s' if e[1] > 1 else ''} before expiry at {hm(e[2])}")
+    x = spec["exit"]
+    out = {"expiry": f"hold to {hm(x[1])} on expiry day", "same": f"exit at {hm(x[1])} the same day", "next": f"exit at {hm(x[1])} next session",
+           "after": f"exit after {x[1] if len(x) > 2 else 1} sessions at {hm(x[-1])}"}[x[0]]
+    extra = []
+    if spec.get("tgt"): extra.append(f"take profit at {spec['tgt']}% of the credit")
+    if spec.get("sl"): extra.append(f"stop if the loss reaches {spec['sl'] / 100:g}x the credit")
+    if spec.get("sl_leg"): extra.append(f"buy back a sold leg if it rises {spec['sl_leg']}%")
+    f = spec.get("filt") or {}
+    if f.get("vix_min"): extra.append(f"only when yesterday's VIX was above {f['vix_min']}")
+    if f.get("vix_max"): extra.append(f"only when yesterday's VIX was below {f['vix_max']}")
+    if f.get("trend"): extra.append(f"only when Nifty closed {'above' if f['trend'] == 'up' else 'below'} its 20-day average")
+    if f.get("ivrv") is not None: extra.append(f"only when VIX is at least {f['ivrv']} points above 10-day realised volatility")
+    t = f"{when}: {legs}. {out[0].upper() + out[1:]}" + ("; " + "; ".join(extra) if extra else "") + "."
+    if spec.get("alt"):
+        t += " In a downtrend it trades the mirror image instead."
+    return t
+
+
+try:
+    import global_lab as G
+    for sp_ in G.catalogue():
+        RULES.setdefault(sp_["name"], describe(sp_))
+except Exception as ex:
+    print("no global rules:", ex)
 winners, seen = [], set()
 for r in sorted([r for r in rows if r["winner"]], key=lambda r: -r["test"]):
     key = (r["per_year"], r["maxdd"])   # same results (e.g. a trade cap that almost never binds): keep one
@@ -86,7 +122,7 @@ for r in grave:      # the graveyard keeps the numbers, not the charts
     for k in ("curve", "by_month"):
         r.pop(k)
 
-json.dump([dict(name=r["name"], src=r["src"], grp=r["grp"], kind=r["kind"],
+json.dump([dict(name=r["name"], src=r["src"], source=r["source"], grp=r["grp"], kind=r["kind"],
                 bt=dict(per_year=r["per_year"], test=r["test"], maxdd=r["maxdd"], win=r["win"], end=r["end"]))
            for r in winners], open(f"{ROOT}/desk_winners.json", "w"), indent=1)
 
@@ -123,6 +159,34 @@ lessons += [
      "A 30-minute hold pays the full spread and costs for a small move."),
 ]
 
+GL = [r for r in rows if r["src"] == "global"]
+hedged_g = [r for r in GL if r["kind"] == "hedged"]
+zd = [r for r in GL if r["name"].startswith("0DTE") and r["kind"] != "long"]
+if GL:
+    lessons += [
+        ("Bought wings are the most overpriced options on the Nifty chain",
+         f"{sum(r['per_year'] < 0 for r in hedged_g)} of the {len(hedged_g)} US-style defined-risk trades (credit spreads, iron condors, iron flies, "
+         f"broken-wing flies) lost money; {sum(r['blown'] is not None for r in hedged_g)} were wiped out. The far out-of-the-money options you buy as insurance carry "
+         "the richest premium, so the spread pays away more than it collects once costs are in. The same structures earn money in many US studies."),
+        ("Don't take profit early on weekly options",
+         f"tastylive's 'manage winners at 50%' is built for 45-day options. On Nifty weeklies it cut the 16-delta strangle from "
+         f"{g('Short strangle 16-delta, hold to expiry'):+.0f}% to {g('Short strangle 16-delta, take 50% profit'):+.0f}% a year, and the 10-delta from "
+         f"{g('Short strangle 10-delta, hold to expiry'):+.0f}% to {g('Short strangle 10-delta, take 50% profit'):+.0f}%. Closing early pays the spread and costs again and gives up the fastest decay."),
+        ("A 2x-credit stop costs more than it saves",
+         f"The 16-delta strangle with a stop at twice the credit made {g('Short strangle 16-delta, stop at 2x credit'):+.0f}% a year against "
+         f"{g('Short strangle 16-delta, hold to expiry'):+.0f}% without, and its drawdown got worse, not better: stops sell at the worst moment and the move often reverses before expiry."),
+        ("US 0DTE recipes don't carry over",
+         f"{sum(r['per_year'] < 0 for r in zd)} of the {len(zd)} expiry-day credit trades copied from Option Alpha and SpintwigS lost money. "
+         "On Nifty's expiry day, what worked was the plain ATM straddle at 9:20 with a stop, not the far out-of-the-money spreads."),
+        ("Buying volatility bleeds, every way we tried",
+         f"Long straddle held to expiry {g('Long straddle, cycle start to expiry'):+.0f}% a year, long strangle {g('Long strangle 25-delta, cycle start to expiry'):+.0f}%, "
+         f"0DTE gamma straddle {g('0DTE long straddle at 13:30 (gamma bet)'):+.0f}%. The premium sellers collect is what buyers pay."),
+        ("Sell further out for a steadier ride",
+         f"Weekly put-write: 50-delta {g('Weekly put-write 50-delta, hold to expiry'):+.0f}% a year ({g('Weekly put-write 50-delta, hold to expiry','maxdd'):.0f}% drawdown), "
+         f"30-delta {g('Weekly put-write 30-delta, hold to expiry'):+.0f}% ({g('Weekly put-write 30-delta, hold to expiry','maxdd'):.0f}%), "
+         f"16-delta {g('Weekly put-write 16-delta, hold to expiry'):+.0f}% ({g('Weekly put-write 16-delta, hold to expiry','maxdd'):.0f}%). "
+         "The best risk-adjusted short strangles were 10 to 16 delta."),
+    ]
 research = [
     dict(t="Option sellers are paid mainly for overnight risk, in Nifty itself", g="A",
          src="Bhat, Pandey & Nageswara Rao, Journal of Futures Markets 2024 (Nifty 2017-20); Muravyev & Ni, JFE 2020 (S&P 500)",
