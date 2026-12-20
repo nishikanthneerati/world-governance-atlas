@@ -21,7 +21,7 @@
   --color-blush: #1b2606;
   --color-night: #000000;
   --color-brass: #a6a6ad;
-  --color-ok: #3ddc84;
+  --color-ok: #c6ff3d; /* matches the lime neon, so the screen carries one green */
   --color-warn: #ffd60a;
   --color-danger: #ff453a;
 
@@ -75,10 +75,10 @@
 /* Neon options. Lime is the default; the others are picked in Settings, Appearance. */
 @layer base {
   :root { color-scheme: dark; }
-  :root[data-accent="yellow"] { --color-wine: #ffe500; --color-wine-deep: #fff066; --color-wine-soft: #fff599; --color-blush: #262200; }
-  :root[data-accent="orange"] { --color-wine: #ff6a1f; --color-wine-deep: #ff8a4c; --color-wine-soft: #ffa06b; --color-blush: #2a1408; }
-  :root[data-accent="pink"] { --color-wine: #ff3d9a; --color-wine-deep: #ff70b5; --color-wine-soft: #ff9ccb; --color-blush: #2a0a1a; }
-  :root[data-accent="cyan"] { --color-wine: #2de2ff; --color-wine-deep: #74ecff; --color-wine-soft: #a6f3ff; --color-blush: #06222a; }
+  :root[data-accent="yellow"] { --color-ok: #3ddc84; --color-wine: #ffe500; --color-wine-deep: #fff066; --color-wine-soft: #fff599; --color-blush: #262200; }
+  :root[data-accent="orange"] { --color-ok: #3ddc84; --color-wine: #ff6a1f; --color-wine-deep: #ff8a4c; --color-wine-soft: #ffa06b; --color-blush: #2a1408; }
+  :root[data-accent="pink"] { --color-ok: #3ddc84; --color-wine: #ff3d9a; --color-wine-deep: #ff70b5; --color-wine-soft: #ff9ccb; --color-blush: #2a0a1a; }
+  :root[data-accent="cyan"] { --color-ok: #3ddc84; --color-wine: #2de2ff; --color-wine-deep: #74ecff; --color-wine-soft: #a6f3ff; --color-blush: #06222a; }
 }
 
 @layer base {

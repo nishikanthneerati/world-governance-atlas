@@ -164,7 +164,7 @@ export default function MePage() {
                   <span
                     className={cn(
                       "grid size-6 shrink-0 place-items-center rounded-full",
-                      item.done ? "bg-ok text-white" : "text-ink-faint",
+                      item.done ? "bg-ok text-black" : "text-ink-faint",
                     )}
                   >
                     {item.done ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Circle className="size-6" strokeWidth={1.25} aria-hidden />}

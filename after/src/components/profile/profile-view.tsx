@@ -167,16 +167,16 @@ export function ProfileView({
         block.kind === "prompt" ? (
           <figure
             key={`prompt-${block.prompt.id}`}
-            className={cn("relative rounded-card border border-line/70 bg-paper px-6 pt-7", canLike ? "pb-20" : "pb-8")}
+            className={cn("relative rounded-card border border-line/70 bg-paper px-5 py-5", canLike && "pr-20")}
           >
             <figcaption className="text-sm text-ink-soft">{block.prompt.prompt}</figcaption>
-            <blockquote className="display mt-3 whitespace-pre-line break-words text-2xl leading-snug">
+            <blockquote className="display mt-2 whitespace-pre-line break-words text-xl leading-snug">
               {block.prompt.answer}
             </blockquote>
             {canLike ? (
               <ItemHeart
                 label={`Like ${name}’s answer to “${block.prompt.prompt}”`}
-                className="absolute bottom-5 right-5 border border-line/70"
+                className="absolute bottom-4 right-4 border border-line/70"
                 onClick={() => setLiking({ type: "prompt", prompt: block.prompt })}
               />
             ) : null}

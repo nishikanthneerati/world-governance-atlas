@@ -119,8 +119,12 @@ const STAMP = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250
  * scripts/demo-photos (Unsplash licence, see docs/PHOTO_CREDITS.md) when one exists for the
  * account, otherwise a flat placeholder. These are models, not members.
  */
+function demoPhotoFile(demo: Demo, variant: number): string {
+  return path.resolve(import.meta.dirname, "demo-photos", `${demo.slug}${variant === 0 ? "" : variant + 1}.jpg`);
+}
+
 async function placeholder(demo: Demo, variant: number): Promise<Buffer> {
-  const file = path.resolve(import.meta.dirname, "demo-photos", `${demo.slug}${variant === 0 ? "" : variant + 1}.jpg`);
+  const file = demoPhotoFile(demo, variant);
   if (existsSync(file)) {
     return sharp(file).resize(1000, 1250, { fit: "cover" }).composite([{ input: Buffer.from(STAMP) }]).jpeg({ quality: 82 }).toBuffer();
   }
@@ -191,7 +195,11 @@ async function main() {
       .eq("id", id);
     if (pErr) fail(`profile ${email}: ${pErr.message}`);
 
-    for (let v = 0; v < 3; v++) {
+    // With stock photos, upload only the ones that exist; otherwise three placeholders.
+    const photoCount = existsSync(demoPhotoFile(demo, 0))
+      ? [0, 1, 2].filter((v) => existsSync(demoPhotoFile(demo, v))).length
+      : 3;
+    for (let v = 0; v < photoCount; v++) {
       const storagePath = `${id}/demo-${v}.jpg`;
       const { error: upErr } = await supabase.storage
         .from("photos")
