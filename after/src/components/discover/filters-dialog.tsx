@@ -220,7 +220,7 @@ function FiltersForm({ onOpenChange, preferences, interests, onSaved }: Omit<Fil
               <div className="space-y-4">
                 {groups.map(([category, list]) => (
                   <div key={category}>
-                    <p className="mb-2 text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">{category}</p>
+                    <p className="mb-2 text-[0.7rem] text-ink-faint">{category}</p>
                     <div className="flex flex-wrap gap-2">
                       {list.map((interest) => (
                         <ChoiceChip

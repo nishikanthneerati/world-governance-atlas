@@ -82,7 +82,7 @@ export function UsersList() {
           {/* Desktop table */}
           <div className={cn(card, "hidden overflow-x-auto md:block")}>
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-line/70 text-xs uppercase tracking-wide text-ink-faint">
+              <thead className="border-b border-line/70 text-xs tracking-wide text-ink-faint">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">Person</th>
                   <th scope="col" className="px-3 py-3 font-medium">Email</th>

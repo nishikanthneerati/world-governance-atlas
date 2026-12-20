@@ -74,7 +74,7 @@ export function PersonCard({
 }: { role: string; person: ProfileCard | null; status?: string | null; note?: React.ReactNode }) {
   return (
     <div className="min-w-0 rounded-control border border-line/70 bg-ivory/60 p-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">{role}</p>
+      <p className="text-xs font-medium tracking-wide text-ink-faint">{role}</p>
       {person ? (
         <Link href={`/admin/users/${person.id}`} className="mt-2 flex min-h-11 items-center gap-3 rounded-control hover:bg-sand/60">
           <Avatar path={person.photo_path} name={person.display_name} size="sm" />

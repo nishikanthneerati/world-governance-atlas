@@ -42,7 +42,7 @@ export function AnswersList({ questions, answers, shownCount, capReached, action
     <div className="space-y-8">
       {groups.map((group) => (
         <section key={group.value} aria-labelledby={`chemistry-answers-${group.value}`}>
-          <h2 id={`chemistry-answers-${group.value}`} className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-wine font-sans">
+          <h2 id={`chemistry-answers-${group.value}`} className="text-[0.72rem] font-medium text-wine font-sans">
             {group.label}
           </h2>
           <ul className="mt-3 space-y-3">

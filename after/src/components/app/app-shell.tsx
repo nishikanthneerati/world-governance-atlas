@@ -177,12 +177,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-12 items-center gap-3 rounded-full px-4 text-[0.95rem] transition-colors",
-                    active ? "bg-wine text-paper" : "text-ink hover:bg-sand",
+                    active ? "bg-sand text-ink [&_svg]:text-wine" : "text-ink-soft hover:bg-sand hover:text-ink",
                   )}
                 >
                   <Icon className="size-5" strokeWidth={1.6} aria-hidden />
                   <span className="flex-1">{label}</span>
-                  <Badge count={badgeFor(href)} className={active ? "bg-paper text-wine" : undefined} />
+                  <Badge count={badgeFor(href)} />
                 </Link>
               );
             })}

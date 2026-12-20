@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 export function Wordmark({ className, href = "/", size = "md" }: { className?: string; href?: string | null; size?: "sm" | "md" | "lg" }) {
   const sizes = { sm: "text-xl", md: "text-2xl", lg: "text-5xl sm:text-6xl" } as const;
   const mark = (
-    <span className={cn("display font-bold tracking-[0.16em] text-ink", sizes[size], className)}>
-      AFTER<span className="text-wine">.</span>
+    <span className={cn("display font-semibold tracking-[0.14em] text-ink", sizes[size], className)}>
+      AFTER<span className="neon-text">.</span>
     </span>
   );
   if (!href) return mark;

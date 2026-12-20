@@ -2,30 +2,31 @@
 
 /*
   AFTER design tokens.
-  Two themes only: white and black. No tint, no accent hue; the accent is the ink itself.
-  Type is the system face (San Francisco on Apple devices). Colour is reserved for status.
-  Token names are roles: ivory = page, paper = surface, sand = quiet fill, wine = accent.
+  One theme: black, lit by a single neon. The app is used at night, so surfaces stay near-black
+  and neutral, text is white, and the neon marks the action, the selection and what is new.
+  Token names are roles: ivory = page, paper = surface, sand = quiet fill, wine = neon accent.
+  The neon is swappable (data-accent on <html>); see the accent block below.
 */
 @theme {
-  --color-ivory: #ffffff;
-  --color-paper: #ffffff;
-  --color-sand: #f2f2f4;
-  --color-line: #e3e3e6;
-  --color-ink: #000000;
-  --color-ink-soft: #5c5c61;
-  --color-ink-faint: #8e8e93;
-  --color-wine: #000000;
-  --color-wine-deep: #2c2c2e;
-  --color-wine-soft: #48484a;
-  --color-blush: #f2f2f4;
+  --color-ivory: #000000;
+  --color-paper: #0d0d0f;
+  --color-sand: #18181b;
+  --color-line: #2a2a2e;
+  --color-ink: #ffffff;
+  --color-ink-soft: #a6a6ad;
+  --color-ink-faint: #74747c;
+  --color-wine: #ff6a1f;
+  --color-wine-deep: #ff8a4c;
+  --color-wine-soft: #ffa06b;
+  --color-blush: #2a1408;
   --color-night: #000000;
-  --color-brass: #5c5c61;
-  --color-ok: #1f8a4c;
-  --color-warn: #946200;
-  --color-danger: #d70015;
+  --color-brass: #a6a6ad;
+  --color-ok: #3ddc84;
+  --color-warn: #ffd60a;
+  --color-danger: #ff453a;
 
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
 
   --radius-card: 1.75rem;
   --radius-control: 0.875rem;
@@ -46,27 +47,13 @@
   }
 }
 
-/* Black theme: follows the device unless the person picked one in Settings. */
+/* Neon options. Orange is the default; the others are picked in Settings, Appearance. */
 @layer base {
-  :root { color-scheme: light; }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --color-ivory: #000000;
-    --color-paper: #0e0e10;
-    --color-sand: #1c1c1e;
-    --color-line: #2c2c2e;
-    --color-ink: #ffffff;
-    --color-ink-soft: #a1a1a6;
-    --color-ink-faint: #6e6e73;
-    --color-wine: #ffffff;
-    --color-wine-deep: #d1d1d6;
-    --color-wine-soft: #aeaeb2;
-    --color-blush: #1c1c1e;
-    --color-brass: #a1a1a6;
-    --color-ok: #30d158;
-    --color-warn: #ffd60a;
-    --color-danger: #ff453a;
-  }
+  :root { color-scheme: dark; }
+  :root[data-accent="yellow"] { --color-wine: #ffe500; --color-wine-deep: #fff066; --color-wine-soft: #fff599; --color-blush: #262200; }
+  :root[data-accent="lime"] { --color-wine: #c6ff3d; --color-wine-deep: #d9ff7a; --color-wine-soft: #e6ffa6; --color-blush: #1b2606; }
+  :root[data-accent="pink"] { --color-wine: #ff3d9a; --color-wine-deep: #ff70b5; --color-wine-soft: #ff9ccb; --color-blush: #2a0a1a; }
+  :root[data-accent="cyan"] { --color-wine: #2de2ff; --color-wine-deep: #74ecff; --color-wine-soft: #a6f3ff; --color-blush: #06222a; }
 }
 
 @layer base {
@@ -85,9 +72,9 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.022em;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -103,8 +90,17 @@
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.022em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* The one place the neon is allowed to glow: the like action and the wordmark's full stop. */
+@utility neon-glow {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-wine) 60%, transparent), 0 0 28px -2px color-mix(in srgb, var(--color-wine) 65%, transparent);
+}
+@utility neon-text {
+  color: var(--color-wine);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--color-wine) 70%, transparent);
 }
 
 @utility safe-bottom {

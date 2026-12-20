@@ -1,3 +1,5 @@
+import Image from "next/image";
+import toast from "../../../public/photos/toast.jpg";
 import Link from "next/link";
 import { Wordmark } from "@/components/app/wordmark";
 
@@ -13,13 +15,15 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </p>
       </div>
       <aside className="relative hidden overflow-hidden border-l border-white/15 bg-night text-white lg:block">
+        <Image src={toast} alt="" fill sizes="50vw" placeholder="blur" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/20" />
         <div className="relative flex h-full flex-col justify-end p-14">
-          <p className="display text-6xl leading-[1.02]">
+          <p className="display text-5xl leading-[1.02]">
             Private dating.
             <br />
             Real chemistry.
             <br />
-            Your terms.
+            <span className="neon-text">Your terms.</span>
           </p>
           <p className="mt-6 max-w-sm text-white/70">
             Choose who sees you, share what you want when you want, and meet people who are looking for the same thing.

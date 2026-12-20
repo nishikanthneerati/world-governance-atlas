@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               <ShieldCheck className="size-5" aria-hidden />
             </span>
             <p className="text-sm leading-snug">
-              <span className="block font-semibold uppercase tracking-wide text-ink">Admin</span>
+              <span className="block font-semibold tracking-wide text-ink">Admin</span>
               <span className="block text-ink-soft">Staff only. What you open and do here is recorded in the audit log.</span>
             </p>
           </div>

@@ -42,7 +42,7 @@ export function QuestionCard({ questions, index, answers, shownCount, capReached
 
       {/* Keyed so each question fades in as its own moment. */}
       <div key={question.id} className="animate-fade">
-        <p className="mt-5 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-wine">
+        <p className="mt-5 text-[0.72rem] font-medium text-wine">
           {labelFor(CHEMISTRY_CATEGORIES, question.category)}
           <span className="ml-2 font-normal normal-case tracking-normal text-ink-faint">
             Question {index + 1} of {questions.length}

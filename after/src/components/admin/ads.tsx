@@ -110,7 +110,7 @@ export function AdsModeration() {
                   </p>
                   {ad.moderation_flags.length ? (
                     <div className="mt-3">
-                      <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">Why it was held</p>
+                      <p className="text-xs font-medium tracking-wide text-ink-faint">Why it was held</p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {ad.moderation_flags.map((f) => <Chip key={f} tone="warn">{humanize(f)}</Chip>)}
                       </div>

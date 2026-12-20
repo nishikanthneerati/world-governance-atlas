@@ -103,7 +103,7 @@ export function Analytics() {
           <Section title="Other events" description={`Last ${a.days} days.`}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-line/70 text-xs uppercase tracking-wide text-ink-faint">
+                <thead className="border-b border-line/70 text-xs tracking-wide text-ink-faint">
                   <tr>
                     <th scope="col" className="py-2 pr-3 font-medium">Event</th>
                     <th scope="col" className="px-3 py-2 text-right font-medium">Times</th>
@@ -128,7 +128,7 @@ export function Analytics() {
           <Section title="Day by day" description="Events per day (raw totals). The line shows the shape of the period; each row has its own scale.">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-line/70 text-xs uppercase tracking-wide text-ink-faint">
+                <thead className="border-b border-line/70 text-xs tracking-wide text-ink-faint">
                   <tr>
                     <th scope="col" className="py-2 pr-3 font-medium">Event</th>
                     <th scope="col" className="px-3 py-2 font-medium"><span className="sr-only">Trend</span></th>

@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { EyeOff, ImageIcon, PhoneOff, ShieldCheck } from "lucide-react";
+import nightBar from "../../public/photos/night-bar.jpg";
+import sampleProfile from "../../public/photos/sample-profile.jpg";
+import { Heart, EyeOff, ImageIcon, PhoneOff, ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/app/wordmark";
 import { Button } from "@/components/ui/button";
 
@@ -47,38 +50,41 @@ export default function LandingPage() {
       <main>
         {/* Hero: the evening the app is named for. */}
         <section className="mx-auto max-w-6xl px-3 sm:px-8">
-          <div className="relative overflow-hidden rounded-[2rem] bg-night px-6 ring-1 ring-white/15 pb-12 pt-16 text-white sm:px-14 sm:pb-20 sm:pt-28">
-            <div className="relative grid items-end gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-night text-white ring-1 ring-white/10">
+            <Image src={nightBar} alt="" fill priority sizes="(min-width: 1152px) 1152px, 100vw" placeholder="blur" className="object-cover object-[70%_center]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/10" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <div className="relative grid items-end gap-12 px-6 pb-10 pt-24 sm:px-12 sm:pb-14 sm:pt-32 lg:grid-cols-[1.2fr_0.8fr]">
               <div className="animate-rise">
-                <h1 className="text-[3.1rem] leading-[0.98] sm:text-7xl lg:text-[5.4rem]">
+                <h1 className="text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl">
                   Private dating.
                   <br />
                   Real chemistry.
                   <br />
-                  Your terms.
+                  <span className="neon-text">Your terms.</span>
                 </h1>
-                <p className="mt-7 max-w-md text-lg text-white/75">
-                  AFTER is for adults who know what they are open to and would rather be discreet about it.
-                  Everything is free, for everyone.
+                <p className="mt-6 max-w-md text-lg text-white/75">
+                  For adults who know what they are open to and would rather be discreet about it. Free for everyone.
                 </p>
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <Button asChild size="lg" className="bg-white text-black hover:bg-white/90"><Link href="/register">Create your profile</Link></Button>
-                  <Button asChild size="lg" variant="ghost" className="text-white hover:bg-white/10"><Link href="/login">I already have an account</Link></Button>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Button asChild size="lg"><Link href="/register">Create your profile</Link></Button>
+                  <Link href="/login" className="inline-flex h-12 items-center justify-center px-4 text-white/80 hover:text-white">I already have an account</Link>
                 </div>
-                <p className="mt-5 text-sm text-white/55">18 and over only.</p>
+                <p className="mt-5 text-sm text-white/55">18 and over only</p>
               </div>
 
-              {/* An unanswered prompt card, as it appears on a profile. No invented people. */}
+              {/* What a profile looks like. A stock photograph, labelled as a sample, not a member. */}
               <div aria-hidden className="hidden justify-self-end lg:block">
-                <div className="w-80 rotate-2 rounded-card bg-paper p-7 text-ink shadow-float">
-                  <p className="text-sm text-ink-soft">A perfect evening looks like</p>
-                  <p className="display mt-3 text-[1.9rem] leading-tight">
-                    <span className="text-ink-faint">Yours to answer.</span>
-                  </p>
-                  <div className="mt-8 flex items-center justify-between border-t border-line pt-4 text-sm text-ink-soft">
-                    <span>Reply to this prompt</span>
-                    <span className="grid size-10 place-items-center rounded-full bg-wine text-paper">♥</span>
+                <div className="relative w-72 overflow-hidden rounded-card ring-1 ring-white/15">
+                  <Image src={sampleProfile} alt="" placeholder="blur" sizes="288px" className="aspect-[4/5] w-full object-cover" />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 pt-16">
+                    <p className="text-xs text-white/60">Sample profile</p>
+                    <p className="display mt-1 text-2xl">A perfect evening looks like</p>
+                    <p className="mt-1 text-white/70">Yours to answer</p>
                   </div>
+                  <span className="neon-glow absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-wine text-black">
+                    <Heart className="size-5" strokeWidth={1.75} />
+                  </span>
                 </div>
               </div>
             </div>

@@ -109,19 +109,29 @@ const DEMOS: Demo[] = [
   },
 ];
 
-/** A flat abstract placeholder with a DEMO label. Deliberately not a photo of anyone. */
+const STAMP = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250">
+    <rect x="60" y="300" width="330" height="76" rx="38" fill="#000000" opacity="0.6"/>
+    <text x="225" y="351" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="3">DEMO ACCOUNT</text>
+  </svg>`;
+
+/**
+ * A demo photo with a DEMO ACCOUNT stamp burned in. Uses a stock photograph from
+ * scripts/demo-photos (Unsplash licence, see docs/PHOTO_CREDITS.md) when one exists for the
+ * account, otherwise a flat placeholder. These are models, not members.
+ */
 async function placeholder(demo: Demo, variant: number): Promise<Buffer> {
+  const file = path.resolve(import.meta.dirname, "demo-photos", `${demo.slug}${variant === 0 ? "" : variant + 1}.jpg`);
+  if (existsSync(file)) {
+    return sharp(file).resize(1000, 1250, { fit: "cover" }).composite([{ input: Buffer.from(STAMP) }]).jpeg({ quality: 82 }).toBuffer();
+  }
   const [a, b] = variant % 2 === 0 ? demo.colours : [demo.colours[1], demo.colours[0]];
   const initial = demo.name.replace("Demo ", "")[0];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
     <rect width="1000" height="1250" fill="url(#g)"/>
-    <circle cx="${300 + variant * 180}" cy="${420 + variant * 90}" r="${260 - variant * 40}" fill="#ffffff" opacity="0.10"/>
     <text x="500" y="720" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="420" fill="#ffffff" opacity="0.92" text-anchor="middle">${initial}</text>
-    <rect x="60" y="60" width="330" height="76" rx="38" fill="#000000" opacity="0.45"/>
-    <text x="225" y="111" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="3">DEMO ACCOUNT</text>
   </svg>`;
-  return sharp(Buffer.from(svg)).jpeg({ quality: 82 }).toBuffer();
+  return sharp(Buffer.from(svg)).composite([{ input: Buffer.from(STAMP) }]).jpeg({ quality: 82 }).toBuffer();
 }
 
 async function findDemoUsers(): Promise<Array<{ id: string; email: string }>> {

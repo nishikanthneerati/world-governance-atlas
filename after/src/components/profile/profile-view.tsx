@@ -225,7 +225,7 @@ export function ProfileView({
             {profile.chemistry.map((item) => (
               <div key={item.question_id} className="py-4">
                 <dt className="text-sm text-ink-soft">
-                  <span className="mr-2 text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">
+                  <span className="mr-2 text-[0.7rem] text-ink-faint">
                     {labelFor(CHEMISTRY_CATEGORIES, item.category)}
                   </span>
                   <span className="block pt-0.5">{item.question}</span>

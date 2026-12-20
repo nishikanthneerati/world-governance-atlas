@@ -26,7 +26,7 @@ export function AdNotice({ ad, meta, corner, footer, className }: AdNoticeProps)
       className={cn("rounded-card border border-line/70 bg-paper px-5 pb-5 pt-4 sm:px-7 sm:pb-6 sm:pt-5", className)}
     >
       <div className="flex min-h-11 items-center justify-between gap-3">
-        <p className="min-w-0 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-wine">
+        <p className="min-w-0 text-[0.72rem] font-medium text-wine">
           {labelFor(AD_CATEGORIES, ad.category)}
           {meta ? <span className="ml-2 font-normal normal-case tracking-normal text-ink-faint">{meta}</span> : null}
         </p>
@@ -55,7 +55,7 @@ export function AdNotice({ ad, meta, corner, footer, className }: AdNoticeProps)
 function Particular({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <>
-      <dt className="pt-[0.2rem] text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">{term}</dt>
+      <dt className="pt-[0.2rem] text-[0.7rem] text-ink-faint">{term}</dt>
       <dd className="min-w-0 break-words text-ink">{children}</dd>
     </>
   );

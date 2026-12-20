@@ -279,7 +279,7 @@ function MatchTile({ item }: { item: MatchItem }) {
           </div>
         )}
         {isNew ? (
-          <span className="absolute left-3 top-3 rounded-full bg-wine px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-paper">
+          <span className="absolute left-3 top-3 rounded-full bg-wine px-2.5 py-1 text-[0.7rem] font-semibold text-paper">
             New
           </span>
         ) : null}

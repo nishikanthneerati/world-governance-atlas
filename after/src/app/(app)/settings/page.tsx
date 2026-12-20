@@ -8,7 +8,7 @@ import { Page, PageHeader, Section } from "@/components/ui/page";
 import { SwitchRow } from "@/components/ui/switch";
 import { PrivacySwitches, VisibilityCards, useSettingsEditor } from "@/components/profile-editor/privacy-controls";
 import { setAnalyticsOptOut } from "@/lib/analytics";
-import { ThemePicker } from "@/components/app/theme-picker";
+import { AccentPicker } from "@/components/app/theme-picker";
 import { AccountSection } from "./account-section";
 import { BlockedSection } from "./blocked-section";
 import { NotificationsSection } from "./notifications-section";
@@ -67,8 +67,8 @@ export default function SettingsPage() {
           />
         </Section>
 
-        <Section title="Appearance" description="White or black. Saved on this device.">
-          <ThemePicker />
+        <Section title="Appearance" description="Pick the neon the app is lit with. Saved on this device.">
+          <AccentPicker />
         </Section>
 
         <Section title="App">

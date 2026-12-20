@@ -58,7 +58,7 @@ function ContextBlock({ report }: { report: AdminReport }) {
     return (
       <div className={box}>
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">Reported ad</p>
+          <p className="text-xs font-medium tracking-wide text-ink-faint">Reported ad</p>
           {ctx.moderation_status === "removed" ? <Chip tone="danger">Already removed</Chip> : null}
           {ctx.moderation_status === "pending_review" ? <Chip tone="warn">Waiting for review</Chip> : null}
         </div>
@@ -72,7 +72,7 @@ function ContextBlock({ report }: { report: AdminReport }) {
     return (
       <div className={box}>
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">Reported photo</p>
+          <p className="text-xs font-medium tracking-wide text-ink-faint">Reported photo</p>
           <Chip tone={ctx.is_private ? "wine" : "plain"}>{ctx.is_private ? "Private photo" : "Public photo"}</Chip>
           {ctx.moderation_status === "removed" ? <Chip tone="danger">Already removed</Chip> : null}
         </div>
@@ -83,7 +83,7 @@ function ContextBlock({ report }: { report: AdminReport }) {
   if (report.target_type === "message") {
     return (
       <div className={box}>
-        <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">Reported message</p>
+        <p className="text-xs font-medium tracking-wide text-ink-faint">Reported message</p>
         {!ctx ? (
           <p className="mt-2 text-sm text-ink-soft">The message no longer exists.</p>
         ) : (
@@ -241,7 +241,7 @@ export function Reports() {
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">What the reporter wrote</p>
+                  <p className="text-xs font-medium tracking-wide text-ink-faint">What the reporter wrote</p>
                   {r.details ? (
                     <p className="mt-1 whitespace-pre-wrap break-words text-ink">{r.details}</p>
                   ) : (

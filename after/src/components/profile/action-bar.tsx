@@ -53,7 +53,7 @@ export function LikeButton({ label, className, ...props }: RoundProps) {
       type="button"
       aria-label={label}
       className={cn(
-        "grid size-[4.5rem] place-items-center rounded-full bg-wine text-paper shadow-float",
+        "grid size-[4.5rem] place-items-center rounded-full bg-wine text-black neon-glow",
         "transition-[transform,background-color] duration-150 hover:bg-wine-deep active:scale-95 disabled:opacity-50",
         className,
       )}

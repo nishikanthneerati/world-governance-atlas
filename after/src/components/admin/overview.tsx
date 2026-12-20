@@ -35,7 +35,7 @@ function Tile({ label, value, sub, href, attention }: {
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="mb-3 font-sans text-sm font-semibold uppercase tracking-wide text-ink-soft">{title}</h2>
+      <h2 className="mb-3 font-sans text-sm font-semibold tracking-wide text-ink-soft">{title}</h2>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{children}</div>
     </section>
   );
