@@ -8,6 +8,7 @@ import { Page, PageHeader, Section } from "@/components/ui/page";
 import { SwitchRow } from "@/components/ui/switch";
 import { PrivacySwitches, VisibilityCards, useSettingsEditor } from "@/components/profile-editor/privacy-controls";
 import { setAnalyticsOptOut } from "@/lib/analytics";
+import { ThemePicker } from "@/components/app/theme-picker";
 import { AccountSection } from "./account-section";
 import { BlockedSection } from "./blocked-section";
 import { NotificationsSection } from "./notifications-section";
@@ -64,6 +65,10 @@ export default function SettingsPage() {
                 : "A moderator compares a selfie with your profile photos."
             }
           />
+        </Section>
+
+        <Section title="Appearance" description="White or black. Saved on this device.">
+          <ThemePicker />
         </Section>
 
         <Section title="App">

@@ -77,35 +77,35 @@ const DEMOS: Demo[] = [
     profession: "Architect", education: "MArch", intentions: ["open_to_more", "long_term"],
     interests: ["Architecture", "Wine", "Hiking", "Film", "Cooking"],
     prompts: [["A perfect evening looks like", "A long dinner that turns into a walk home the slow way."], ["I am unreasonably good at", "Finding the one good table in a busy room."], ["Ask me about", "The building I would save first."]],
-    colours: ["#6b1d31", "#c98a7a"],
+    colours: ["#1c1c1e", "#636366"],
   },
   {
     slug: "theo", name: "Demo Theo", gender: "man", birthDate: "1990-11-03", city: "London", lat: 51.5, lng: -0.1,
     profession: "Sound engineer", education: "BA Music", intentions: ["casual", "open_to_more"],
     interests: ["Live music", "Vinyl", "Cycling", "Coffee", "Stand-up comedy"],
     prompts: [["The quickest way to make me laugh", "A badly timed pun, delivered with total confidence."], ["After work you will find me", "At a gig, near the desk, pretending not to judge the mix."], ["I will always say yes to", "One more song."]],
-    colours: ["#20151a", "#8c3a4e"],
+    colours: ["#000000", "#48484a"],
   },
   {
     slug: "ines", name: "Demo Inês", gender: "woman", birthDate: "1987-03-15", city: "Lisbon", lat: 38.7, lng: -9.1,
     profession: "Translator", education: "MA Linguistics", intentions: ["companionship", "friendship"],
     interests: ["Languages", "Reading", "Beaches", "Wine", "Travel"],
     prompts: [["A place I keep going back to", "A café where nobody minds if you stay three hours."], ["Something I am still figuring out", "How to pack light."], ["What I value most in someone", "Curiosity that survives a long day."]],
-    colours: ["#94702f", "#ecdad4"],
+    colours: ["#48484a", "#aeaeb2"],
   },
   {
     slug: "kai", name: "Demo Kai", gender: "non_binary", birthDate: "1996-09-09", city: "Berlin", lat: 52.5, lng: 13.4,
     profession: "Illustrator", education: "BFA", intentions: ["open_minded", "casual"],
     interests: ["Art galleries", "Dancing", "Climbing", "Board games", "Vegetarian food"],
     prompts: [["The hill I will die on", "Breakfast is better at night."], ["My idea of a great first meeting", "A gallery, then an argument about the best room."], ["A small thing that makes my day", "A stranger's dog deciding we are friends."]],
-    colours: ["#2f6b4f", "#d9c9a8"],
+    colours: ["#2c2c2e", "#8e8e93"],
   },
   {
     slug: "sam", name: "Demo Sam", gender: "man", birthDate: "1982-01-27", city: "Lisbon", lat: 38.7, lng: -9.1,
     profession: "Chef", education: "Culinary school", intentions: ["long_term", "companionship"],
     interests: ["Cooking", "Street food", "Running", "Road trips", "Dogs"],
     prompts: [["I am looking for someone who", "Will tell me honestly whether it needs more salt."], ["Two truths and a lie", "I have cooked for 300. I cannot ride a bike. I hate coriander."], ["The last thing that surprised me", "How good plain bread and butter can be."]],
-    colours: ["#4a1322", "#b98b4e"],
+    colours: ["#3a3a3c", "#c7c7cc"],
   },
 ];
 
@@ -117,7 +117,7 @@ async function placeholder(demo: Demo, variant: number): Promise<Buffer> {
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
     <rect width="1000" height="1250" fill="url(#g)"/>
     <circle cx="${300 + variant * 180}" cy="${420 + variant * 90}" r="${260 - variant * 40}" fill="#ffffff" opacity="0.10"/>
-    <text x="500" y="720" font-family="Georgia, serif" font-size="420" fill="#ffffff" opacity="0.92" text-anchor="middle">${initial}</text>
+    <text x="500" y="720" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="420" fill="#ffffff" opacity="0.92" text-anchor="middle">${initial}</text>
     <rect x="60" y="60" width="330" height="76" rx="38" fill="#000000" opacity="0.45"/>
     <text x="225" y="111" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="3">DEMO ACCOUNT</text>
   </svg>`;

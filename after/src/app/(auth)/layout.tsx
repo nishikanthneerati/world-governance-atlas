@@ -12,18 +12,16 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           and <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">privacy</Link>.
         </p>
       </div>
-      <aside className="relative hidden overflow-hidden bg-night text-paper lg:block">
-        <div aria-hidden className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-wine/40 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-32 -left-16 size-[24rem] rounded-full bg-wine-soft/25 blur-3xl" />
+      <aside className="relative hidden overflow-hidden border-l border-white/15 bg-night text-white lg:block">
         <div className="relative flex h-full flex-col justify-end p-14">
           <p className="display text-6xl leading-[1.02]">
             Private dating.
             <br />
             Real chemistry.
             <br />
-            <em>Your terms.</em>
+            Your terms.
           </p>
-          <p className="mt-6 max-w-sm text-paper/70">
+          <p className="mt-6 max-w-sm text-white/70">
             Choose who sees you, share what you want when you want, and meet people who are looking for the same thing.
             Free for everyone.
           </p>

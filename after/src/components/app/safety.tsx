@@ -223,7 +223,7 @@ export function PersonMenu({ userId, name, matchId, reportTarget, onHide, onGone
           aria-label={`More options for ${name ?? "this person"}`}
           className={cn(
             "grid size-11 place-items-center rounded-full",
-            tone === "onPhoto" ? "bg-night/45 text-paper backdrop-blur hover:bg-night/60" : "text-ink hover:bg-sand",
+            tone === "onPhoto" ? "bg-night/45 text-white backdrop-blur hover:bg-night/60" : "text-ink hover:bg-sand",
             className,
           )}
         >

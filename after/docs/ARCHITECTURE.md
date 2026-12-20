@@ -63,7 +63,9 @@ Nothing in v1 is paid and no payment code exists. The seams for later are:
 - Layout: `<Page>` + `<PageHeader>`; cards use `rounded-card border border-line/70 bg-paper`.
 - Design tokens are Tailwind theme colours: `ivory` (page), `paper` (cards), `sand`, `line`, `ink`,
   `ink-soft`, `ink-faint`, `wine`, `wine-deep`, `blush`, `night`, `brass`, `ok`, `warn`, `danger`.
-  Headings use the display face automatically (`h1`–`h3`) or the `display` utility.
+  The names are roles, not hues: there are two themes, white and black, switched by `data-theme`
+  on `<html>` (device setting by default, or the choice in Settings → Appearance). The accent
+  (`wine`) is the ink colour itself. Type is the system face (San Francisco on Apple devices).
 - Copy: sentence case, plain verbs, no exclamation marks, buttons say what they do.
 - Touch targets are at least 44px. Inputs are 16px to avoid iOS zoom. Focus is always visible.
 - Lint is strict about React effects: never call `setState` synchronously in an effect body. Derive

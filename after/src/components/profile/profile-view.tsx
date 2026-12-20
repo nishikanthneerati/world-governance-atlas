@@ -92,7 +92,7 @@ export function ProfileView({
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 rounded-b-card bg-gradient-to-t from-night/80 via-night/30 to-transparent"
           />
-          <div className={cn("absolute inset-x-0 bottom-0 p-6 text-paper", canLike && "pr-24")}>{title}</div>
+          <div className={cn("absolute inset-x-0 bottom-0 p-6 text-white", canLike && "pr-24")}>{title}</div>
           {menu ? <div className="absolute right-4 top-4">{menu}</div> : null}
           {canLike ? (
             <ItemHeart

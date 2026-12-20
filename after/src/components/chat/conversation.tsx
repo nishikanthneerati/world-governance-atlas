@@ -828,7 +828,7 @@ function ChatRoom({ id, detail, initialRows }: ChatRoomProps) {
       {/* Photo viewer */}
       <Dialog open={Boolean(viewer)} onOpenChange={(open) => !open && setViewer(null)}>
         {viewer ? (
-          <DialogContent title="Photo" hideTitle variant="center" className="w-[min(44rem,calc(100vw-1rem))] bg-night text-paper">
+          <DialogContent title="Photo" hideTitle variant="center" className="w-[min(44rem,calc(100vw-1rem))] bg-night text-white">
             <Photo
               bucket="chat-media"
               path={viewer}

@@ -47,9 +47,7 @@ export default function LandingPage() {
       <main>
         {/* Hero: the evening the app is named for. */}
         <section className="mx-auto max-w-6xl px-3 sm:px-8">
-          <div className="relative overflow-hidden rounded-[2rem] bg-night px-6 pb-12 pt-16 text-paper sm:px-14 sm:pb-20 sm:pt-28">
-            <div aria-hidden className="absolute -right-20 -top-32 size-[30rem] rounded-full bg-wine/45 blur-3xl" />
-            <div aria-hidden className="absolute -bottom-40 left-1/4 size-[26rem] rounded-full bg-wine-soft/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[2rem] bg-night px-6 ring-1 ring-white/15 pb-12 pt-16 text-white sm:px-14 sm:pb-20 sm:pt-28">
             <div className="relative grid items-end gap-12 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="animate-rise">
                 <h1 className="text-[3.1rem] leading-[0.98] sm:text-7xl lg:text-[5.4rem]">
@@ -57,17 +55,17 @@ export default function LandingPage() {
                   <br />
                   Real chemistry.
                   <br />
-                  <em>Your terms.</em>
+                  Your terms.
                 </h1>
-                <p className="mt-7 max-w-md text-lg text-paper/75">
+                <p className="mt-7 max-w-md text-lg text-white/75">
                   AFTER is for adults who know what they are open to and would rather be discreet about it.
                   Everything is free, for everyone.
                 </p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <Button asChild size="lg" className="bg-paper text-night hover:bg-ivory"><Link href="/register">Create your profile</Link></Button>
-                  <Button asChild size="lg" variant="ghost" className="text-paper hover:bg-paper/10"><Link href="/login">I already have an account</Link></Button>
+                  <Button asChild size="lg" className="bg-white text-black hover:bg-white/90"><Link href="/register">Create your profile</Link></Button>
+                  <Button asChild size="lg" variant="ghost" className="text-white hover:bg-white/10"><Link href="/login">I already have an account</Link></Button>
                 </div>
-                <p className="mt-5 text-sm text-paper/55">18 and over only.</p>
+                <p className="mt-5 text-sm text-white/55">18 and over only.</p>
               </div>
 
               {/* An unanswered prompt card, as it appears on a profile. No invented people. */}

@@ -6,29 +6,21 @@ import path from "node:path";
 const out = path.resolve(import.meta.dirname, "../public/icons");
 await mkdir(out, { recursive: true });
 
-// A Bodoni-style "A" with a full stop, in ivory on wine. Drawn as paths so no font is needed.
+// A plain bold "A" in white on black. Drawn as a path so no font is needed.
 const glyph = (scale) => `
   <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">
-    <path fill="#f5efe6" d="M250 118 L372 372 L396 372 L396 384 L288 384 L288 372 L320 372 L292 312 L186 312 L160 372 L196 372 L196 384 L112 384 L112 372 L140 372 Z M239 190 L193 296 L285 296 Z"/>
-    <circle cx="404" cy="368" r="17" fill="#ecdad4"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M226 124 L286 124 L400 388 L338 388 L314 330 L198 330 L174 388 L112 388 Z M256 190 L219 280 L293 280 Z"/>
   </g>`;
 
 const svg = (scale, radius) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <radialGradient id="g" cx="78%" cy="12%" r="95%">
-      <stop offset="0" stop-color="#8c3a4e"/>
-      <stop offset="0.55" stop-color="#6b1d31"/>
-      <stop offset="1" stop-color="#3a0f1b"/>
-    </radialGradient>
-  </defs>
-  <rect width="512" height="512" rx="${radius}" fill="url(#g)"/>
+  <rect width="512" height="512" rx="${radius}" fill="#000000"/>
   ${glyph(scale)}
 </svg>`;
 
 const badge = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="96" height="96">
-  <path fill="#ffffff" d="M250 70 L400 400 L430 400 L430 420 L300 420 L300 400 L338 400 L304 326 L176 326 L144 400 L188 400 L188 420 L82 420 L82 400 L116 400 Z M238 160 L184 304 L294 304 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M218 70 L294 70 L440 430 L362 430 L332 352 L180 352 L150 430 L72 430 Z M256 158 L207 284 L305 284 Z"/>
 </svg>`;
 
 const jobs = [
