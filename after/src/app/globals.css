@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+  AFTER design tokens.
+  Ivory paper, charcoal ink, one wine accent. Bodoni Moda carries names and headings;
+  Hanken Grotesk does everything else.
+*/
+@theme {
+  --color-ivory: #f5efe6;
+  --color-paper: #fbf8f3;
+  --color-sand: #ece3d5;
+  --color-line: #ddd1c0;
+  --color-ink: #262221;
+  --color-ink-soft: #5c5451;
+  --color-ink-faint: #857b76;
+  --color-wine: #6b1d31;
+  --color-wine-deep: #4a1322;
+  --color-wine-soft: #8c3a4e;
+  --color-blush: #ecdad4;
+  --color-night: #20151a;
+  --color-brass: #94702f;
+  --color-ok: #2f6b4f;
+  --color-warn: #8a5a12;
+  --color-danger: #a12b2b;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.75rem;
+  --radius-control: 0.875rem;
+
+  --shadow-card: 0 1px 0 rgb(38 34 33 / 0.04), 0 18px 40px -24px rgb(74 19 34 / 0.28);
+  --shadow-float: 0 12px 32px -12px rgb(32 21 26 / 0.35);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.25s ease-out both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.55;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-blush); }
+  button, [role="button"], a { touch-action: manipulation; }
+  input, textarea, select { font-size: 1rem; } /* stops iOS zooming on focus */
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+@utility safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@utility safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
