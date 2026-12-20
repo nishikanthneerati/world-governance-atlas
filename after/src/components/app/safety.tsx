@@ -215,7 +215,7 @@ export function PersonMenu({ userId, name, matchId, reportTarget, onHide, onGone
   const [block, setBlock] = React.useState(false);
   const [unmatch, setUnmatch] = React.useState(false);
   const item =
-    "flex min-h-11 cursor-pointer select-none items-center gap-3 rounded-xl px-3 text-[0.95rem] outline-none data-[highlighted]:bg-sand";
+    "flex min-h-11 cursor-pointer select-none items-center gap-3 rounded-xl px-3 text-base outline-none data-[highlighted]:bg-sand";
   return (
     <>
       <DropdownMenu.Root>

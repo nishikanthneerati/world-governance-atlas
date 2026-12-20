@@ -30,7 +30,7 @@ export function PageHeader({ title, lede, back, backLabel = "Back", action }: Pa
         </Link>
       ) : null}
       <div className="flex items-end justify-between gap-4">
-        <h1 className="text-[2.1rem] sm:text-[2.6rem]">{title}</h1>
+        <h1 className="text-3xl lg:text-4xl">{title}</h1>
         {action ? <div className="shrink-0 pb-1">{action}</div> : null}
       </div>
       {lede ? <p className="mt-2 max-w-prose text-ink-soft">{lede}</p> : null}

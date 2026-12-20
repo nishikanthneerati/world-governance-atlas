@@ -66,7 +66,7 @@ export function AdsView() {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(t.value)}
               className={cn(
-                "-mb-px inline-flex min-h-12 items-center border-b-2 px-1 text-[0.95rem] font-medium transition-colors",
+                "-mb-px inline-flex min-h-12 items-center border-b-2 px-1 text-base font-medium transition-colors",
                 selected ? "border-wine text-ink" : "border-transparent text-ink-soft hover:text-ink",
               )}
             >

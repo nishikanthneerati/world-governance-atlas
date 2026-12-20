@@ -56,7 +56,7 @@ export default function LandingPage() {
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
             <div className="relative grid items-end gap-12 px-6 pb-10 pt-24 sm:px-12 sm:pb-14 sm:pt-32 lg:grid-cols-[1.2fr_0.8fr]">
               <div className="animate-rise">
-                <h1 className="text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+                <h1 className="text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
                   Private dating.
                   <br />
                   Real chemistry.

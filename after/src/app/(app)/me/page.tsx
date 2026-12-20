@@ -107,7 +107,7 @@ export default function MePage() {
             />
           )}
           <div className="min-w-0">
-            <p className="display break-words text-3xl leading-tight sm:text-4xl">
+            <p className="display break-words text-2xl leading-tight sm:text-3xl">
               {profile.display_name ?? "Your profile"}
               {age !== null ? <span className="text-ink-soft">, {age}</span> : null}
             </p>

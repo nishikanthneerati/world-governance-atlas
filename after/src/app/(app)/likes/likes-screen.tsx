@@ -69,7 +69,7 @@ export function LikesScreen({ initialTab }: { initialTab: TabValue }) {
   const likeCount = likes.data?.length ?? 0;
   const matchCount = matches.data?.length ?? 0;
   const trigger =
-    "relative -mb-px flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-[0.95rem] text-ink-soft transition-colors hover:text-ink data-[state=active]:border-wine data-[state=active]:font-medium data-[state=active]:text-ink";
+    "relative -mb-px flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-base text-ink-soft transition-colors hover:text-ink data-[state=active]:border-wine data-[state=active]:font-medium data-[state=active]:text-ink";
   const count = "text-sm tabular-nums text-ink-faint";
 
   return (
@@ -201,7 +201,7 @@ function LikeCard({ item, busy, disabled, onLikeBack, onPass }: LikeCardProps) {
       >
         <Avatar path={profile.photo_path} name={profile.display_name} size="lg" className="size-20" />
         <div className="min-w-0 flex-1">
-          <h2 className="flex items-center gap-2 text-[1.7rem] leading-tight">
+          <h2 className="flex items-center gap-2 text-xl leading-tight">
             <span className="truncate">
               {name}
               {profile.age !== null ? <span className="font-normal">, {profile.age}</span> : null}

@@ -379,7 +379,7 @@ function PhotoTile({
   const iconButton =
     "grid size-10 place-items-center rounded-full text-ink hover:bg-sand disabled:pointer-events-none disabled:opacity-35";
   const item =
-    "flex min-h-11 cursor-pointer select-none items-center gap-3 rounded-xl px-3 text-[0.95rem] outline-none data-[highlighted]:bg-sand";
+    "flex min-h-11 cursor-pointer select-none items-center gap-3 rounded-xl px-3 text-base outline-none data-[highlighted]:bg-sand";
   return (
     <li className="rounded-card border border-line/70 bg-paper p-1.5">
       <div className="relative">

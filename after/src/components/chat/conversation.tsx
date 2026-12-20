@@ -632,7 +632,7 @@ function ChatRoom({ id, detail, initialRows }: ChatRoomProps) {
 
   const menuMine = menuFor?.sender_id === me;
   const sheetButton =
-    "flex min-h-12 w-full items-center gap-3 rounded-control px-3 text-left text-[0.95rem] hover:bg-sand";
+    "flex min-h-12 w-full items-center gap-3 rounded-control px-3 text-left text-base hover:bg-sand";
 
   return (
     <ChatFrame>

@@ -343,7 +343,7 @@ export function AdForm({ ad }: { ad?: EditableAd }) {
 
       <aside aria-labelledby="ad-rules-title" className="rounded-card bg-sand/60 p-5 sm:p-7">
         <h2 id="ad-rules-title" className="text-xl">Before you post</h2>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.95rem] text-ink-soft marker:text-wine">
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base text-ink-soft marker:text-wine">
           <li>No solicitation: nothing offered or asked for in exchange for money or gifts.</li>
           <li>No contact details: no phone numbers, emails, links or other apps. Talk here once you match.</li>
           <li>No explicit content.</li>

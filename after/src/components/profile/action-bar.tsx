@@ -20,7 +20,7 @@ export function ActionBar({ children, hint }: { children: React.ReactNode; hint?
             {hint}
           </p>
         ) : null}
-        <div className="mx-auto flex max-w-xl items-center justify-center gap-7 px-5 [&>*]:pointer-events-auto">
+        <div className="mx-auto flex max-w-xl items-center justify-center gap-6 px-5 [&>*]:pointer-events-auto">
           {children}
         </div>
       </div>
@@ -36,13 +36,13 @@ export function PassButton({ label, className, ...props }: RoundProps) {
       type="button"
       aria-label={label}
       className={cn(
-        "grid size-16 place-items-center rounded-full border border-line bg-paper text-ink shadow-float",
+        "grid size-14 place-items-center rounded-full border border-line bg-paper text-ink shadow-float",
         "transition-[transform,border-color] duration-150 hover:border-ink-faint active:scale-95 disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <X className="size-7" strokeWidth={1.6} aria-hidden />
+      <X className="size-6" strokeWidth={1.6} aria-hidden />
     </button>
   );
 }
@@ -53,13 +53,13 @@ export function LikeButton({ label, className, ...props }: RoundProps) {
       type="button"
       aria-label={label}
       className={cn(
-        "grid size-[4.5rem] place-items-center rounded-full bg-wine text-black neon-glow",
+        "grid size-16 place-items-center rounded-full bg-wine text-black neon-glow",
         "transition-[transform,background-color] duration-150 hover:bg-wine-deep active:scale-95 disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <Heart className="size-8" strokeWidth={1.6} aria-hidden />
+      <Heart className="size-7" strokeWidth={1.6} aria-hidden />
     </button>
   );
 }

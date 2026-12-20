@@ -12,7 +12,7 @@ export function ChemistryExplainer({ userId }: { userId: string }) {
   return (
     <section aria-labelledby="chemistry-explainer-title" className="rounded-card bg-sand/60 p-5 sm:p-7">
       <h2 id="chemistry-explainer-title" className="text-xl">How your answers are used</h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-ink-soft marker:text-wine">
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft marker:text-wine">
         {POINTS.map((p) => (
           <li key={p}>{p}</li>
         ))}

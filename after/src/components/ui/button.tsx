@@ -19,9 +19,9 @@ const buttonVariants = cva(
       },
       size: {
         sm: "h-9 rounded-full px-4 text-sm",
-        md: "h-12 rounded-full px-6 text-[0.95rem]",
-        lg: "h-14 rounded-full px-8 text-base",
-        icon: "size-12 rounded-full",
+        md: "h-11 rounded-full px-5 text-base",
+        lg: "h-12 rounded-full px-6 text-base",
+        icon: "size-11 rounded-full",
         iconSm: "size-10 rounded-full",
       },
       block: { true: "w-full" },

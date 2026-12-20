@@ -19,7 +19,7 @@ function Tile({ label, value, sub, href, attention }: {
   const body = (
     <>
       <p className="text-sm text-ink-soft">{label}</p>
-      <p className="display mt-1 text-[2rem] leading-none tabular-nums text-ink">{num(value)}</p>
+      <p className="display mt-1 text-3xl leading-none tabular-nums text-ink">{num(value)}</p>
       {sub ? <p className="mt-1.5 text-xs text-ink-soft">{sub}</p> : null}
       {href ? (
         <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-wine">

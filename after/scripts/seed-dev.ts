@@ -110,8 +110,8 @@ const DEMOS: Demo[] = [
 ];
 
 const STAMP = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250">
-    <rect x="60" y="300" width="330" height="76" rx="38" fill="#000000" opacity="0.6"/>
-    <text x="225" y="351" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="3">DEMO ACCOUNT</text>
+    <rect x="60" y="150" width="330" height="76" rx="38" fill="#000000" opacity="0.6"/>
+    <text x="225" y="201" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="3">DEMO ACCOUNT</text>
   </svg>`;
 
 /**

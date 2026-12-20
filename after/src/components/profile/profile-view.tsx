@@ -66,7 +66,7 @@ export function ProfileView({
   const canLike = Boolean(onLikeItem);
 
   const title = (
-    <Heading className="text-[2.6rem] leading-[1.02] sm:text-5xl">
+    <Heading className="text-4xl leading-tight sm:text-5xl">
       <span className="break-words">{name}</span>
       {profile.age !== null ? <span className="font-normal opacity-90">, {profile.age}</span> : null}
       {profile.is_verified ? (
@@ -86,7 +86,7 @@ export function ProfileView({
             path={lead.path}
             alt={`Photo 1 of ${name}`}
             eager
-            className="aspect-[4/5] max-h-[calc(100svh-27rem)] min-h-72 w-full lg:max-h-[calc(100svh-13rem)] rounded-card shadow-card"
+            className="aspect-[4/5] max-h-[calc(100svh-20rem)] min-h-72 w-full lg:max-h-[calc(100svh-13rem)] rounded-card shadow-card"
           />
           <div
             aria-hidden
@@ -112,7 +112,7 @@ export function ProfileView({
       {/* The essentials */}
       <div className="space-y-5 px-1">
         {place.length > 0 || profile.active_recently === true || profile.profession || profile.education ? (
-          <ul className="space-y-2 text-[0.95rem] text-ink-soft">
+          <ul className="space-y-2 text-base text-ink-soft">
             {place.length > 0 || profile.active_recently === true ? (
               <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 {place.length > 0 ? (
@@ -158,7 +158,7 @@ export function ProfileView({
         ) : null}
 
         {profile.bio ? (
-          <p className="whitespace-pre-line text-[1.08rem] leading-relaxed text-ink">{profile.bio}</p>
+          <p className="whitespace-pre-line text-base leading-relaxed text-ink">{profile.bio}</p>
         ) : null}
       </div>
 
@@ -170,7 +170,7 @@ export function ProfileView({
             className={cn("relative rounded-card border border-line/70 bg-paper px-6 pt-7", canLike ? "pb-20" : "pb-8")}
           >
             <figcaption className="text-sm text-ink-soft">{block.prompt.prompt}</figcaption>
-            <blockquote className="display mt-3 whitespace-pre-line break-words text-[1.75rem] leading-[1.18] sm:text-[2rem]">
+            <blockquote className="display mt-3 whitespace-pre-line break-words text-2xl leading-snug">
               {block.prompt.answer}
             </blockquote>
             {canLike ? (
@@ -203,7 +203,7 @@ export function ProfileView({
         <section className="px-1">
           <h3 className="text-2xl">Interests</h3>
           {shared.length > 0 ? (
-            <p className="mt-1.5 text-[0.95rem] text-wine-deep">You both like {listOf(shared.map((i) => i.name))}</p>
+            <p className="mt-1.5 text-base text-wine-deep">You both like {listOf(shared.map((i) => i.name))}</p>
           ) : null}
           <ul className="mt-4 flex flex-wrap gap-2">
             {profile.interests.map((interest) => (

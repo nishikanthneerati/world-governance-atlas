@@ -53,7 +53,7 @@ export function AnswersList({ questions, answers, shownCount, capReached, action
               return (
                 <li key={q.id} className="rounded-card border border-line/70 bg-paper px-5 pb-2 pt-5 sm:px-6">
                   <p className="text-sm text-ink-soft">{q.question}</p>
-                  <p className="display mt-1 break-words text-[1.35rem] leading-snug">{q.options[answer.option_index] ?? "Answer unavailable"}</p>
+                  <p className="display mt-1 break-words text-xl leading-snug">{q.options[answer.option_index] ?? "Answer unavailable"}</p>
                   <div className="-ml-3 mt-2 flex gap-1">
                     <Button variant="ghost" size="sm" className="h-11 px-3" onClick={() => onChange(q)}>
                       Change<span className="sr-only">: {q.question}</span>

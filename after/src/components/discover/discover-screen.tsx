@@ -64,7 +64,7 @@ export function DiscoverScreen() {
   return (
     <Page className="max-w-xl">
       <header className="mb-5 flex items-end justify-between gap-4">
-        <h1 className="text-[2.1rem] sm:text-[2.6rem]">Discover</h1>
+        <h1 className="text-3xl lg:text-4xl">Discover</h1>
         <Button
           variant="outline"
           size="sm"

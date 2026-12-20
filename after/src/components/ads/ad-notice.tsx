@@ -33,12 +33,12 @@ export function AdNotice({ ad, meta, corner, footer, className }: AdNoticeProps)
         {corner ? <div className="-mr-2 shrink-0">{corner}</div> : null}
       </div>
 
-      <h2 id={`ad-${ad.id}-title`} className="mt-1 break-words text-[1.6rem] sm:text-[1.8rem]">
+      <h2 id={`ad-${ad.id}-title`} className="mt-1 break-words text-xl sm:text-2xl">
         {ad.title}
       </h2>
       <p className="mt-3 max-w-prose whitespace-pre-line break-words leading-relaxed text-ink-soft">{ad.description}</p>
 
-      <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-t border-line/70 pt-4 text-[0.92rem]">
+      <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-t border-line/70 pt-4 text-base">
         <Particular term="Where">
           {where} <span className="text-ink-faint">(approximate)</span>
         </Particular>

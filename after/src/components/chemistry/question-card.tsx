@@ -48,7 +48,7 @@ export function QuestionCard({ questions, index, answers, shownCount, capReached
             Question {index + 1} of {questions.length}
           </span>
         </p>
-        <h2 id={titleId} className="mt-2 text-[1.75rem] sm:text-[2.1rem]">{question.question}</h2>
+        <h2 id={titleId} className="mt-2 text-2xl sm:text-3xl">{question.question}</h2>
 
         <div role="group" aria-labelledby={titleId} className="mt-6 grid gap-2.5">
           {question.options.map((option, i) => {
@@ -60,7 +60,7 @@ export function QuestionCard({ questions, index, answers, shownCount, capReached
                 aria-pressed={selected}
                 onClick={() => actions.choose(question, i)}
                 className={cn(
-                  "flex min-h-14 w-full items-center justify-between gap-3 rounded-control border px-5 py-3 text-left text-[1.02rem] transition-colors active:scale-[0.99]",
+                  "flex min-h-14 w-full items-center justify-between gap-3 rounded-control border px-5 py-3 text-left text-base transition-colors active:scale-[0.99]",
                   selected
                     ? "border-wine bg-blush/60 font-medium text-wine-deep"
                     : "border-line bg-ivory/60 text-ink hover:border-ink-faint",

@@ -176,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-12 items-center gap-3 rounded-full px-4 text-[0.95rem] transition-colors",
+                    "flex h-12 items-center gap-3 rounded-full px-4 text-base transition-colors",
                     active ? "bg-sand text-ink [&_svg]:text-wine" : "text-ink-soft hover:bg-sand hover:text-ink",
                   )}
                 >
