@@ -15,6 +15,7 @@ development only. Never present them as real members, and never seed them into p
 | `public/photos/night-bar.jpg` | `1566417713940-fe7c737a9ef2` | Landing hero |
 | `public/photos/toast.jpg` | `1519671482749-fd09be7ccebf` | Sign-in and sign-up side panel |
 | `public/photos/sample-profile.jpg` | `1534528741775-53994a69daeb` | Landing "Sample profile" card |
+| `public/photos/glasses.jpg` | `1516997121675-4c2d1684aa3e` | Landing closing band |
 | `scripts/demo-photos/amara.jpg` | `1531746020798-e6953c6e8e04` | Dev demo account |
 | `scripts/demo-photos/amara2.jpg` | `1488426862026-3ee34a7d66df` | Dev demo account |
 | `scripts/demo-photos/theo.jpg` | `1506794778202-cad84cf45f1d` | Dev demo account |
@@ -23,3 +24,11 @@ development only. Never present them as real members, and never seed them into p
 | `scripts/demo-photos/ines2.jpg` | `1524504388940-b1c1722653e1` | Dev demo account |
 | `scripts/demo-photos/kai.jpg` | `1539571696357-5a69c17a67c6` | Dev demo account |
 | `scripts/demo-photos/sam.jpg` | `1507003211169-0a1dd7228f2d` | Dev demo account |
+| `scripts/demo-photos/amara3.jpg` | `1554151228-14d9def656e4` | Dev demo account |
+| `scripts/demo-photos/theo3.jpg` | `1527980965255-d3b416303d12` | Dev demo account |
+| `scripts/demo-photos/ines3.jpg` | `1502823403499-6ccfcf4fb453` | Dev demo account |
+| `scripts/demo-photos/kai2.jpg` | `1529139574466-a303027c1d8b` | Dev demo account |
+| `scripts/demo-photos/kai3.jpg` | `1513956589380-bad6acb9b9d4` | Dev demo account |
+| `scripts/demo-photos/sam2.jpg` | `1522075469751-3a6694fb2f61` | Dev demo account |
+| `scripts/demo-photos/sam3.jpg` | `1570158268183-d296b2892211` | Dev demo account |
+| `scripts/demo-photos/admin.jpg` | `1581403341630-a6e0b9d2d257` | Dev demo account |

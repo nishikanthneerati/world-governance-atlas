@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import nightBar from "../../public/photos/night-bar.jpg";
 import sampleProfile from "../../public/photos/sample-profile.jpg";
+import glasses from "../../public/photos/glasses.jpg";
 import { Heart, EyeOff, ImageIcon, PhoneOff, ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/app/wordmark";
 import { Button } from "@/components/ui/button";
@@ -149,9 +150,13 @@ export default function LandingPage() {
               <Link href="/safety" className="mt-5 inline-block font-medium text-wine underline underline-offset-4">Read the safety guide</Link>
             </div>
           </div>
-          <div className="mt-20 text-center">
-            <p className="display text-4xl sm:text-5xl">See who is around after.</p>
-            <Button asChild size="lg" className="mt-7"><Link href="/register">Join free</Link></Button>
+          <div className="relative mt-16 overflow-hidden rounded-card ring-1 ring-white/10">
+            <Image src={glasses} alt="" placeholder="blur" sizes="(min-width: 1152px) 1152px, 100vw" className="h-72 w-full object-cover sm:h-96" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+              <p className="display text-3xl sm:text-5xl">See who is around <span className="neon-text">after.</span></p>
+              <Button asChild size="lg" className="mt-5"><Link href="/register">Join free</Link></Button>
+            </div>
           </div>
         </section>
       </main>
