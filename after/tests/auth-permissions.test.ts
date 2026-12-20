@@ -198,4 +198,16 @@ describe("administration", () => {
     expect(Array.isArray(m.registrations_by_day)).toBe(true);
     expect((m.registrations_by_day as unknown[]).length).toBe(30);
   });
+  it("caps the chemistry answers shown on a profile at six, on the server", async () => {
+    const u = await db.createUser("Capped");
+    const qs = await db.admin<{ id: number }>(`select id from public.chemistry_questions order by id limit 7`);
+    for (const q of qs.slice(0, 6)) {
+      await db.as(u, `insert into public.chemistry_answers (user_id, question_id, option_index, show_on_profile) values ($1, $2, 0, true)`, [u, q.id]);
+    }
+    await expectDenied(
+      db.as(u, `insert into public.chemistry_answers (user_id, question_id, option_index, show_on_profile) values ($1, $2, 0, true)`, [u, qs[6].id]),
+      /up to six/,
+    );
+    await db.as(u, `insert into public.chemistry_answers (user_id, question_id, option_index, show_on_profile) values ($1, $2, 0, false)`, [u, qs[6].id]);
+  });
 });

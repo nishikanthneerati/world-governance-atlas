@@ -46,6 +46,8 @@ create policy verification_select on storage.objects for select to authenticated
     bucket_id = 'verification'
     and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
   );
+create policy verification_delete_own on storage.objects for delete to authenticated
+  using (bucket_id = 'verification' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- Realtime: row changes (still filtered by each table's RLS).
 do $$

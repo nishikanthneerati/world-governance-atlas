@@ -677,7 +677,8 @@ begin
     'private_access', case
       when v_uid = p_user then 'owner'
       when v_granted then 'granted'
-      when v_perm = 'requested' then 'requested'
+      -- A declined request looks the same as a pending one: the owner's "no" is not announced.
+      when v_perm in ('requested','declined') then 'requested'
       else 'none' end,
     'i_shared_private', exists (
       select 1 from private_photo_permissions
@@ -1585,6 +1586,21 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Analytics (first-party)
 -- ---------------------------------------------------------------------------
+-- At most six chemistry answers may be shown on a profile. Enforced here, not only in the UI.
+create or replace function public.guard_chemistry_answer()
+returns trigger language plpgsql as $$
+begin
+  if new.show_on_profile and (tg_op = 'INSERT' or not old.show_on_profile) then
+    if (select count(*) from public.chemistry_answers
+        where user_id = new.user_id and show_on_profile and question_id <> new.question_id) >= 6 then
+      raise exception 'You can show up to six answers on your profile' using errcode = 'P0001';
+    end if;
+  end if;
+  return new;
+end $$;
+create trigger chemistry_answers_guard before insert or update on public.chemistry_answers
+  for each row execute function public.guard_chemistry_answer();
+
 create or replace function public.track_event(p_event text, p_props jsonb default '{}')
 returns void
 language plpgsql security definer set search_path = public

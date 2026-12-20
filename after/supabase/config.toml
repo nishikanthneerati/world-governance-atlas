@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config so `supabase link` and `supabase db push` work from this folder.
+# Auth, SMTP, SMS and URL settings for a hosted project are configured in the Supabase dashboard
+# (see docs/SUPABASE_SETUP.md).
+project_id = "after"
+
+[functions.send-push]
+# Called by a database webhook, not by signed-in users. It checks its own shared secret.
+verify_jwt = false
