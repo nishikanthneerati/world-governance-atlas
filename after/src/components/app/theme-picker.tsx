@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 const KEY = "after-accent";
 const OPTIONS = [
+  { value: "lime", label: "Lime", swatch: "#c6ff3d" },
   { value: "orange", label: "Orange", swatch: "#ff6a1f" },
   { value: "yellow", label: "Yellow", swatch: "#ffe500" },
-  { value: "lime", label: "Lime", swatch: "#c6ff3d" },
   { value: "pink", label: "Pink", swatch: "#ff3d9a" },
   { value: "cyan", label: "Cyan", swatch: "#2de2ff" },
 ] as const;
@@ -16,9 +16,9 @@ type Accent = (typeof OPTIONS)[number]["value"];
 function read(): Accent {
   try {
     const stored = localStorage.getItem(KEY);
-    return OPTIONS.some((o) => o.value === stored) ? (stored as Accent) : "orange";
+    return OPTIONS.some((o) => o.value === stored) ? (stored as Accent) : "lime";
   } catch {
-    return "orange";
+    return "lime";
   }
 }
 
@@ -33,7 +33,7 @@ const subscribe = (notify: () => void) => {
 
 /** The neon the app is lit with. Stored on this device only. */
 export function AccentPicker() {
-  const accent = React.useSyncExternalStore<Accent>(subscribe, read, () => "orange");
+  const accent = React.useSyncExternalStore<Accent>(subscribe, read, () => "lime");
 
   function choose(next: Accent) {
     try {
@@ -42,7 +42,7 @@ export function AccentPicker() {
       // Private browsing: the choice still applies until the page is closed.
     }
     const root = window.document.documentElement;
-    if (next === "orange") root.removeAttribute("data-accent");
+    if (next === "lime") root.removeAttribute("data-accent");
     else root.setAttribute("data-accent", next);
     window.dispatchEvent(new Event("after-accent"));
   }

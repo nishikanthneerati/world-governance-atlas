@@ -38,7 +38,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const ACCENT_SCRIPT = `(function(){try{var a=localStorage.getItem("after-accent");if(a&&a!=="orange")document.documentElement.dataset.accent=a;}catch(e){}})();`;
+const ACCENT_SCRIPT = `(function(){try{var a=localStorage.getItem("after-accent");if(a&&a!=="lime")document.documentElement.dataset.accent=a;}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

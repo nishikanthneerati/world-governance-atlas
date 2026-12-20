@@ -64,7 +64,7 @@ Nothing in v1 is paid and no payment code exists. The seams for later are:
 - Design tokens are Tailwind theme colours: `ivory` (page), `paper` (cards), `sand`, `line`, `ink`,
   `ink-soft`, `ink-faint`, `wine`, `wine-deep`, `blush`, `night`, `brass`, `ok`, `warn`, `danger`.
   The names are roles, not hues: one black theme lit by a single neon (`wine`). The neon is
-  swappable with `data-accent` on `<html>` (orange by default; yellow, lime, pink, cyan in
+  swappable with `data-accent` on `<html>` (lime by default; orange, yellow, pink, cyan in
   Settings → Appearance). Headings use Bricolage Grotesque, everything else Instrument Sans,
   both self-hosted. Photography credits are in `docs/PHOTO_CREDITS.md`.
 - Copy: sentence case, plain verbs, no exclamation marks, buttons say what they do.
