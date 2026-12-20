@@ -10,7 +10,7 @@
    return public fields only. Date of birth, coordinates, email, phone, role and account status
    are never in those responses.
 
-`npm test` runs these rules against the real migrations (60 tests).
+`npm test` runs these rules against the real migrations (61 tests).
 
 ## Authentication
 

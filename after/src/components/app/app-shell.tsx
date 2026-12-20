@@ -29,7 +29,7 @@ export const useUnread = () => React.useContext(UnreadContext);
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/me") return pathname === "/me" || pathname.startsWith("/me/") || pathname.startsWith("/settings");
-  if (href === "/messages") return pathname.startsWith("/messages") || pathname.startsWith("/likes");
+  if (href === "/messages") return pathname.startsWith("/messages");
   return pathname === href || pathname.startsWith(href + "/");
 }
 
