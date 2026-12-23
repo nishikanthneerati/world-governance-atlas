@@ -71,7 +71,8 @@ def desk_rows(desk, winners):
             net_in = -sum(g["side"] * g["entry"] for g in legs)
             net_now = -sum(g["side"] * g["now"] for g in legs)
             t = f"{int(o['entry_t']) // 100:02d}:{int(o['entry_t']) % 100:02d}" if o.get("entry_t") else ""
-            opened.append(dict(book="Strategy desk", name=s["name"], underlying="NIFTY", leg=txt, entry_day=o["entry_day"],
+            opened.append(dict(book="Strategy desk", name=s["name"], underlying="NIFTY", leg=txt,
+                               strikes=" ".join(f"{'S' if g['side'] < 0 else 'B'}{int(g['K'])}{g['cp']}" for g in legs), entry_day=o["entry_day"],
                                t_in=t, entry=round(net_in, 2), now=round(net_now, 2), spot=desk.get("spot", ""),
                                pnl=round(float(o["pnl"])),
                                detail="Net credit (₹/unit) at entry vs now" if net_in > 0 else "Net debit (₹/unit) at entry vs now",
@@ -148,9 +149,16 @@ def why_scanner(cp, why_exit=None):
 def bars(out_dir):
     sys.path.insert(0, HERE)
     import live_scan as L
+    import data as DATA
     C, M = [], []
     for ins in L.INSTR:
         d = L.intraday(ins["yf"])
+        try:  # the scanner's own indicators, so the chart shows what it saw
+            x = L.Y.add_indicators(d, DATA.daily(ins["yf"], period="1y"))
+            for col in ["rsi", "bbu", "bbl", "st", "st_dir", "R1", "S1"]:
+                d[col] = x[col]
+        except Exception as e:  # keep the bars even if indicators fail
+            print("indicators failed", ins["name"], e)
         days = sorted(d["date"].unique())
         if not days:
             continue
@@ -164,10 +172,48 @@ def bars(out_dir):
                       day_low=round(float(td.Low.min()), 2), last_bar=td.index[-1].strftime("%H:%M"),
                       day=pd.Timestamp(last_day).date().isoformat()))
         for t, r in d[d["date"].isin(days[-3:])].iterrows():
-            C.append(dict(name=ins["name"], t=t.strftime("%Y-%m-%d %H:%M"), o=round(r.Open, 2), h=round(r.High, 2),
-                          l=round(r.Low, 2), c=round(r.Close, 2)))
+            row = dict(name=ins["name"], t=t.strftime("%Y-%m-%d %H:%M"), o=round(r.Open, 2), h=round(r.High, 2),
+                       l=round(r.Low, 2), c=round(r.Close, 2))
+            for col in ["rsi", "bbu", "bbl", "st", "R1", "S1"]:
+                if col in d and pd.notna(r.get(col)):
+                    row[col] = round(float(r[col]), 2)
+            if "st_dir" in d and pd.notna(r.get("st_dir")):
+                row["st_dir"] = int(r["st_dir"])
+            C.append(row)
     pd.DataFrame(C).to_csv(os.path.join(out_dir, "candles.csv"), index=False)
     pd.DataFrame(M).to_csv(os.path.join(out_dir, "market.csv"), index=False)
+
+
+NEWS_QUERIES = [("Nifty 50", "NIFTY"), ("Sensex", "MARKET"), ("Bank Nifty", "BANKNIFTY"), ("RBI policy", "MACRO"),
+                ("India stock market", "MARKET"), ("Reliance Industries", "RELIANCE"), ("HDFC Bank", "HDFCBANK"),
+                ("ICICI Bank", "ICICIBANK"), ("Infosys", "INFY"), ("Tata Consultancy Services", "TCS"),
+                ("State Bank of India", "SBIN"), ("Axis Bank", "AXISBANK"), ("Bharti Airtel", "BHARTIARTL"),
+                ("Larsen & Toubro", "LT"), ("ITC Limited", "ITC")]
+
+
+def news(out_dir, max_age_min=15):
+    """Headlines from Yahoo Finance search (free); refreshed at most every 15 minutes."""
+    path = os.path.join(out_dir, "news.csv")
+    if os.path.exists(path) and (datetime.now().timestamp() - os.path.getmtime(path)) < max_age_min * 60:
+        return
+    from yfinance.data import YfData
+    yd, rows, seen = YfData(), [], set()
+    for q, tag in NEWS_QUERIES:
+        try:
+            j = yd.get("https://query1.finance.yahoo.com/v1/finance/search",
+                       params={"q": q, "newsCount": 6, "quotesCount": 0}, timeout=20).json()
+        except Exception as e:
+            print("news failed", q, e)
+            continue
+        for n in j.get("news", []):
+            key = n.get("uuid") or n.get("link")
+            if not key or key in seen or not n.get("title"):
+                continue
+            seen.add(key)
+            rows.append(dict(id=key[:40], ts=int(n.get("providerPublishTime") or 0), publisher=n.get("publisher", ""),
+                             title=" ".join(str(n["title"]).split())[:240], link=n.get("link", ""), tag=tag))
+    if rows:
+        pd.DataFrame(rows).sort_values("ts", ascending=False).head(60).to_csv(path, index=False)
 
 
 def main():
@@ -187,12 +233,13 @@ def main():
     opened = s_open + a_open + d_open
     for i, r in enumerate(opened, 1):
         r["id"] = f"P{i}"
-    pcols = ["id", "book", "name", "underlying", "leg", "entry_day", "t_in", "entry", "now", "spot", "pnl", "detail", "reason"]
+    pcols = ["id", "book", "name", "underlying", "leg", "entry_day", "t_in", "entry", "now", "spot", "pnl", "detail", "reason", "strikes"]
     pd.DataFrame(opened, columns=pcols).to_csv(os.path.join(out_dir, "positions.csv"), index=False)
     pd.DataFrame(scan_rows(state)).to_csv(os.path.join(out_dir, "scan.csv"), index=False)
     pd.DataFrame(strat).to_csv(os.path.join(out_dir, "strategies.csv"), index=False)
     if "--no-bars" not in sys.argv:
         bars(out_dir)
+        news(out_dir)
     stamp = max(state.get("updated", ""), desk.get("updated", ""))
     print(f"exported {len(closed)} closed, {len(opened)} open, as of {stamp}")
 
