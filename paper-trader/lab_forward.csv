@@ -233,3 +233,39 @@ day,name,grp,pnl_lot,ret,trades
 2026-12-22,"Simple Trade c+p, 30% SL",Tweaks (lessons applied),5151.4,10.303,1
 2026-12-22,"Simple Trade c+p, 1% OTM",Tweaks (lessons applied),-62.2,-0.124,1
 2026-12-22,"Simple Trade c+p, max 3 trades/day",Tweaks (lessons applied),5151.4,10.303,1
+2026-12-23,"9:20 short straddle, 15% SL per leg",Short straddle,-3829.9,-1.932,1
+2026-12-23,"9:20 short straddle, 20% SL per leg",Short straddle,-5006.8,-2.526,1
+2026-12-23,"9:20 short straddle, 25% SL per leg",Short straddle,-2711.1,-1.368,1
+2026-12-23,"9:20 short straddle, 30% SL per leg",Short straddle,-3233.7,-1.631,1
+2026-12-23,"9:20 short straddle, 40% SL per leg",Short straddle,1165.1,0.588,1
+2026-12-23,"9:20 short straddle, 50% SL per leg",Short straddle,1165.1,0.588,1
+2026-12-23,"9:30 short straddle, 25% SL per leg",Short straddle,-1804.8,-0.909,1
+2026-12-23,"10:00 short straddle, 25% SL per leg",Short straddle,-2698.8,-1.361,1
+2026-12-23,"11:00 short straddle, 25% SL per leg",Short straddle,-969.9,-0.49,1
+2026-12-23,"12:00 short straddle, 25% SL per leg",Short straddle,-1046.2,-0.529,1
+2026-12-23,"13:00 short straddle, 25% SL per leg",Short straddle,282.0,0.142,1
+2026-12-23,"9:20 straddle, 30% combined SL",Short straddle,1165.1,0.588,1
+2026-12-23,"9:20 straddle, 25% SL + 50% target",Short straddle,-2711.1,-1.368,1
+2026-12-23,"9:20 straddle, non-expiry days",Short straddle,-2711.1,-1.368,1
+2026-12-23,"9:20 straddle, skip VIX > 20",Short straddle,-2711.1,-1.368,1
+2026-12-23,"9:20 strangle 0.5% OTM, 30% SL",Short strangle,-2202.1,-1.111,1
+2026-12-23,"9:20 strangle 1.0% OTM, 40% SL",Short strangle,1080.1,0.545,1
+2026-12-23,"9:20 strangle 1.5% OTM, 50% SL",Short strangle,912.5,0.46,1
+2026-12-23,"9:20 strangle 1.0% OTM, no SL",Short strangle,1080.1,0.545,1
+2026-12-23,"Iron fly, 1.0% wings",Iron fly / condor,-483.8,-0.976,1
+2026-12-23,"Iron fly, 1.0% wings, 30% SL",Iron fly / condor,-483.8,-0.976,1
+2026-12-23,"Iron fly, 2.0% wings",Iron fly / condor,123.9,0.25,1
+2026-12-23,"Iron fly, 2.0% wings, 30% SL",Iron fly / condor,123.9,0.25,1
+2026-12-23,Iron condor 1% / 2%,Iron fly / condor,39.0,0.079,1
+2026-12-23,"Iron condor 0.5% / 1.5%, 50% SL",Iron fly / condor,-138.4,-0.279,1
+2026-12-23,"ORB 15-min, 30% SL, 60% target",ORB buying,-3465.0,-6.93,1
+2026-12-23,"ORB 30-min, 30% SL, 60% target",ORB buying,-3465.0,-6.93,1
+2026-12-23,"ORB 60-min, 30% SL, 60% target",ORB buying,-3465.0,-6.93,1
+2026-12-23,"ORB 15-min, Supertrend trail",ORB buying,-3221.8,-6.444,1
+2026-12-23,"ORB 15-min, 2 trades/day",ORB buying,-4669.5,-9.339,2
+2026-12-23,Previous-day high/low breakout,Breakout buying,-3185.2,-6.37,1
+2026-12-23,EMA 9/21 crossover,Trend buying,-347.1,-0.694,2
+2026-12-23,Supertrend flip,Trend buying,-3221.8,-6.444,1
+2026-12-23,Gap and go (gap > 0.4%),Gap buying,-3278.3,-6.557,1
+2026-12-23,Gap fade (gap > 0.4%),Gap buying,-520.9,-1.042,1
+2026-12-23,"Long straddle 9:20, 20% SL per leg",Long volatility,-5010.5,-10.021,1
