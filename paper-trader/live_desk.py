@@ -212,7 +212,7 @@ def main():
             equity=round(CAPITAL + booked + mtm),
             today=round(sum(r["ret"] for r in td) * CAPITAL + mtm),
             open=[dict(entry_day=str(r["entry_day"].date()), entry_t=r["entry_t"], legs=r["legs"],
-                       pnl=round(r["ret"] * CAPITAL)) for r in op],
+                       pnl=round(r["ret"] * CAPITAL), cap_lot=round(float(r["cap_lot"]), 2)) for r in op],
             recent=[dict(entry_day=str(T(x.entry_day).date()), exit_day=str(T(x.exit_day).date()), pnl=round(x.ret * CAPITAL))
                     for x in lg.tail(5).itertuples()] if len(lg) else []))
     json.dump(st, open(STATE, "w"), separators=(",", ":"), default=str)
