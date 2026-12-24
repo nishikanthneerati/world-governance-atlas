@@ -2,12 +2,13 @@
 
 Yahoo data, modelled option prices. No real money.
 
-Start: Rs50,000  |  Now: **Rs50,000** (+0.0%)  |  Days: 5  |  Trades: 0  |  Wins: 0
+Start: Rs50,000  |  Now: **Rs50,000** (+0.0%)  |  Days: 6  |  Trades: 0  |  Wins: 0
 
 ## Days
 
 | Day | Trades | P&L | Capital | Note |
 |---|---|---|---|---|
+| 2026-12-24 | 0 | +0 | 50,000 | no signal |
 | 2026-12-23 | 0 | +0 | 50,000 | no signal |
 | 2026-12-22 | 0 | +0 | 50,000 | no signal |
 | 2026-12-21 | 0 | +0 | 50,000 | no signal |
