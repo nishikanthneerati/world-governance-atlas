@@ -65,9 +65,10 @@ def desk_rows(desk, winners):
     opened = []
     for s in desk["strategies"]:
         for o in s["open"]:
-            legs = o["legs"]
+            legs = o.get("legs") or []   # intraday Simple Trade rows carry no legs
             txt = " / ".join(f"{'Sell' if g['side'] < 0 else 'Buy'}{' ' + str(abs(g['side'])) + 'x' if abs(g['side']) > 1 else ''}"
                              f" {leg(g['cp'], g['K'])}" for g in legs)
+            txt = txt or "Intraday option buy (Simple Trade rules)"
             net_in = -sum(g["side"] * g["entry"] for g in legs)
             net_now = -sum(g["side"] * g["now"] for g in legs)
             t = f"{int(o['entry_t']) // 100:02d}:{int(o['entry_t']) % 100:02d}" if o.get("entry_t") else ""

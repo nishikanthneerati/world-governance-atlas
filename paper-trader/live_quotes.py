@@ -120,7 +120,9 @@ def reprice(quotes):
         T = (_expiry(now, False) - now).total_seconds() / (365 * 86400)
         for s in desk.get("strategies", []):
             for o in s.get("open", []):
-                legs = o["legs"]
+                legs = o.get("legs") or []
+                if not legs:   # intraday Simple Trade rows: no legs to reprice, keep the 5-min mark
+                    continue
                 U0 = sum(g["side"] * (g["now"] - g["entry"]) for g in legs)
                 if not o.get("cap_lot"):
                     continue
