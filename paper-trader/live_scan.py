@@ -92,7 +92,8 @@ def scan_one(ins, now, vix, hol):
                spark=[round(float(v), 2) for v in today.Close.values])
     cfg = E.Cfg(capital=10_000_000, lot_capital=1e12, stop=0.999, target=None, max_trades=20, day_loss=99,
                 prem_pct=None if ins["kind"] == "stock" else 0.01, one_lot=ins["kind"] == "stock",
-                last_entry="15:00", trade_expiry_day=True, slip_pct=0.01 if ins["kind"] == "stock" else 0.005)
+                last_entry="15:00", trade_expiry_day=True, slip_pct=0.01 if ins["kind"] == "stock" else 0.005,
+                half_at=1.0, half_whole=False)  # from 26 Dec: book half at +100%, let the rest run (paper: half of 1 lot)
     tr, _ = E.run(Y.make_yt(mirror=True, bar_min=5), x, d, vix, day, day, cfg, bar_min=5, holidays=hol)
     if len(tr):
         tr.insert(0, "name", ins["name"])
@@ -134,7 +135,9 @@ def check(final=False):
         day = str(now.date())
         hist = hist[hist.day.astype(str) != day] if len(hist) else hist
         pd.concat([hist, tr]).to_csv(BOOK, index=False)
-    sig = [f"{t.name} {'CE' if t.cp == 'C' else 'PE'} {t.K} in {t.t_in} out {t.t_out} Rs{t.pnl:+,.0f}" for t in tr.itertuples()] if len(tr) else []
+    sig = [f"{t.name} {'CE' if t.cp == 'C' else 'PE'} {t.K} in {t.t_in}"
+           + (f" half booked {t.half_t}" if isinstance(getattr(t, "half_t", ""), str) and getattr(t, "half_t", "") else "")
+           + f" out {t.t_out} Rs{t.pnl:+,.0f}" for t in tr.itertuples()] if len(tr) else []
     return f"STATE {now:%H:%M} trades today: {len(tr)}" + ("" if not sig else " | " + "; ".join(sig))
 
 

@@ -1,0 +1,11 @@
+size,period,ret,maxdd,typical_month,worst_month,losing_months
+~32% per trade (today's setting),train,1229.9,-45.4,7.2,-42.8,13/34
+~32% per trade (today's setting),test,1313.0,-54.9,6.7,-25.5,10/24
+~16% per trade,train,367.2,-24.9,3.7,-23.2,12/34
+~16% per trade,test,452.9,-28.9,4.2,-12.4,6/24
+~8% per trade,train,121.4,-12.7,1.6,-11.8,11/34
+~8% per trade,test,149.0,-15.9,2.0,-5.6,5/24
+~4% per trade,train,39.5,-6.3,0.7,-5.9,11/34
+~4% per trade,test,47.0,-6.7,1.2,-3.3,5/24
+~2% per trade,train,16.5,-2.6,0.4,-2.4,13/34
+~2% per trade,test,20.3,-3.5,0.5,-1.2,5/24

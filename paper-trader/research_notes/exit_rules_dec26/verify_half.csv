@@ -1,0 +1,13 @@
+rule,period,trades,booked,ret,maxdd,end
+"A 50k, 32%/trade, no half",train,478,0,822.3,-42.0,461152
+"A 50k, 32%/trade, no half",test,325,0,1137.3,-47.2,618645
+"B 50k, 32%/trade, half qty (old test)",train,478,28,821.0,-41.4,460495
+"B 50k, 32%/trade, half qty (old test)",test,325,9,1971.4,-47.2,1035702
+"C 2L, 16%/trade, no half",train,478,0,274.0,-22.7,748054
+"C 2L, 16%/trade, no half",test,325,0,190.6,-30.5,581128
+"D 2L, 16%/trade, half whole lots",train,478,26,292.2,-22.8,784456
+"D 2L, 16%/trade, half whole lots",test,325,5,196.2,-30.5,592490
+"E 1L, 16%/trade, no half",train,478,0,175.1,-22.4,275107
+"E 1L, 16%/trade, no half",test,325,0,274.3,-28.5,374329
+"F 1L, 16%/trade, half whole lots",train,478,3,190.6,-15.7,290568
+"F 1L, 16%/trade, half whole lots",test,325,2,278.0,-28.5,377978

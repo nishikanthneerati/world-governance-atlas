@@ -134,6 +134,8 @@ class Cfg:
     one_lot: bool = False         # research mode: always 1 lot, ignore capital
     prem_pct: float = None        # if set: pick the strike whose premium is closest to prem_pct * Nifty
     lot_capital: float = None     # with prem_pct: lots = capital // lot_capital (e.g. 1 lot per Rs50,000)
+    half_at: float = None         # book part of the position once the option is up this fraction (1.0 = +100%)
+    half_whole: bool = True       # book whole lots only (half the lots, rounded down; nothing with 1 lot); False = half the quantity
 
 
 def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label="", holidays=frozenset()):
@@ -192,6 +194,14 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
                     elif pos["tgt"] and pb >= pos["tgt"]:
                         ex = (sell(pos["tgt"]), "target", None)
                     else:
+                        if cfg.half_at and not pos.get("booked_t"):
+                            pc = bs(b.Close, K, T_years(t_close, exp), vol, cp)
+                            q = (pos["lots"] // 2) * ls if cfg.half_whole else pos["qty"] * 0.5
+                            if q > 0 and pc >= pos["entry"] * (1 + cfg.half_at):
+                                xh = sell(pc)
+                                p0 = (xh - pos["entry"]) * q - charges(pos["entry"], xh, q)
+                                cap += p0; dpnl += p0; pos["qty"] -= q
+                                pos["booked"] = p0; pos["booked_t"] = str(t_close.time())[:5]; pos["booked_px"] = round(xh, 2)
                         if cfg.trail:
                             pos["peak"] = max(pos["peak"], bs(b.Close, K, T_years(t_close, exp), vol, cp))
                             pos["stop"] = max(pos["stop"], pos["peak"] * (1 - cfg.trail))
@@ -208,11 +218,14 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
                     pnl = (xp - pos["entry"]) * pos["qty"] - ch
                     pts = (Sx - pos["S"]) * (1 if cp == "C" else -1)
                     cap += pnl; dpnl += pnl
+                    pnl += pos.get("booked", 0.0)
                     t_out = t0 if ex[2] is not None and why != "signal" else t_close
                     trades.append(dict(day=day.date(), t_in=pos["t"], t_out=str(t_out.time())[:5], cp=cp, K=K,
                                        S=round(pos["S"], 1), lots=pos["lots"], entry=round(pos["entry"], 2),
                                        exit=round(xp, 2), why=why, pts=round(pts, 1), charges=round(ch, 1),
                                        pnl=round(pnl, 1), cap=round(cap, 1)))
+                    if cfg.half_at:
+                        trades[-1].update(half_t=pos.get("booked_t", ""), half_px=pos.get("booked_px"))
                     pos = None
                     continue
                 continue
@@ -264,10 +277,13 @@ def run(strategy, intraday, daily, vix, start, end, cfg=Cfg(), bar_min=60, label
             xp = sell(bs(b.Close, pos["K"], T_years(t, exp), vol, pos["cp"]))
             ch = charges(pos["entry"], xp, pos["qty"]); pnl = (xp - pos["entry"]) * pos["qty"] - ch
             cap += pnl; dpnl += pnl
+            pnl += pos.get("booked", 0.0)
             trades.append(dict(day=day.date(), t_in=pos["t"], t_out="close", cp=pos["cp"], K=pos["K"], S=pos["S"],
                                lots=pos["lots"], entry=round(pos["entry"], 2), exit=round(xp, 2), why="time",
                                pts=round((b.Close - pos["S"]) * (1 if pos["cp"] == "C" else -1), 1),
                                charges=round(ch, 1), pnl=round(pnl, 1), cap=round(cap, 1)))
+            if cfg.half_at:
+                trades[-1].update(half_t=pos.get("booked_t", ""), half_px=pos.get("booked_px"))
         daylog.append((day, dpnl, cap, n))
     return pd.DataFrame(trades), pd.DataFrame(daylog, columns=["day", "pnl", "cap", "n"])
 

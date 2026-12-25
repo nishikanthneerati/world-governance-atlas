@@ -1,0 +1,23 @@
+rule,period,trades,win,pf,ret,maxdd,end
+current (no hedge),train,478,45.0,1.31,822.3,-42.0,461152
+current (no hedge),test,325,47.1,1.51,1137.3,-47.2,618645
+"spread at +50%, sell 2 strikes OTM",train,478,45.0,1.21,341.1,-38.4,220542
+"spread at +50%, sell 2 strikes OTM",test,325,47.1,1.42,828.5,-44.1,464229
+"spread at +100%, sell 2 strikes OTM",train,478,45.0,1.26,682.9,-42.7,391446
+"spread at +100%, sell 2 strikes OTM",test,325,47.1,1.55,1231.1,-47.2,665557
+"spread at +100%, sell 4 strikes OTM",train,478,45.0,1.27,647.0,-43.0,373490
+"spread at +100%, sell 4 strikes OTM",test,325,47.1,1.51,1138.8,-47.2,619424
+"spread at +100%, sell ATM",train,478,45.0,1.27,647.8,-42.4,373884
+"spread at +100%, sell ATM",test,325,47.1,1.48,1019.6,-47.2,559807
+book half at +50%,train,478,45.0,1.23,369.4,-37.7,234683
+book half at +50%,test,325,47.1,1.42,832.4,-43.7,466192
+book half at +100%,train,478,45.0,1.31,821.0,-41.4,460495
+book half at +100%,test,325,47.1,1.65,1971.4,-47.2,1035702
+book half at +200%,train,478,45.0,1.28,683.7,-42.7,391859
+book half at +200%,test,325,47.1,1.51,1137.3,-47.2,618645
+stop to cost at +50%,train,479,44.9,1.29,694.4,-41.1,397200
+stop to cost at +50%,test,325,47.1,1.51,1137.3,-47.2,618645
+stop to cost at +100%,train,479,44.9,1.29,694.4,-41.1,397200
+stop to cost at +100%,test,325,47.1,1.51,1137.3,-47.2,618645
+lock +50% once at +100%,train,480,45.2,1.32,789.3,-41.4,444653
+lock +50% once at +100%,test,325,47.1,1.51,1136.3,-47.2,618160

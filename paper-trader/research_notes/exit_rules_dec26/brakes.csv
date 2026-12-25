@@ -1,0 +1,15 @@
+rule,period,ret,maxdd,typical_month,worst_month,losing,ret_per_dd
+"16% per trade, no brakes",train,367.2,-24.9,3.7,-23.2,12/34,14.7
+"16% per trade, no brakes",test,452.9,-28.9,4.2,-12.4,6/24,15.7
+half size when >10% below peak,train,199.6,-21.1,1.1,-17.9,12/34,9.5
+half size when >10% below peak,test,185.2,-25.0,1.6,-13.4,7/24,7.4
+half size when >20% below peak,train,316.9,-23.7,3.7,-22.8,12/34,13.4
+half size when >20% below peak,test,128.1,-29.1,0.6,-15.3,9/24,4.4
+stop for the day after -5%,train,357.1,-25.1,3.8,-23.2,13/34,14.2
+stop for the day after -5%,test,396.7,-28.3,4.0,-12.3,8/24,14.0
+half size when VIX > 18,train,284.9,-24.8,3.0,-23.1,13/34,11.5
+half size when VIX > 18,test,422.4,-28.3,5.4,-6.5,6/24,14.9
+1.5x size when VIX > 18,train,438.6,-25.3,3.7,-23.6,13/34,17.3
+1.5x size when VIX > 18,test,451.8,-31.8,4.1,-19.7,6/24,14.2
+all three brakes,train,172.7,-22.6,2.1,-18.1,12/34,7.6
+all three brakes,test,111.4,-21.9,1.2,-7.0,7/24,5.1
